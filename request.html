@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request | TNT — Test · Extract · Develop</title>
+  <meta name="description" content="Request a scoped quote — analytical testing, toll extraction, or a contract R&D program. One intake, one chain-of-custody, response within 1 business hour." />
+  <link rel="icon" type="image/jpeg" href="assets/img/logo-mark.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/enterprise.css?v=10" />
+</head>
+<body>
+
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html" aria-label="Texas Nuclear Technologies — home">
+        <span class="nav-word">
+          <strong>TNT</strong>
+          <em>CONTRACT&nbsp;LAB</em>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">HOME</a>
+        <a href="services.html">SERVICES</a>
+        <a href="request.html">REQUEST</a>
+        <a href="checkout.html">PAY</a>
+      </nav>
+      <div class="nav-right">
+        <a class="btn btn-gold" href="mailto:contact@tnt-labs.com?subject=Quote%20request" onclick="return window.tntContact?(window.tntContact(),false):true">GET A QUOTE</a>
+        <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="mailto:contact@tnt-labs.com?subject=Quote%20request" onclick="return window.tntContact?(window.tntContact(),false):true">QUOTE</a>
+    <a href="index.html">HOME</a><a href="analytical.html">ANALYTICAL</a><a href="extraction.html">EXTRACTION</a><a href="innovation.html">INNOVATION</a>
+    <a href="services.html">SERVICES</a>
+    <a href="request.html">REQUEST</a>
+    <a href="checkout.html">PAY</a>
+  </div>
+
+  <main>
+    <section class="section" style="padding-top: calc(var(--nav-h) + clamp(50px, 7vw, 90px));">
+      <div class="sec-head reveal"><span class="sec-idx">01</span><h2>START A REQUEST</h2><span class="sec-rule"></span><span class="sec-tag">RESPONSE&nbsp;&lt;1&nbsp;BUSINESS&nbsp;HOUR</span></div>
+      <p class="sec-lead reveal d1">One intake covers all three sectors — testing, toll extraction and contract R&amp;D. Tell us what the material is and what it needs to become; a project scientist returns a scoped proposal, not a form letter.</p>
+      <div class="rfq-wrap reveal">
+        <p class="rfq-note">TEST · EXTRACT · DEVELOP — NDA AVAILABLE BEFORE DETAILS</p>
+        <form class="rfq-form mm-form" data-subject="TNT Website Request" novalidate>
+          <div class="mm-grid">
+            <label class="mm-field"><span>NAME *</span><input type="text" name="name" required autocomplete="name"></label>
+            <label class="mm-field"><span>COMPANY</span><input type="text" name="company" autocomplete="organization"></label>
+            <label class="mm-field"><span>EMAIL *</span><input type="email" name="email" required autocomplete="email"></label>
+            <label class="mm-field"><span>PHONE</span><input type="tel" name="phone" autocomplete="tel"></label>
+            <label class="mm-field full2"><span>SECTOR *</span>
+              <select name="sector" required>
+                <option value="">SELECT…</option>
+                <option>ANALYTICAL — TESTING &amp; CoA</option>
+                <option>EXTRACTION — TOLL / BENCH / CONTRACT</option>
+                <option>INNOVATION — CONTRACT R&amp;D / IP DOSSIER</option>
+                <option>PIPELINE — MORE THAN ONE SECTOR</option>
+              </select></label>
+            <label class="mm-field"><span>SERVICE NEEDED *</span>
+              <select name="service" required>
+                <option value="">SELECT…</option>
+                <option>METALS / ELEMENTAL (ICP-MS)</option>
+                <option>ORGANICS / PESTICIDES / PFAS (LC-MS/MS)</option>
+                <option>VOLATILES / SOLVENTS (GC-MS)</option>
+                <option>UNKNOWN ID / DISCOVERY (ORBITRAP)</option>
+                <option>MICRO / NUTRITION / STABILITY</option>
+                <option>TOLL EXTRACTION RUN</option>
+                <option>BENCH FEASIBILITY STUDY</option>
+                <option>DOWNSTREAM REFINEMENT</option>
+                <option>COMPOUND ISOLATION</option>
+                <option>METHOD DEVELOPMENT</option>
+                <option>IP / CHARACTERIZATION DOSSIER</option>
+                <option>OTHER / NOT SURE</option>
+              </select></label>
+            <label class="mm-field"><span>SAMPLE / FEEDSTOCK</span><input type="text" name="material" placeholder="e.g., botanical biomass, supplement lot, water"></label>
+            <label class="mm-field"><span>QUANTITY</span>
+              <select name="quantity">
+                <option>NOT SURE</option>
+                <option>SINGLE SAMPLE / BENCH — UNDER 1 KG</option>
+                <option>PILOT — 1–50 KG</option>
+                <option>TOLL — 50–500 LB</option>
+                <option>PRODUCTION — 500+ LB</option>
+                <option>RECURRING / STANDING PROGRAM</option>
+              </select></label>
+            <label class="mm-field"><span>TIMELINE</span>
+              <select name="timeline">
+                <option>STANDARD</option>
+                <option>RUSH — RELEASE-BLOCKING</option>
+                <option>SCOPED PROGRAM / PHASED</option>
+                <option>FLEXIBLE</option>
+              </select></label>
+            <label class="mm-field"><span>NDA NEEDED?</span>
+              <select name="nda">
+                <option>NO</option>
+                <option>YES — SEND MUTUAL NDA FIRST</option>
+              </select></label>
+            <label class="mm-field full"><span>DETAILS *</span><textarea name="details" rows="4" required spellcheck="false" placeholder="What the material is, what it needs to become, target compounds or specs, and anything a scientist should know before scoping."></textarea></label>
+          </div>
+          <button type="submit" class="mm-submit">SEND REQUEST</button>
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        </form>
+        <div class="rfq-done" hidden>REQUEST RECEIVED<b>SCOPED PROPOSAL WITHIN 1 BUSINESS HOUR · OR CALL (817) 384-7003</b></div>
+        <div class="rfq-trust"><span>NDA AVAILABLE</span><span>CHAIN-OF-CUSTODY STANDARD</span><span>ONE CUSTODY RECORD — ALL SECTORS</span><span>WORK-FOR-HIRE — YOU OWN THE OUTPUT</span></div>
+      </div>
+    </section>
+
+    <section class="inst-cta">
+      <h2 class="reveal">PREFER TO TALK FIRST?</h2>
+      <p class="reveal d1">(817)&nbsp;384-7003&nbsp;·&nbsp;CONTACT@TNT-LABS.COM&nbsp;·&nbsp;24/7</p>
+      <a class="btn btn-gold" href="tel:+18173847003">CALL THE LAB</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p>2101 GATEWAY DR<br /><span>IRVING, TX 75038</span></p>
+      </div>
+      <div class="footer-meta">
+        <a class="footer-mail" href="mailto:contact@tnt-labs.com">CONTACT@TNT-LABS.COM</a>
+        <a class="footer-mail" href="tel:+18173847003">(817) 384-7003</a>
+        <p class="footer-nav"><a href="index.html">HOME</a> · <a href="services.html">SERVICES</a> · <a href="request.html">REQUEST</a> · <a href="checkout.html">PAY</a></p>
+        <p class="footer-copy">© 2025 TEXAS NUCLEAR TECHNOLOGIES</p>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/contact.js"></script>
+  <script defer src="assets/js/rfq.js"></script>
+
+  <div class="skyline" aria-hidden="true"></div>
+
+</body>
+</html>

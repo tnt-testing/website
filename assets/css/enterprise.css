@@ -629,3 +629,47 @@ main .section { padding-top: 48px; padding-bottom: 48px; }
 .brand-contact .bc-row dt { color: #6E6A5E !important; }
 .brand-contact .bc-row dd { color: #1B1C21 !important; }
 .brand-contact .bc-row a { color: #8A6E35 !important; }
+
+/* ---- clickable phase strips (homepage platform) ---- */
+.phase-block { margin-top: clamp(28px, 3.5vw, 44px); }
+.ph-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  color: var(--gold-2);
+  margin: 0 0 14px;
+}
+.phase-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+.ph-chip {
+  display: block;
+  padding: 16px 14px;
+  border: 1px solid var(--line-soft);
+  background: rgba(255,255,255,.03);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  letter-spacing: 0.12em;
+  color: var(--silver);
+  text-decoration: none;
+  transition: border-color .2s, background .2s, transform .2s;
+}
+.ph-chip b {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  color: var(--gold-2);
+  margin-bottom: 7px;
+}
+.ph-chip:hover {
+  border-color: var(--gold-2);
+  background: rgba(201,162,39,.10);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.ph-cta { margin-top: clamp(30px, 4vw, 48px); }
+@media (max-width: 720px) {
+  .phase-strip { grid-template-columns: repeat(2, 1fr); }
+}
