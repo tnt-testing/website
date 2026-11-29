@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dossier Creator | TNT — Custom Compound Specs</title>
+  <meta name="description" content="Build a custom compound dossier — select natural compounds, set doses, choose capsule or liquid production, and get a scoped formulation spec back." />
+  <link rel="icon" type="image/jpeg" href="assets/img/logo-mark.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/enterprise.css?v=10" />
+  <style>
+    .dz-wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(24px,3vw,44px); align-items: start; }
+    @media (max-width: 900px) { .dz-wrap { grid-template-columns: 1fr; } }
+    .dz-search { width: 100%; padding: 12px 14px; background: rgba(255,255,255,.04); border: 1px solid var(--line-soft); color: var(--silver); font-family: var(--font-mono); font-size: 14px; letter-spacing: .08em; margin-bottom: 16px; }
+    .dz-list { max-height: 560px; overflow-y: auto; border: 1px solid var(--line-soft); }
+    .dz-row { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; align-items: center; padding: 11px 14px; border-bottom: 1px solid var(--line-soft); cursor: pointer; transition: background .15s; }
+    .dz-row:hover { background: rgba(201,162,39,.08); }
+    .dz-row.on { background: rgba(201,162,39,.14); }
+    .dz-row input[type=checkbox] { width: 15px; height: 15px; accent-color: var(--gold-2); }
+    .dz-name { font-family: var(--font-mono); font-size: 14px; letter-spacing: .1em; color: var(--silver); font-weight: 600; }
+    .dz-cat { font-size: 12px; color: var(--silver-dim); letter-spacing: .05em; }
+    .dz-dose { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; color: var(--silver-dim); text-align: right; }
+    .dz-dose input { width: 76px; padding: 5px 7px; background: rgba(255,255,255,.06); border: 1px solid var(--line-soft); color: var(--silver); font-family: var(--font-mono); font-size: 13px; text-align: right; }
+    .dz-dose input:focus { border-color: var(--gold-2); outline: none; }
+    .dz-panel { position: sticky; top: calc(var(--nav-h) + 20px); border: 1px solid var(--ent-line, var(--line-soft)); padding: 22px; background: rgba(255,255,255,.03); }
+    .dz-panel h3 { font-family: var(--font-mono); font-size: 13px; letter-spacing: .28em; color: var(--gold-2); margin: 0 0 14px; }
+    .dz-empty { font-size: 13px; color: var(--silver-dim); line-height: 1.6; }
+    .dz-spec { font-family: var(--font-mono); font-size: 12.5px; color: var(--silver); }
+    .dz-spec table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+    .dz-spec td { padding: 6px 0; border-bottom: 1px dotted var(--line-soft); vertical-align: top; }
+    .dz-spec td:last-child { text-align: right; }
+    .dz-warn { font-size: 12px; color: #E0B34C; border: 1px solid rgba(201,162,39,.5); padding: 9px 11px; margin: 10px 0; line-height: 1.5; }
+    .dz-ok { font-size: 12px; color: #9CC48B; border: 1px solid rgba(120,160,110,.5); padding: 9px 11px; margin: 10px 0; line-height: 1.5; }
+    .dz-field { margin-top: 12px; }
+    .dz-field span { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .24em; color: var(--silver-dim); margin-bottom: 6px; }
+    .dz-field select, .dz-field input[type=text], .dz-field input[type=email] { width: 100%; padding: 10px 11px; background: rgba(255,255,255,.05); border: 1px solid var(--line-soft); color: var(--silver); font-family: var(--font-mono); font-size: 13px; }
+    .dz-note { font-size: 11.5px; color: var(--silver-dim); line-height: 1.55; margin-top: 12px; }
+  </style>
+</head>
+<body>
+
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html" aria-label="Texas Nuclear Technologies — home">
+        <span class="nav-word">
+          <strong>TNT</strong>
+          <em>CONTRACT&nbsp;LAB</em>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">HOME</a>
+        <a href="services.html">SERVICES</a>
+        <a href="dossier.html">DOSSIER</a>
+        <a href="request.html">REQUEST</a>
+        <a href="checkout.html">PAY</a>
+      </nav>
+      <div class="nav-right">
+        <a class="btn btn-gold" href="mailto:contact@tnt-labs.com?subject=Quote%20request" onclick="return window.tntContact?(window.tntContact(),false):true">GET A QUOTE</a>
+        <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="mailto:contact@tnt-labs.com?subject=Quote%20request" onclick="return window.tntContact?(window.tntContact(),false):true">QUOTE</a>
+    <a href="index.html">HOME</a><a href="analytical.html">ANALYTICAL</a><a href="extraction.html">EXTRACTION</a><a href="innovation.html">INNOVATION</a>
+    <a href="services.html">SERVICES</a>
+    <a href="dossier.html">DOSSIER</a>
+    <a href="request.html">REQUEST</a>
+    <a href="checkout.html">PAY</a>
+  </div>
+
+  <main>
+    <section class="section" style="padding-top: calc(var(--nav-h) + clamp(50px, 7vw, 90px));">
+      <div class="sec-head reveal"><span class="sec-idx">01</span><h2>DOSSIER CREATOR</h2><span class="sec-rule"></span><span class="sec-tag">COMPOUNDS&nbsp;→&nbsp;SPEC&nbsp;→&nbsp;PRODUCTION</span></div>
+      <p class="sec-lead reveal d1">Select natural compounds, set the dose per serving, choose capsule or liquid production — the tool builds a formulation dossier our scientists scope against. Feasibility flags (solubility, fill capacity) update live.</p>
+
+      <div class="dz-wrap reveal">
+        <div>
+          <input class="dz-search" id="dzSearch" type="text" placeholder="FILTER COMPOUNDS — e.g., adaptogen, sleep, joint…">
+          <div class="dz-list" id="dzList"></div>
+        </div>
+        <div class="dz-panel">
+          <h3>YOUR DOSSIER</h3>
+          <div id="dzSpec"><p class="dz-empty">No compounds selected yet — check items on the left to build a spec. Set each dose in mg per serving.</p></div>
+          <form class="rfq-form" data-subject="TNT Dossier Request" novalidate id="dzForm" hidden>
+            <input type="hidden" name="dossier_spec" id="dzSpecJson">
+            <div class="dz-field"><span>NAME *</span><input type="text" name="name" required autocomplete="name"></div>
+            <div class="dz-field"><span>COMPANY</span><input type="text" name="company" autocomplete="organization"></div>
+            <div class="dz-field"><span>EMAIL *</span><input type="email" name="email" required autocomplete="email"></div>
+            <div class="dz-field"><span>DELIVERY FORM *</span>
+              <select name="form" id="dzFormSel" required>
+                <option value="">SELECT…</option>
+                <option value="CAPSULES">CAPSULES</option>
+                <option value="LIQUID">LIQUID (TINCTURE / OIL)</option>
+                <option value="BEST FIT">RECOMMENDED BY LAB</option>
+              </select></div>
+            <div class="dz-field"><span>BATCH SIZE</span>
+              <select name="batch">
+                <option>PILOT — ~1,000 UNITS</option>
+                <option>5,000 UNITS</option>
+                <option>10,000 UNITS</option>
+                <option>25,000+ UNITS</option>
+              </select></div>
+            <button type="submit" class="mm-submit" style="margin-top:16px;">SUBMIT DOSSIER</button>
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          </form>
+          <div class="rfq-done" hidden>DOSSIER RECEIVED<b>SCOPED PROPOSAL WITHIN 1 BUSINESS HOUR · (817) 384-7003</b></div>
+          <p class="dz-note">Every dossier is bench-verified before production — identity, potency and purity confirmed in-house on the analytical floor. Some compounds are capsule-only (solubility, taste, stability); the flags above show why.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="inst-cta">
+      <h2 class="reveal">EXTRACT&nbsp;→&nbsp;FORMULATE&nbsp;→&nbsp;CERTIFY</h2>
+      <p class="reveal d1">ONE&nbsp;CUSTODY&nbsp;RECORD&nbsp;·&nbsp;PILOT&nbsp;TO&nbsp;PRODUCTION</p>
+      <a class="btn btn-gold" href="request.html">FULL REQUEST FORM</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p>2101 GATEWAY DR<br /><span>IRVING, TX 75038</span></p>
+      </div>
+      <div class="footer-meta">
+        <a class="footer-mail" href="mailto:contact@tnt-labs.com">CONTACT@TNT-LABS.COM</a>
+        <a class="footer-mail" href="tel:+18173847003">(817) 384-7003</a>
+        <p class="footer-nav"><a href="index.html">HOME</a> · <a href="services.html">SERVICES</a> · <a href="dossier.html">DOSSIER</a> · <a href="request.html">REQUEST</a> · <a href="checkout.html">PAY</a></p>
+        <p class="footer-copy">© 2025 TEXAS NUCLEAR TECHNOLOGIES</p>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/contact.js"></script>
+  <script defer src="assets/js/rfq.js"></script>
+  <script>
+  (function () {
+    // name, category/keywords, default dose mg/serving, capsule-ok, liquid-ok, note
+    var DB = [
+      ["Ashwagandha extract (withanolides)","adaptogen stress sleep",600,1,1,""],
+      ["Bacopa monnieri (bacosides)","adaptogen cognition memory",300,1,1,""],
+      ["Rhodiola rosea (rosavins)","adaptogen energy focus",300,1,1,""],
+      ["Curcumin 95% (turmeric)","antioxidant joint inflammation",500,1,0,"fat-soluble — capsule or oil-based liquid only"],
+      ["Boswellia serrata (AKBA)","joint inflammation",400,1,0,"resinous — capsule only"],
+      ["Quercetin dihydrate","antioxidant immune senolytic",500,1,0,"poor water solubility — capsule only"],
+      ["Resveratrol 98% (trans)","antioxidant longevity",250,1,0,"light-sensitive — capsule only"],
+      ["Fisetin","senolytic antioxidant",100,1,0,"low dose — capsule only"],
+      ["Spermidine (wheat germ)","longevity autophagy",2,1,0,"micro-dose — capsule only"],
+      ["NMN / NR (NAD+ precursor)","longevity energy",300,1,0,"stability-sensitive — capsule only"],
+      ["Urolithin A","longevity mitochondria",250,1,0,"capsule only"],
+      ["CoQ10 (ubiquinone)","energy heart antioxidant",200,1,1,"oil-soluble — softgel or oil tincture"],
+      ["Astaxanthin 5%","antioxidant eye skin",8,1,0,"micro-dose, oil-based — softgel/oil only"],
+      ["Lutein 20%","eye vision",20,1,0,"micro-dose — capsule only"],
+      ["Milk thistle (silymarin 80%)","liver detox",175,1,0,"bitter, poorly soluble — capsule only"],
+      ["Green tea extract (EGCG 45%)","antioxidant metabolism",400,1,1,"water-dispersible — liquid OK"],
+      ["Elderberry extract","immune seasonal",300,1,1,"water-dispersible — liquid OK, classic syrup"],
+      ["Echinacea purpurea","immune seasonal",300,1,1,"traditional tincture — liquid OK"],
+      ["Lion's mane (30% polysac.)","nootropic nerve",1000,1,1,"high dose — may need 2 capsules/serving"],
+      ["Cordyceps militaris","energy endurance",1000,1,1,"high dose — may need 2 capsules/serving"],
+      ["Reishi extract","immune calm sleep",500,1,1,""],
+      ["Valerian root extract","sleep calm",400,1,1,"traditional tincture — liquid OK"],
+      ["L-theanine","calm focus sleep",200,1,1,"water-soluble — liquid OK"],
+      ["5-HTP (griffonia)","mood sleep",150,1,1,""],
+      ["Apigenin (chamomile)","sleep calm senolytic",50,1,0,"low dose — capsule only"],
+      ["Melatonin","sleep",5,1,1,"micro-dose — liquid drops OK"],
+      ["Alpha-GPC 50%","nootropic choline",600,1,0,"hygroscopic — capsule only"],
+      ["Alpha-lipoic acid","antioxidant metabolic",600,1,0,"unstable in liquid — capsule only"],
+      ["Berberine HCl","metabolic glucose",500,1,0,"very bitter — capsule only"],
+      ["Ginger extract (gingerols)","digestive nausea",250,1,1,"liquid OK"],
+      ["Piperine 95% (BioPerine)","bioavailability enhancer",10,1,0,"micro-dose — capsule only"],
+      ["CBD isolate 99%","hemp cannabinoid",50,1,1,"hemp — compliance docs required; oil-based liquid OK"],
+      ["CBG isolate 98%","hemp cannabinoid",50,1,1,"hemp — compliance docs required; oil-based liquid OK"]
+    ];
+    var sel = {}; // name -> dose
+    var list = document.getElementById('dzList');
+    var spec = document.getElementById('dzSpec');
+    var form = document.getElementById('dzForm');
+    var specJson = document.getElementById('dzSpecJson');
+    var formSel = document.getElementById('dzFormSel');
+    var CAP_FILL = 750; // mg practical fill per size-0 capsule
+
+    function render(filter) {
+      var f = (filter || '').toLowerCase();
+      list.innerHTML = '';
+      DB.forEach(function (row, i) {
+        var name = row[0], kw = (row[0] + ' ' + row[1]).toLowerCase();
+        if (f && kw.indexOf(f) < 0) return;
+        var div = document.createElement('div');
+        div.className = 'dz-row' + (sel[name] !== undefined ? ' on' : '');
+        div.innerHTML =
+          '<input type="checkbox" ' + (sel[name] !== undefined ? 'checked' : '') + '>' +
+          '<div><div class="dz-name">' + name + '</div><div class="dz-cat">' + row[1].toUpperCase() + '</div></div>' +
+          '<div class="dz-dose"><input type="number" min="1" max="5000" value="' + (sel[name] !== undefined ? sel[name] : row[2]) + '"> MG</div>';
+        var cb = div.querySelector('input[type=checkbox]');
+        var dose = div.querySelector('input[type=number]');
+        cb.addEventListener('change', function () {
+          if (cb.checked) sel[name] = +dose.value || row[2]; else delete sel[name];
+          div.classList.toggle('on', cb.checked); update();
+        });
+        div.addEventListener('click', function (e) {
+          if (e.target === cb || e.target === dose) return;
+          cb.checked = !cb.checked; cb.dispatchEvent(new Event('change'));
+        });
+        dose.addEventListener('input', function () {
+          if (sel[name] !== undefined) { sel[name] = +dose.value || row[2]; update(); }
+        });
+        list.appendChild(div);
+      });
+      if (!list.children.length) list.innerHTML = '<div class="dz-row"><div class="dz-name">NO MATCH — custom compounds quoted via REQUEST page</div></div>';
+    }
+
+    function update() {
+      var names = Object.keys(sel);
+      if (!names.length) {
+        spec.innerHTML = '<p class="dz-empty">No compounds selected yet — check items on the left to build a spec. Set each dose in mg per serving.</p>';
+        form.hidden = true; return;
+      }
+      var total = 0, liqBlocked = [], html = '<div class="dz-spec"><table>';
+      names.forEach(function (n) {
+        var row = DB.filter(function (r) { return r[0] === n; })[0];
+        var dose = sel[n]; total += dose;
+        html += '<tr><td>' + n + '</td><td>' + dose + ' mg</td></tr>';
+        if (row && !row[4]) liqBlocked.push(n + (row[5] ? ' — ' + row[5] : ''));
+      });
+      html += '</table><table><tr><td><b>TOTAL ACTIVES / SERVING</b></td><td><b>' + total + ' mg</b></td></tr>' +
+        '<tr><td>CAPSULES / SERVING</td><td>' + Math.max(1, Math.ceil(total / CAP_FILL)) + ' × size-0</td></tr></table>';
+      if (liqBlocked.length) {
+        html += '<div class="dz-warn"><b>LIQUID NOT RECOMMENDED:</b><br>' + liqBlocked.join('<br>') + '</div>';
+      } else {
+        html += '<div class="dz-ok"><b>LIQUID FEASIBLE</b> — all selected compounds suit a tincture/oil base. Final solvent system confirmed at bench.</div>';
+      }
+      if (total > CAP_FILL * 2) html += '<div class="dz-warn">Total actives exceed 2 capsules — consider splitting into two SKUs or trimming doses.</div>';
+      html += '</div>';
+      spec.innerHTML = html;
+      form.hidden = false;
+      if (liqBlocked.length && formSel.value === 'LIQUID') formSel.value = 'BEST FIT';
+      specJson.value = names.map(function (n) { return n + ' @ ' + sel[n] + 'mg'; }).join(' | ') + ' || TOTAL ' + total + 'mg/serving';
+    }
+
+    document.getElementById('dzSearch').addEventListener('input', function (e) { render(e.target.value); });
+    render('');
+    update();
+  })();
+  </script>
+
+  <div class="skyline" aria-hidden="true"></div>
+
+</body>
+</html>

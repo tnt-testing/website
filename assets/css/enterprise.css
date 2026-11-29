@@ -673,3 +673,8 @@ main .section { padding-top: 48px; padding-bottom: 48px; }
 @media (max-width: 720px) {
   .phase-strip { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ---- FAQ reads one column (grid override) ---- */
+@media (min-width: 901px) {
+  #faq .proc-list { grid-template-columns: 1fr; }
+}
