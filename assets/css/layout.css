@@ -407,7 +407,7 @@
 }
 
 .brandmark {
-  padding: clamp(90px, 11vw, 150px) var(--gutter) 0;
+  padding: clamp(40px, 5vw, 64px) var(--gutter) 0;
 }
 .brandmark-inner {
   max-width: var(--max-w);
