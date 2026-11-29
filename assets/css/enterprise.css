@@ -652,6 +652,10 @@ main .section { padding-top: 26px !important; padding-bottom: 26px !important; }
 .acc-row { margin-top: 12px !important; }
 .acc-chip { font-size: .66rem !important; padding: 5px 9px !important; }
 
+/* first section on pages without a hero must clear the fixed nav —
+   beats the density padding above */
+.section.page-top { padding-top: calc(var(--nav-h) + clamp(30px, 4vw, 48px)) !important; }
+
 /* ---- hero scale: full-landscape, brand-first hierarchy (final word) ---- */
 .eyebrow-brand .eb-text { font-size: clamp(2.4rem, 5vw, 4.5rem) !important; }
 .hero-title { font-size: clamp(1.7rem, 3.6vw, 3rem) !important; max-width: 38ch !important; margin: 14px auto 10px !important; }
