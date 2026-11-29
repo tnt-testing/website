@@ -77,6 +77,35 @@
     .dz-field select, .dz-field input[type=text], .dz-field input[type=email] { width: 100%; padding: 11px; background: rgba(255,255,255,.05); border: 1px solid var(--line-soft); color: var(--silver); font-family: var(--font-mono); font-size: 13px; }
     .dz-field select:focus, .dz-field input:focus { border-color: var(--gold-2); outline: none; }
     .dz-tn { font-size: 11.5px; color: var(--silver-dim); line-height: 1.6; margin-top: 14px; }
+
+    /* --- guided build wizard --- */
+    .dz-guide { margin-bottom: 22px; border: 1px solid rgba(201,162,39,.45); background: rgba(201,162,39,.04); }
+    .dz-guide-open { width: 100%; text-align: left; padding: 16px 18px; background: transparent; border: 0; color: var(--gold-2); font-family: var(--font-mono); font-size: 13px; letter-spacing: .2em; cursor: pointer; }
+    .dz-guide-open b { float: right; }
+    .dz-guide-body { padding: 6px 18px 18px; border-top: 1px solid rgba(201,162,39,.25); }
+    .gf-step { display: none; }
+    .gf-step.on { display: block; }
+    .gf-q { font-family: var(--font-mono); font-size: 12px; letter-spacing: .26em; color: var(--gold-2); margin: 14px 0 12px; }
+    .gf-tiles { display: flex; flex-wrap: wrap; gap: 8px; }
+    .gf-tile, .gf-chip { padding: 10px 14px; border: 1px solid var(--line-soft); background: rgba(255,255,255,.03); color: var(--silver); font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; cursor: pointer; transition: all .15s; }
+    .gf-tile:hover, .gf-chip:hover { border-color: var(--gold-2); }
+    .gf-tile.on, .gf-chip.on { background: var(--gold-2); border-color: var(--gold-2); color: #0B0B0B; font-weight: 700; }
+    .gf-tile.dis { opacity: .4; pointer-events: none; }
+    .gf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .gf-nav { margin-top: 16px; display: flex; gap: 10px; align-items: center; }
+    .gf-next { padding: 12px 22px; background: var(--gold-2); border: 0; color: #0B0B0B; font-family: var(--font-mono); font-size: 12px; letter-spacing: .2em; font-weight: 700; cursor: pointer; }
+    .gf-next[disabled] { opacity: .4; cursor: default; }
+    .gf-back { background: none; border: 0; color: var(--silver-dim); font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .16em; cursor: pointer; }
+    .gf-back:hover { color: var(--gold-2); }
+    .gf-res { border: 1px solid var(--line-soft); background: rgba(255,255,255,.02); padding: 12px 14px; margin-bottom: 8px; display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: start; }
+    .gf-rank { font-family: var(--font-mono); color: var(--gold-2); font-size: 13px; font-weight: 700; padding-top: 2px; }
+    .gf-rname { font-family: var(--font-mono); font-size: 13px; color: var(--silver); font-weight: 600; }
+    .gf-rdose { font-family: var(--font-mono); font-size: 11px; color: var(--gold-2); margin-top: 2px; }
+    .gf-why { font-size: 11.5px; color: var(--silver-dim); margin-top: 4px; line-height: 1.5; }
+    .gf-bar { height: 4px; background: var(--line-soft); margin-top: 7px; }
+    .gf-bar i { display: block; height: 4px; background: var(--gold-2); }
+    .gf-disc { font-size: 10.5px; color: var(--silver-dim); letter-spacing: .1em; margin-top: 12px; line-height: 1.6; }
+    .gf-note { font-size: 11.5px; color: #C9A95F; margin: 10px 0; line-height: 1.5; }
   </style>
 </head>
 <body>
@@ -117,6 +146,28 @@
       <div class="sec-head reveal"><span class="sec-idx">01</span><h2>DOSSIER CREATOR</h2><span class="sec-rule"></span><span class="sec-tag">COMPOUNDS&nbsp;→&nbsp;SPEC&nbsp;→&nbsp;PRODUCTION</span></div>
       <p class="sec-lead reveal d1">Select natural compounds, set the dose per serving, choose capsule or liquid production — the tool builds a formulation dossier our scientists scope against. Feasibility flags (solubility, fill capacity) update live.</p>
 
+      <div class="dz-guide reveal">
+        <button class="dz-guide-open" id="dzGuideBtn" type="button">NOT SURE WHERE TO START? — GUIDED BUILD, 3 QUESTIONS <b>+</b></button>
+        <div class="dz-guide-body" id="dzGuide" hidden>
+          <div class="gf-step on" data-s="1">
+            <p class="gf-q">01 — WHAT ARE YOU BUILDING TOWARD? <span style="color:var(--silver-dim)">(pick up to 3)</span></p>
+            <div class="gf-tiles" id="gfGoals"></div>
+            <div class="gf-nav"><button class="gf-next" id="gfNext1" disabled>CONTINUE →</button></div>
+          </div>
+          <div class="gf-step" data-s="2">
+            <p class="gf-q">02 — FORMAT &amp; CONSTRAINTS</p>
+            <div class="gf-tiles" id="gfFormat"></div>
+            <div class="gf-chips" id="gfFlags"></div>
+            <div class="gf-nav"><button class="gf-next" id="gfNext2">SEE MY STACK →</button><button class="gf-back" data-back="1">← BACK</button></div>
+          </div>
+          <div class="gf-step" data-s="3">
+            <p class="gf-q">03 — YOUR SCOPED STACK</p>
+            <div id="gfResults"></div>
+            <div class="gf-nav"><button class="gf-next" id="gfLoad">LOAD INTO BUILD SHEET →</button><button class="gf-back" data-back="2">← BACK</button><button class="gf-back" id="gfRetake">RETAKE</button></div>
+            <p class="gf-disc">Formulation scoping tool — not medical advice. Recommendations reflect structure/function support categories; final stacks, doses and interactions are verified by our scientists at bench before production.</p>
+          </div>
+        </div>
+      </div>
       <div class="dz-wrap reveal">
         <div>
           <div class="dz-controls">
@@ -515,6 +566,130 @@ var DB = [
       var x = e.target.closest('.dz-x'); if (!x) return;
       delete sel[x.dataset.x]; render(); update();
     });
+
+    // ---------- guided build ----------
+    var GF_GOALS = [
+      ["focus", "FOCUS & COGNITION"],
+      ["sleep", "SLEEP & RECOVERY"],
+      ["stress", "STRESS RESILIENCE"],
+      ["energy", "ENERGY & PERFORMANCE"],
+      ["long", "LONGEVITY"],
+      ["immune", "IMMUNE DEFENSE"],
+      ["joint", "JOINT & MOBILITY"],
+      ["mood", "MOOD BALANCE"],
+      ["meta", "METABOLIC HEALTH"],
+      ["vital", "VITALITY & HORMONES"]
+    ];
+    var GF_MAP = {
+      focus: [["Citicoline (CDP-choline)",3,"choline donor for acetylcholine — attention + processing speed"],["Bacopa monnieri (bacosides)",3,"memory consolidation — strongest chronic-use nootropic evidence"],["L-theanine",2,"calm-alert pairing — smooths stimulant edge"],["Lion's mane (30% polysac.)",2,"NGF-pathway mushroom — long-game cognition"],["Natural caffeine",2,"fast-acting alertness anchor"],["Alpha-GPC",2,"alternate choline form — stacks or replaces citicoline"],["Phosphatidylserine",2,"cell-membrane phospholipid — memory + stress buffer"],["Uridine monophosphate",1,"synaptic membrane synthesis — pairs with omega-3"],["Ginkgo biloba 24/6",1,"cerebral circulation"]],
+      sleep: [["Magnesium L-threonate",3,"the magnesium form studied for cognition + sleep quality"],["L-theanine",2,"winds down without next-morning grogginess"],["Apigenin (chamomile)",2,"benzodiazepine-site modulator — gentle onset"],["GABA",2,"inhibitory neurotransmitter — pairs with magnesium"],["Valerian root extract",2,"classic sedative botanical — GABA-A pathway"],["Melatonin",2,"circadian signal — effective at low doses"],["Magnolia bark extract",1,"honokiol — GABA-A modulation"]],
+      stress: [["Ashwagandha extract (withanolides)",3,"flagship adaptogen — most-studied cortisol modulator"],["Ashwagandha Shoden 35% withanolides",1,"higher-potency ashwagandha — lower required dose"],["Rhodiola rosea 3% rosavins",2,"anti-fatigue adaptogen — daytime resilience"],["Holy basil CO2 extract (eugenol)",2,"tulsi — calming adaptogen"],["Saffron extract (safranal)",2,"mood-lifting, stress-buffering"],["Phosphatidylserine",2,"blunts cortisol response to load"],["Magnolia bark extract",2,"calming GABA-A support"],["L-theanine",2,"acute calm without sedation"]],
+      energy: [["Cordyceps militaris",3,"cordycepin — aerobic capacity + ATP support"],["Creatine monohydrate",3,"the most-proven performance compound in existence"],["Natural caffeine",2,"immediate output anchor"],["Theacrine",2,"slower-build stimulant — less tolerance drift"],["CoQ10 (ubiquinone)",2,"mitochondrial electron transport"],["Acetyl-L-carnitine (ALCAR)",2,"fatty-acid transport into mitochondria"],["L-citrulline",2,"nitric-oxide precursor — blood flow + pump"],["Eleuthero (Siberian ginseng)",2,"endurance adaptogen"],["Beta-ecdysterone",1,"lean-mass signaling"]],
+      long: [["NMN / NR (NAD+ precursor)",3,"NAD+ restoration — flagship longevity molecule"],["Resveratrol 98% (trans)",2,"sirtuin-pathway polyphenol — pairs with NAD precursors"],["Spermidine (wheat germ)",2,"autophagy inducer"],["Fisetin",2,"senolytic — clears senescent cells"],["Curcumin 95% (turmeric)",2,"NF-kB modulation — inflammation master switch"],["Urolithin A",2,"mitophagy — mitochondrial renewal"],["Astaxanthin 5%",2,"membrane antioxidant — skin + eye bonus"],["Omega-3 fish oil 70% DHA",2,"EPA/DHA — membrane + cardiovascular foundation"],["Sulforaphane (glucoraphanin)",1,"NRF2 activation — cellular defense"],["Cycloastragenol",1,"telomerase-pathway support"]],
+      immune: [["Elderberry extract",3,"anthocyanin-rich — seasonal defense staple"],["Vitamin C (ascorbic)",2,"foundational immune vitamin"],["Zinc carnosine complex",2,"zinc + gut-lining support"],["Vitamin D3 + K2 (MK-7)",2,"immune-modulating vitamin pair"],["Turkey tail extract",2,"beta-glucan immunomodulator"],["Reishi extract",2,"the immunomodulating mushroom"],["Yeast fermentate (postbiotic)",1,"postbiotic immune metabolites"],["Andrographis 50% andrographolides",1,"seasonal-use botanical"]],
+      joint: [["Curcumin 95% (turmeric)",3,"NF-kB modulation — the joint-comfort evidence leader"],["Omega-3 fish oil 70% DHA",2,"resolves inflammatory mediators"],["Hyaluronic acid",2,"synovial lubricant — direct joint-matrix substrate"],["Beta-caryophyllene",2,"CB2-agonist terpene — comfort without THC"],["Palmitoylethanolamide (PEA)",2,"endocannabinoid-like comfort signaling"],["Tart cherry extract",2,"recovery + uric-acid support"],["Ginger extract (gingerols)",1,"COX-2 modulating botanical"]],
+      mood: [["Saffron extract (safranal)",3,"the most-clinically-studied mood botanical"],["Kanna (Sceletium, mesembrine)",2,"rapid-onset mood lift — SERT/PDE4"],["5-HTP (griffonia)",2,"direct serotonin precursor"],["L-tryptophan",2,"serotonin precursor — gentler route"],["L-theanine",2,"calm focus without sedation"],["Polygala tenuifolia 20:1 (Yuan Zhi)",1,"traditional calmative"],["Kava root (kavalactones)",1,"strong anxiolytic — evening use, liver-aware"]],
+      meta: [["Berberine HCl",3,"AMPK activation — the glucose-metabolism leader"],["Berberine phytosome",1,"enhanced-absorption berberine"],["Alpha-lipoic acid",2,"glucose disposal + antioxidant recycling"],["N-acetyl-L-cysteine (NAC)",2,"glutathione precursor — metabolic + liver"],["Green tea extract (EGCG 45%)",2,"catechin metabolism support"],["Cyanidin-3-glucoside",1,"glucose-uptake anthocyanin"],["Grains of paradise",1,"thermogenic"]],
+      vital: [["Tongkat ali 2% eurycomanone",3,"strongest clinical case for male vitality"],["Cistanche tubulosa",2,"vitality + cognition overlap"],["Maca root",2,"energy + drive adaptogen"],["Fenugreek extract",2,"hormone + metabolic support"],["Shilajit extract (fulvic)",2,"mineral-dense vitality resin"],["Boron glycinate",1,"free-hormone support mineral"],["Black ginger (Kaempferia)",1,"circulation-pathway botanical"],["DHEA",1,"adrenal precursor — lab-guided use only"]]
+    };
+    var GF_STIM = {"Natural caffeine":1,"Theacrine":1,"Methylliberine":1,"Green tea extract (EGCG 45%)":1};
+    var GF_ANIMAL = {"Omega-3 fish oil 70% DHA":1,"Krill oil":1,"Vitamin D3 + K2 (MK-7)":1};
+    var gGoals = [], gFormat = "EITHER", gFlags = { stim:false, vegan:false, starter:false, max:false };
+    var gStep = 1;
+
+    function gfShow(n) {
+      gStep = n;
+      document.querySelectorAll('.gf-step').forEach(function (el) { el.classList.toggle('on', +el.dataset.s === n); });
+    }
+    function gfInit() {
+      document.getElementById('gfGoals').innerHTML = GF_GOALS.map(function (g) {
+        return '<button class="gf-tile" data-g="' + g[0] + '" type="button">' + g[1] + '</button>';
+      }).join('');
+      document.getElementById('gfFormat').innerHTML = ['CAPSULES','LIQUID','EITHER'].map(function (f) {
+        return '<button class="gf-tile gf-fmt' + (f === gFormat ? ' on' : '') + '" data-f="' + f + '" type="button">' + f + '</button>';
+      }).join('');
+      document.getElementById('gfFlags').innerHTML =
+        '<button class="gf-chip" data-k="stim" type="button">STIMULANT-FREE</button>' +
+        '<button class="gf-chip" data-k="vegan" type="button">VEGAN</button>' +
+        '<button class="gf-chip" data-k="starter" type="button">STARTER DOSES</button>' +
+        '<button class="gf-chip" data-k="max" type="button">MAX STRENGTH</button>';
+    }
+    function gfRow(n) { return DB.filter(function (r) { return r[0] === n; })[0]; }
+    function gfCompute() {
+      var acc = {};
+      gGoals.forEach(function (g) {
+        (GF_MAP[g] || []).forEach(function (e) {
+          var n = e[0], row = gfRow(n); if (!row) return;
+          if (!acc[n] || acc[n].s < e[1]) acc[n] = { s: e[1], why: e[2], row: row };
+        });
+      });
+      var notes = [];
+      var out = Object.keys(acc).map(function (n) { var o = acc[n]; o.n = n; return o; });
+      if (gFlags.stim) out = out.filter(function (o) { if (GF_STIM[o.n]) { notes.push(o.n + ' skipped — stimulant-free'); return false; } return true; });
+      if (gFlags.vegan) out = out.map(function (o) {
+        if (!GF_ANIMAL[o.n]) return o;
+        var alt = gfRow('Algae DHA (vegan omega-3)');
+        if (alt && o.n !== 'Vitamin D3 + K2 (MK-7)') { notes.push(o.n + ' → Algae DHA (vegan swap)'); return { n: alt[0], s: o.s, why: o.why + ' — vegan algae source', row: alt }; }
+        notes.push(o.n + ' skipped — not vegan'); return null;
+      }).filter(Boolean);
+      if (gFormat === 'LIQUID') out = out.filter(function (o) { if (!o.row[4]) { notes.push(o.n + ' skipped — capsule/solid only'); return false; } return true; });
+      out.sort(function (a, b) { return b.s - a.s; });
+      return { picks: out.slice(0, 7), notes: notes };
+    }
+    function gfResults() {
+      var r = gfCompute(), box = document.getElementById('gfResults');
+      if (!r.picks.length) { box.innerHTML = '<p class="gf-note">No compounds survived those constraints — try EITHER format.</p>'; return; }
+      var maxS = r.picks[0].s || 1;
+      box.innerHTML = r.picks.map(function (p, i) {
+        var dose = p.row[2];
+        if (gFlags.starter) dose = Math.round(dose * 0.6 * 100) / 100;
+        if (gFlags.max) dose = Math.round(dose * 1.35 * 100) / 100;
+        p.dose = dose;
+        return '<div class="gf-res"><span class="gf-rank">' + (i + 1) + '</span><div>' +
+          '<div class="gf-rname">' + p.n + '</div>' +
+          '<div class="gf-rdose">' + dose + ' mg/serving · ' + (p.row[3] && p.row[4] ? 'capsule or liquid' : (p.row[4] ? 'liquid' : 'capsule')) + '</div>' +
+          '<div class="gf-why">' + p.why + '</div>' +
+          '<div class="gf-bar"><i style="width:' + Math.round(p.s / maxS * 100) + '%"></i></div></div>' +
+          formBadge(p.row) + '</div>';
+      }).join('') + (r.notes.length ? '<p class="gf-note">APPLIED CONSTRAINTS — ' + r.notes.slice(0, 6).join(' · ') + '</p>' : '');
+      window._gfPicks = r.picks;
+    }
+    document.getElementById('dzGuideBtn').addEventListener('click', function () {
+      var g = document.getElementById('dzGuide'); g.hidden = !g.hidden;
+      this.querySelector('b').textContent = g.hidden ? '+' : '−';
+    });
+    document.getElementById('gfGoals').addEventListener('click', function (e) {
+      var t = e.target.closest('.gf-tile'); if (!t) return;
+      var g = t.dataset.g;
+      if (t.classList.contains('on')) { t.classList.remove('on'); gGoals = gGoals.filter(function (x) { return x !== g; }); }
+      else if (gGoals.length < 3) { t.classList.add('on'); gGoals.push(g); }
+      document.getElementById('gfNext1').disabled = !gGoals.length;
+    });
+    document.getElementById('gfFormat').addEventListener('click', function (e) {
+      var t = e.target.closest('.gf-fmt'); if (!t) return;
+      gFormat = t.dataset.f;
+      document.querySelectorAll('.gf-fmt').forEach(function (x) { x.classList.toggle('on', x === t); });
+    });
+    document.getElementById('gfFlags').addEventListener('click', function (e) {
+      var t = e.target.closest('.gf-chip'); if (!t) return;
+      var k = t.dataset.k;
+      if (!gFlags[k] && (k === 'starter' || k === 'max')) { gFlags.starter = gFlags.max = false; document.querySelectorAll('.gf-chip[data-k="starter"],.gf-chip[data-k="max"]').forEach(function (x) { x.classList.remove('on'); }); }
+      gFlags[k] = !gFlags[k]; t.classList.toggle('on', gFlags[k]);
+    });
+    document.getElementById('gfNext1').addEventListener('click', function () { gfShow(2); });
+    document.getElementById('gfNext2').addEventListener('click', function () { gfResults(); gfShow(3); });
+    document.querySelectorAll('.gf-back[data-back]').forEach(function (b) { b.addEventListener('click', function () { gfShow(+b.dataset.back); }); });
+    document.getElementById('gfRetake').addEventListener('click', function () {
+      gGoals = []; gFormat = 'EITHER'; gFlags = { stim:false, vegan:false, starter:false, max:false };
+      gfInit(); document.getElementById('gfNext1').disabled = true; gfShow(1);
+    });
+    document.getElementById('gfLoad').addEventListener('click', function () {
+      (window._gfPicks || []).forEach(function (p) { sel[p.n] = p.dose || p.row[2]; });
+      if (gFormat !== 'EITHER') formSel.value = gFormat === 'LIQUID' ? 'LIQUID' : 'CAPSULES';
+      render(); update();
+      document.getElementById('dzSpec').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    gfInit();
     renderPills(); renderPresets(); render(); update();
   })();
   </script>
