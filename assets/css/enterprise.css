@@ -412,7 +412,7 @@ body { font-size: .92rem; }
 .inst-name { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.06; }
 .inst-type { font-size: .72rem; }
 .inst-role { font-size: .9rem; }
-.hero-tag { font-size: .72rem !important; }
+.hero-tag { font-size: .82rem !important; }
 .hero-sub { font-size: .95rem !important; }
 .matrix-card h3, .test-card h3 { font-size: .92rem; }
 .matrix-card p, .test-card p, .proc-step p { font-size: .82rem; }
@@ -461,7 +461,7 @@ body { font-size: 1rem; }
 .matrix-card .mx-num, .mx-kpi, .tc-tag, .cmpd-lod { font-size: .68rem; }
 .proc-step h3 { font-size: 1rem; }
 .proc-num { font-size: .66rem; }
-.hero-sub { font-size: 1.05rem !important; max-width: 640px; }
+.hero-sub { font-size: 1.02rem !important; max-width: 600px; }
 .inst-name { font-size: clamp(2.1rem, 4.6vw, 3.2rem); }
 .inst-type { font-size: .8rem; }
 .inst-role { font-size: 1rem; }
@@ -617,8 +617,8 @@ main .section { padding-top: 48px; padding-bottom: 48px; }
 
 /* ---- h1 parity: sec-head h1 renders like the section h2; hero title spacing ---- */
 .sec-head h1 { font-size: 1.6rem; letter-spacing: 0.14em; margin: 0; }
-.hero-title { margin: 18px auto 12px; color: #F5F3EA; font-weight: 800; font-size: clamp(2rem, 4.4vw, 3.4rem) !important; line-height: 1.12 !important; max-width: 22ch; text-align: center; letter-spacing: 0.04em; }
-.hero-quote { color: var(--gold, #B08D46); font-size: .8rem; font-weight: 700; letter-spacing: .3em; margin: -4px 0 10px; }
+.hero-title { margin: 16px auto 12px; color: #F5F3EA; font-weight: 800; font-size: clamp(1.3rem, 2.6vw, 2.1rem) !important; line-height: 1.15 !important; max-width: 26ch; text-align: center; letter-spacing: 0.04em; }
+.hero-quote { color: var(--gold, #B08D46); font-size: .92rem; font-weight: 700; letter-spacing: .3em; margin: -2px 0 8px; }
 
 /* ---- density pass: compact professional layout ---- */
 main .section { padding-top: 26px !important; padding-bottom: 26px !important; }
@@ -644,7 +644,7 @@ main .section { padding-top: 26px !important; padding-bottom: 26px !important; }
 .inst-cta { padding: 24px var(--gutter) !important; margin-top: 24px !important; }
 .inst-cta h2 { font-size: 1.15rem !important; margin-bottom: 8px !important; }
 .inst-cta p { font-size: .74rem !important; margin-bottom: 12px !important; }
-.eyebrow-brand .eb-text { font-size: clamp(1rem, 2.2vw, 1.9rem) !important; }
+.eyebrow-brand .eb-text { font-size: clamp(1.55rem, 3.3vw, 2.7rem) !important; }
 .hero { min-height: 48vh !important; }
 .hero-content { padding-bottom: 36px !important; }
 .stats { padding: 12px 0 !important; }

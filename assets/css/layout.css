@@ -591,7 +591,7 @@
   .hero-ctas .btn { flex: 1 1 100%; }
   .eyebrow { flex-wrap: wrap; justify-content: flex-start; row-gap: 12px; letter-spacing: 0.1em; }
   .eyebrow-brand { gap: 14px; }
-  .eyebrow-brand .eb-text { font-size: 1rem; white-space: normal; }
+  .eyebrow-brand .eb-text { font-size: 1.35rem; white-space: normal; }
   .hero-title { font-size: clamp(1.8rem, 8.6vw, 2.3rem); }
   .hero-tag { font-size: 1.02rem; letter-spacing: 0.16em; margin-bottom: 14px; }
   .hero-sub { font-size: 1rem; margin-bottom: 30px; }
