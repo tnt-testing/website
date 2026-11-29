@@ -595,6 +595,34 @@ main .section { padding-top: 48px; padding-bottom: 48px; }
   .sec-head h2, .section h2, h1, h2 { white-space: normal !important; }
 }
 
+/* ---- data tables (turnaround, sample requirements, sample CoA) ---- */
+.tbl { width: 100%; border-collapse: collapse; margin: 6px 0 10px; }
+.tbl th, .tbl td {
+  text-align: left; padding: 10px 12px;
+  border-bottom: 1px solid var(--ent-line);
+  font-size: .88rem; vertical-align: top;
+}
+.tbl th {
+  font-size: .62rem; letter-spacing: .18em; font-weight: 700;
+  color: var(--gold-2); border-bottom: 2px solid var(--gold);
+}
+.tbl td:first-child { font-weight: 600; color: #1B1C21; }
+@media (max-width: 640px) { .tbl { display: block; overflow-x: auto; } }
+
+/* ---- embedded map ---- */
+.map-embed { margin-top: 24px; border: 1px solid var(--ent-line); }
+.map-embed iframe { display: block; width: 100%; height: 260px; border: 0; }
+.brandmark .map-embed { border-color: rgba(176,141,70,.45); }
+.brandmark .map-embed iframe { height: 200px; }
+
+/* ---- print rules (printable chain-of-custody + sample report) ---- */
+@media print {
+  .nav, .contact-fab, .footer, .inst-cta, .skyline, .mobile-menu, .no-print,
+  .tnt-modal, .stats { display: none !important; }
+  body, main .section, .inst-hero { background: #fff !important; color: #000 !important; }
+  .inst-hero *, .section * { color: #000 !important; }
+}
+
 /* ---- definitions blocks ---- */
 .def-grid {
   display: grid;

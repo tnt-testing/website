@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Send Samples | TNT — Shipping, Containers &amp; Chain-of-Custody</title>
+  <meta name="description" content="How to ship samples to TNT — minimum amounts, containers and hold times per department, compliance paperwork, and a printable chain-of-custody form." />
+  <link rel="icon" type="image/jpeg" href="assets/img/logo-mark.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/enterprise.css?v=10" />
+  <style>
+    .coc-form { background: #fff; border: 1px solid var(--ent-line); border-top: 3px solid var(--ent-gold); padding: 26px 28px; max-width: 880px; }
+    .coc-form h3 { font-size: 1rem; letter-spacing: .1em; margin: 0 0 4px; }
+    .coc-sub { font-size: .68rem; letter-spacing: .16em; font-weight: 700; color: var(--ent-gold-dim); margin-bottom: 18px; }
+    .coc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; }
+    .coc-line { border-bottom: 1px solid #B9B29E; padding: 14px 2px 4px; font-size: .62rem; letter-spacing: .14em; font-weight: 700; color: #6E6A5E; }
+    .coc-line.wide { grid-column: 1 / -1; }
+    .coc-note { font-size: .78rem; color: #3E4148; margin-top: 16px; line-height: 1.6; }
+    .coc-print { margin-top: 18px; }
+    @media print {
+      .coc-form { border: none; padding: 0; }
+      .coc-print, .rfq-note { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html" aria-label="Texas Nuclear Technologies — home">
+        <span class="nav-word"><strong>TNT</strong><em>CONTRACT&nbsp;LAB</em></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">HOME</a>
+        <div class="nav-dd"><a href="services.html" class="dd-btn">SERVICES <span class="dd-caret">▾</span></a>
+          <div class="dd-menu dd-mega">
+            <div class="dd-col">
+              <a class="dd-sect" href="extraction.html">EXTRACTION</a>
+              <p class="dd-sub">EQUIPMENT</p>
+              <a href="extraction.html#train">UMAE REACTOR</a>
+              <a href="extraction.html#train">SUPERCRITICAL CO2</a>
+              <a href="extraction.html#train">WIPED-FILM</a>
+              <a href="extraction.html#train">CHROMATOGRAPHY</a>
+              <p class="dd-sub">SERVICES</p>
+              <a href="extraction.html#services">TOLL EXTRACTION</a>
+              <a href="extraction.html#services">BENCH STUDIES</a>
+              <a href="extraction.html#engage">ENGAGEMENT</a>
+            </div>
+            <div class="dd-col">
+              <a class="dd-sect" href="analytical.html">ANALYTICAL</a>
+              <p class="dd-sub">EQUIPMENT</p>
+              <a href="icp-ms.html">ICP-MS</a>
+              <a href="lcms.html">LC-MS/MS</a>
+              <a href="orbitrap.html">ORBITRAP</a>
+              <a href="gcms.html">GC-MS</a>
+              <p class="dd-sub">SERVICES</p>
+              <a href="services.html">ALL SERVICES</a>
+              <a href="analytical.html#departments">9 DEPARTMENTS</a>
+              <a href="analytical.html#matrices">PRODUCT MATRICES</a>
+              <p class="dd-sub">THE LAB</p>
+              <a href="quality.html">QUALITY SYSTEM</a>
+              <a href="samples.html">SEND SAMPLES</a>
+              <a href="sample-coa.html">SAMPLE REPORT</a>
+              <a href="about.html">ABOUT</a>
+            </div>
+            <div class="dd-col">
+              <a class="dd-sect" href="innovation.html">INNOVATION</a>
+              <p class="dd-sub">EQUIPMENT</p>
+              <a href="innovation.html#platform">FERMENTER</a>
+              <a href="innovation.html#platform">FLOW CYTOMETER</a>
+              <a href="innovation.html#platform">qPCR</a>
+              <a href="innovation.html#platform">96-WELL FILLER</a>
+              <p class="dd-sub">SERVICES</p>
+              <a href="innovation.html#programs">NOVEL COMPOUNDS</a>
+              <a href="innovation.html#programs">IP DOSSIERS</a>
+              <a href="innovation.html#engage">CONTRACT R&amp;D</a>
+            </div>
+          </div>
+        </div>
+        <a href="about.html">ABOUT</a>
+        <a href="dossier.html">DOSSIER</a>
+        <a href="checkout.html">PAY</a>
+      </nav>
+      <div class="nav-right">
+        <a class="btn btn-gold" href="mailto:contact@tnt-labs.com?subject=Quote%20request" onclick="return window.tntContact?(window.tntContact(),false):true">GET A QUOTE</a>
+        <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="index.html">HOME</a><a href="analytical.html">ANALYTICAL</a><a href="extraction.html">EXTRACTION</a><a href="innovation.html">INNOVATION</a>
+    <a href="icp-ms.html">ICP-MS</a>
+    <a href="lcms.html">LC-MS/MS</a>
+    <a href="orbitrap.html">ORBITRAP</a>
+    <a href="gcms.html">GC-MS</a>
+    <a href="services.html">SERVICES</a>
+    <a href="checkout.html">PAY</a>
+    <a href="mailto:contact@tnt-labs.com?subject=Quote%20request" onclick="return window.tntContact?(window.tntContact(),false):true">QUOTE</a>
+      <a href="quality.html">QUALITY</a><a href="samples.html">SEND SAMPLES</a><a href="about.html">ABOUT</a>
+  </div>
+
+  <main>
+
+    <section class="inst-hero">
+      <p class="inst-id reveal"><span class="led"></span>SAMPLE&nbsp;SUBMISSION&nbsp;·&nbsp;24/7&nbsp;RECEIVING</p>
+      <h1 class="inst-name reveal d1">SEND<br /><em>SAMPLES</em></h1>
+      <p class="inst-type reveal d2">SHIP · DOCUMENT · TRACK — ONE CUSTODY RECORD</p>
+      <p class="inst-role reveal d3">Everything a first submission needs: how much to send, what to send it in, how fast it has to move, and the chain-of-custody form that travels with it.</p>
+
+      <div class="kpi-strip reveal d4">
+        <div class="kpi-stat"><b>24/7</b><span>RECEIVING</span></div>
+        <div class="kpi-stat"><b>1<i>HR</i></b><span>QUOTE&nbsp;RESPONSE</span></div>
+        <div class="kpi-stat"><b>DFW</b><span>IRVING,&nbsp;TX</span></div>
+        <div class="kpi-stat"><b>1</b><span>CUSTODY&nbsp;RECORD</span></div>
+      </div>
+    </section>
+
+    <!-- 01 HOW TO SHIP -->
+    <section class="section" id="ship">
+      <div class="sec-head reveal"><span class="sec-idx">01</span><h2>HOW TO SHIP</h2><span class="sec-rule"></span><span class="sec-tag">INTAKE&nbsp;IN&nbsp;FOUR&nbsp;STEPS</span></div>
+      <div class="proc-list">
+        <div class="proc-step reveal"><span class="proc-num">STEP 1</span><div><h3>GET THE QUOTE FIRST</h3><p>Send a request or call the lab desk before anything ships — the quote confirms scope, amount needed and any matrix-specific flags, and your sample ID range is reserved at intake.</p></div></div>
+        <div class="proc-step reveal"><span class="proc-num">STEP 2</span><div><h3>PACK PER THE TABLE</h3><p>Containers and minimums are listed by department below. Seal containers, minimize headspace for volatiles, and keep micro aliquots unopened and separate from anything opened for chemistry.</p></div></div>
+        <div class="proc-step reveal"><span class="proc-num">STEP 3</span><div><h3>INCLUDE THE PAPERWORK</h3><p>The chain-of-custody form below travels with the shipment. Hemp-derived feedstock adds source documentation and compliant THC paperwork — no exceptions at the dock.</p></div></div>
+        <div class="proc-step reveal"><span class="proc-num">STEP 4</span><div><h3>SHIP TO THE LAB</h3><p>2101 Gateway Dr, Irving, TX 75038 — receiving runs 24/7. Ship cool where flagged and same-day for micro; condition and quantity are logged at receipt and confirmed back to you.</p></div></div>
+      </div>
+      <div class="map-embed reveal no-print">
+        <iframe title="TNT location — 2101 Gateway Dr, Irving, TX 75038" loading="lazy"
+          src="https://www.google.com/maps?q=2101+Gateway+Dr,+Irving,+TX+75038&output=embed"></iframe>
+      </div>
+    </section>
+
+    <!-- 02 REQUIREMENTS TABLE -->
+    <section class="section" id="requirements">
+      <div class="sec-head reveal"><span class="sec-idx">02</span><h2>AMOUNTS · CONTAINERS · HOLD TIMES</h2><span class="sec-rule"></span><span class="sec-tag">PER&nbsp;DEPARTMENT</span></div>
+      <p class="sec-lead reveal d1">Minimums assume a single panel; multi-panel submissions may need more. When in doubt, ask before you ship — resampling costs more than a phone call.</p>
+      <table class="tbl reveal">
+        <thead><tr><th>DEPARTMENT</th><th>MINIMUM</th><th>CONTAINER</th><th>HOLD / HANDLING</th></tr></thead>
+        <tbody>
+          <tr><td>Elemental &amp; metals</td><td>≥ 1 g solid / 25 mL liquid</td><td>Clean, unbreakable</td><td>Water: 28 days preserved — ship same-day where possible</td></tr>
+          <tr><td>Volatile organics</td><td>≥ 5 g / 10 mL</td><td>Sealed, minimal headspace</td><td>Ship cool — headspace air under-reads volatiles</td></tr>
+          <tr><td>Nonvolatile organics</td><td>≥ 10 g / 25 mL</td><td>Amber or foil-wrapped for light-sensitive analytes</td><td>PFAS: no PTFE contact anywhere in the chain</td></tr>
+          <tr><td>Unknown ID / discovery</td><td>Representative sample + control</td><td>Clean, sealed</td><td>A photo of the defect speeds scoping</td></tr>
+          <tr><td>Microbiology</td><td>≥ 50 g / 50 mL</td><td>Sealed aseptically, unopened aliquot</td><td>Ship same-day cool — short hold time</td></tr>
+          <tr><td>Nutrition &amp; allergen</td><td>≥ 100 g homogenized</td><td>Sealed retail packaging acceptable</td><td>Must represent the lot, not a scoop</td></tr>
+          <tr><td>Physical &amp; stability</td><td>~3× the scheduled pull points</td><td>Final packaging</td><td>Units can't be back-filled mid-study</td></tr>
+          <tr><td>Extraction feedstock</td><td>Bench from 100 g · toll from ~10 lb</td><td>Dried, sealed biomass / food-grade containers</td><td>Moisture documented at receipt; compliance packet in the truck</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 03 CHAIN OF CUSTODY FORM -->
+    <section class="section" id="coc">
+      <div class="sec-head reveal"><span class="sec-idx">03</span><h2>CHAIN-OF-CUSTODY FORM</h2><span class="sec-rule"></span><span class="sec-tag">PRINT&nbsp;·&nbsp;FILL&nbsp;·&nbsp;SHIP</span></div>
+      <p class="sec-lead reveal d1 no-print">Print this form, fill it in, and include it with the shipment. A completed copy starts the custody record the moment the lab logs receipt.</p>
+      <div class="coc-form reveal">
+        <h3>TEXAS NUCLEAR TECHNOLOGIES — CHAIN OF CUSTODY</h3>
+        <p class="coc-sub">2101 GATEWAY DR, IRVING, TX 75038 · (817) 384-7003 · CONTACT@TNT-LABS.COM</p>
+        <div class="coc-grid">
+          <div class="coc-line">CLIENT / COMPANY</div>
+          <div class="coc-line">CONTACT NAME · PHONE · EMAIL</div>
+          <div class="coc-line">QUOTE / REFERENCE #</div>
+          <div class="coc-line">DATE SHIPPED</div>
+          <div class="coc-line wide">SAMPLE ID(S) · MATRIX · QUANTITY PER CONTAINER</div>
+          <div class="coc-line wide">TESTS / SCOPE REQUESTED</div>
+          <div class="coc-line">TURNAROUND: STANDARD / RUSH</div>
+          <div class="coc-line">SPECIAL HANDLING / HAZARDS</div>
+          <div class="coc-line">RELINQUISHED BY (SIGNATURE · DATE)</div>
+          <div class="coc-line">RECEIVED BY — LAB USE ONLY</div>
+        </div>
+        <p class="coc-note">By signing, the client certifies samples are as described, properly packaged for transport, and accompanied by any required compliance documentation. Chain-of-custody is standard on every submission at TNT.</p>
+        <button type="button" class="btn btn-gold coc-print" onclick="window.print()">PRINT THIS FORM</button>
+      </div>
+    </section>
+
+    <section class="inst-cta">
+      <h2 class="reveal">NOT SURE WHAT TO SEND?</h2>
+      <p class="reveal d1">DESCRIBE&nbsp;THE&nbsp;MATERIAL&nbsp;·&nbsp;WE&nbsp;SCOPE&nbsp;THE&nbsp;SUBMISSION</p>
+      <a class="btn btn-gold" href="mailto:contact@tnt-labs.com?subject=Sample%20question" onclick="return window.tntContact?(window.tntContact(),false):true">ASK THE LAB</a>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p>2101 GATEWAY DR<br /><span>IRVING, TX 75038</span></p>
+      </div>
+      <div class="footer-meta">
+        <a class="footer-mail" href="mailto:contact@tnt-labs.com">CONTACT@TNT-LABS.COM</a>
+        <a class="footer-mail" href="tel:+18173847003">(817) 384-7003</a>
+        <p class="footer-nav"><a href="index.html">HOME</a> · <a href="services.html">SERVICES</a> · <a href="quality.html">QUALITY</a> · <a href="samples.html">SEND SAMPLES</a> · <a href="about.html">ABOUT</a> · <a href="dossier.html">DOSSIER</a> · <a href="checkout.html">PAY</a></p>
+        <p class="footer-copy">© 2025 TEXAS NUCLEAR TECHNOLOGIES</p>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/contact.js"></script>
+  <div class="skyline" aria-hidden="true"></div>
+</body>
+</html>

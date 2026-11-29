@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sample Report | TNT — Certificate of Analysis Format</title>
+  <meta name="description" content="Example TNT certificate of analysis — report format, method references, QC batch summary and analyst sign-off. Sample data shown for format demonstration only." />
+  <link rel="icon" type="image/jpeg" href="assets/img/logo-mark.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/enterprise.css?v=10" />
+  <style>
+    .coa-sheet {
+      position: relative; max-width: 880px; margin: 0 auto;
+      background: #fff; border: 1px solid var(--ent-line);
+      border-top: 3px solid var(--ent-gold); padding: 30px 32px; overflow: hidden;
+    }
+    .coa-watermark {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      pointer-events: none; z-index: 3;
+    }
+    .coa-watermark span {
+      font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 800; letter-spacing: .2em;
+      color: rgba(138,110,53,.09); transform: rotate(-18deg); white-space: nowrap;
+    }
+    .coa-head { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; border-bottom: 2px solid var(--gold); padding-bottom: 16px; margin-bottom: 18px; }
+    .coa-head h3 { font-size: 1.05rem; letter-spacing: .08em; margin: 0 0 4px; }
+    .coa-head p { font-size: .72rem; color: #6E6A5E; margin: 0; line-height: 1.6; }
+    .coa-meta { text-align: right; font-size: .72rem; color: #3E4148; line-height: 1.7; }
+    .coa-meta b { color: #1B1C21; }
+    .coa-sect { font-size: .62rem; letter-spacing: .22em; font-weight: 700; color: var(--ent-gold-dim); margin: 20px 0 8px; }
+    .coa-sign { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-top: 26px; border-top: 1px solid var(--ent-line); padding-top: 18px; }
+    .coa-sign div { font-size: .72rem; color: #3E4148; line-height: 1.8; }
+    .coa-sign b { display: block; font-size: .6rem; letter-spacing: .2em; color: #6E6A5E; }
+    .coa-banner { max-width: 880px; margin: 0 auto 18px; padding: 10px 14px; border: 1px dashed var(--ent-gold); background: rgba(138,110,53,.08); font-size: .68rem; letter-spacing: .14em; font-weight: 700; color: var(--ent-gold-dim); text-align: center; }
+    @media print { .coa-banner, .coc-print { display: none !important; } }
+  </style>
+</head>
+<body>
+
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html" aria-label="Texas Nuclear Technologies — home">
+        <span class="nav-word"><strong>TNT</strong><em>CONTRACT&nbsp;LAB</em></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">HOME</a>
+        <div class="nav-dd"><a href="services.html" class="dd-btn">SERVICES <span class="dd-caret">▾</span></a>
+          <div class="dd-menu dd-mega">
+            <div class="dd-col">
+              <a class="dd-sect" href="extraction.html">EXTRACTION</a>
+              <p class="dd-sub">EQUIPMENT</p>
+              <a href="extraction.html#train">UMAE REACTOR</a>
+              <a href="extraction.html#train">SUPERCRITICAL CO2</a>
+              <a href="extraction.html#train">WIPED-FILM</a>
+              <a href="extraction.html#train">CHROMATOGRAPHY</a>
+              <p class="dd-sub">SERVICES</p>
+              <a href="extraction.html#services">TOLL EXTRACTION</a>
+              <a href="extraction.html#services">BENCH STUDIES</a>
+              <a href="extraction.html#engage">ENGAGEMENT</a>
+            </div>
+            <div class="dd-col">
+              <a class="dd-sect" href="analytical.html">ANALYTICAL</a>
+              <p class="dd-sub">EQUIPMENT</p>
+              <a href="icp-ms.html">ICP-MS</a>
+              <a href="lcms.html">LC-MS/MS</a>
+              <a href="orbitrap.html">ORBITRAP</a>
+              <a href="gcms.html">GC-MS</a>
+              <p class="dd-sub">SERVICES</p>
+              <a href="services.html">ALL SERVICES</a>
+              <a href="analytical.html#departments">9 DEPARTMENTS</a>
+              <a href="analytical.html#matrices">PRODUCT MATRICES</a>
+<p class="dd-sub">THE LAB</p>
+<a href="quality.html">QUALITY SYSTEM</a>
+<a href="samples.html">SEND SAMPLES</a>
+<a href="sample-coa.html">SAMPLE REPORT</a>
+<a href="about.html">ABOUT</a>
+            </div>
+            <div class="dd-col">
+              <a class="dd-sect" href="innovation.html">INNOVATION</a>
+              <p class="dd-sub">EQUIPMENT</p>
+              <a href="innovation.html#platform">FERMENTER</a>
+              <a href="innovation.html#platform">FLOW CYTOMETER</a>
+              <a href="innovation.html#platform">qPCR</a>
+              <a href="innovation.html#platform">96-WELL FILLER</a>
+              <p class="dd-sub">SERVICES</p>
+              <a href="innovation.html#programs">NOVEL COMPOUNDS</a>
+              <a href="innovation.html#programs">IP DOSSIERS</a>
+              <a href="innovation.html#engage">CONTRACT R&amp;D</a>
+            </div>
+          </div>
+        </div>
+        <a href="about.html">ABOUT</a>
+        <a href="dossier.html">DOSSIER</a>
+        <a href="checkout.html">PAY</a>
+      </nav>
+      <div class="nav-right">
+        <a class="btn btn-gold" href="mailto:contact@tnt-labs.com?subject=Quote%20request" onclick="return window.tntContact?(window.tntContact(),false):true">GET A QUOTE</a>
+        <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="index.html">HOME</a><a href="analytical.html">ANALYTICAL</a><a href="extraction.html">EXTRACTION</a><a href="innovation.html">INNOVATION</a>
+    <a href="icp-ms.html">ICP-MS</a>
+    <a href="lcms.html">LC-MS/MS</a>
+    <a href="orbitrap.html">ORBITRAP</a>
+    <a href="gcms.html">GC-MS</a>
+    <a href="services.html">SERVICES</a>
+    <a href="checkout.html">PAY</a>
+    <a href="mailto:contact@tnt-labs.com?subject=Quote%20request" onclick="return window.tntContact?(window.tntContact(),false):true">QUOTE</a>
+      <a href="quality.html">QUALITY</a><a href="samples.html">SEND SAMPLES</a><a href="about.html">ABOUT</a>
+  </div>
+
+  <main>
+
+    <section class="inst-hero">
+      <p class="inst-id reveal"><span class="led"></span>REPORT&nbsp;FORMAT&nbsp;·&nbsp;CERTIFICATE&nbsp;OF&nbsp;ANALYSIS</p>
+      <h1 class="inst-name reveal d1">WHAT A REPORT<br /><em>LOOKS LIKE</em></h1>
+      <p class="inst-type reveal d2">METHOD REFERENCES · QC BATCH SUMMARY · ANALYST SIGN-OFF</p>
+      <p class="inst-role reveal d3">Every TNT report follows the same structure — sample identity, method-referenced results with limits of quantitation, the QC batch that proves the run, and a signing analyst. Format shown below with demonstration data.</p>
+
+      <div class="kpi-strip reveal d4">
+        <div class="kpi-stat"><b>METHOD</b><span>REFERENCED</span></div>
+        <div class="kpi-stat"><b>QC</b><span>PER&nbsp;BATCH</span></div>
+        <div class="kpi-stat"><b>LOQ</b><span>PER&nbsp;ANALYTE</span></div>
+        <div class="kpi-stat"><b>SIGNED</b><span>BY&nbsp;ANALYST</span></div>
+      </div>
+    </section>
+
+    <!-- SAMPLE REPORT -->
+    <section class="section" id="report">
+      <div class="sec-head reveal"><span class="sec-idx">01</span><h2>EXAMPLE CERTIFICATE</h2><span class="sec-rule"></span><span class="sec-tag">DEMONSTRATION&nbsp;DATA</span></div>
+      <p class="coa-banner">SAMPLE — NOT A CERTIFIED REPORT · DEMONSTRATION DATA ONLY</p>
+      <div class="coa-sheet reveal">
+        <div class="coa-watermark" aria-hidden="true"><span>SAMPLE</span></div>
+
+        <div class="coa-head">
+          <div>
+            <h3>TEXAS NUCLEAR TECHNOLOGIES</h3>
+            <p>2101 Gateway Dr, Irving, TX 75038<br />(817) 384-7003 · contact@tnt-labs.com</p>
+          </div>
+          <div class="coa-meta">
+            CERTIFICATE OF ANALYSIS<br />
+            REPORT&nbsp;# <b>TNT-0000-EX</b><br />
+            SAMPLE&nbsp;ID <b>EX-0000-A</b><br />
+            RECEIVED <b>MM/DD/YYYY</b> · REPORTED <b>MM/DD/YYYY</b>
+          </div>
+        </div>
+
+        <p class="coa-sect">SAMPLE INFORMATION</p>
+        <table class="tbl">
+          <tbody>
+            <tr><td>Client</td><td>[Client company name]</td></tr>
+            <tr><td>Matrix</td><td>Botanical extract — oil</td></tr>
+            <tr><td>Description</td><td>Winterized crude oil, lot [client lot #]</td></tr>
+            <tr><td>Chain-of-custody</td><td>COC-0000 — intact at receipt, condition normal</td></tr>
+          </tbody>
+        </table>
+
+        <p class="coa-sect">RESULTS — ELEMENTAL IMPURITIES · USP &lt;232&gt;/&lt;233&gt; · ICP-MS</p>
+        <table class="tbl">
+          <thead><tr><th>ANALYTE</th><th>RESULT</th><th>UNIT</th><th>LOQ</th><th>ACTION LIMIT</th><th>STATUS</th></tr></thead>
+          <tbody>
+            <tr><td>Arsenic (As)</td><td>0.04</td><td>µg/g</td><td>0.01</td><td>1.5</td><td>PASS</td></tr>
+            <tr><td>Cadmium (Cd)</td><td>&lt; 0.005</td><td>µg/g</td><td>0.005</td><td>0.5</td><td>PASS</td></tr>
+            <tr><td>Mercury (Hg)</td><td>&lt; 0.005</td><td>µg/g</td><td>0.005</td><td>1.5</td><td>PASS</td></tr>
+            <tr><td>Lead (Pb)</td><td>0.08</td><td>µg/g</td><td>0.01</td><td>0.5</td><td>PASS</td></tr>
+          </tbody>
+        </table>
+
+        <p class="coa-sect">RESULTS — RESIDUAL SOLVENTS · USP &lt;467&gt; · HEADSPACE GC-MS</p>
+        <table class="tbl">
+          <thead><tr><th>ANALYTE</th><th>RESULT</th><th>UNIT</th><th>LOQ</th><th>LIMIT</th><th>STATUS</th></tr></thead>
+          <tbody>
+            <tr><td>Ethanol</td><td>320</td><td>ppm</td><td>25</td><td>5000</td><td>PASS</td></tr>
+            <tr><td>Hexane</td><td>&lt; 25</td><td>ppm</td><td>25</td><td>290</td><td>PASS</td></tr>
+          </tbody>
+        </table>
+
+        <p class="coa-sect">QC BATCH SUMMARY — BATCH B-0000</p>
+        <table class="tbl">
+          <thead><tr><th>CHECK</th><th>RESULT</th><th>ACCEPTANCE</th><th>STATUS</th></tr></thead>
+          <tbody>
+            <tr><td>Method blank</td><td>&lt; LOQ all analytes</td><td>&lt; LOQ</td><td>PASS</td></tr>
+            <tr><td>Duplicate RPD</td><td>3.1%</td><td>≤ 20%</td><td>PASS</td></tr>
+            <tr><td>Spike recovery</td><td>97–103%</td><td>85–115%</td><td>PASS</td></tr>
+            <tr><td>Calibration linearity</td><td>R² &gt; 0.999</td><td>R² ≥ 0.995</td><td>PASS</td></tr>
+          </tbody>
+        </table>
+
+        <p class="coa-sect">NOTES</p>
+        <table class="tbl">
+          <tbody>
+            <tr><td>Uncertainty</td><td>Measurement uncertainty available on request for release-critical lots.</td></tr>
+            <tr><td>Scope</td><td>Results apply to the sample as received. Demonstration data — not for release use.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="coa-sign">
+          <div><b>ANALYST</b>[Name], Analyst I — Chemistry<br />SIGNATURE · DATE</div>
+          <div><b>QA RELEASE</b>[Name], QA Manager<br />SIGNATURE · DATE</div>
+          <div><b>END OF REPORT</b>Report # TNT-0000-EX · Page 1 of 1<br />contact@tnt-labs.com</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="inst-cta">
+      <h2 class="reveal">READY FOR A REAL ONE?</h2>
+      <p class="reveal d1">STANDARD&nbsp;24–72&nbsp;HR&nbsp;·&nbsp;QC&nbsp;DOCUMENTED&nbsp;PER&nbsp;BATCH</p>
+      <a class="btn btn-gold" href="mailto:contact@tnt-labs.com?subject=Quote%20request" onclick="return window.tntContact?(window.tntContact(),false):true">GET A QUOTE</a>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p>2101 GATEWAY DR<br /><span>IRVING, TX 75038</span></p>
+      </div>
+      <div class="footer-meta">
+        <a class="footer-mail" href="mailto:contact@tnt-labs.com">CONTACT@TNT-LABS.COM</a>
+        <a class="footer-mail" href="tel:+18173847003">(817) 384-7003</a>
+        <p class="footer-nav"><a href="index.html">HOME</a> · <a href="services.html">SERVICES</a> · <a href="quality.html">QUALITY</a> · <a href="samples.html">SEND SAMPLES</a> · <a href="about.html">ABOUT</a> · <a href="dossier.html">DOSSIER</a> · <a href="checkout.html">PAY</a></p>
+        <p class="footer-copy">© 2025 TEXAS NUCLEAR TECHNOLOGIES</p>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/contact.js"></script>
+  <div class="skyline" aria-hidden="true"></div>
+</body>
+</html>
