@@ -52,33 +52,46 @@ function row(label, value, opts) {
       'border-bottom:1px solid #1c2d4d;">' + esc(value) + '</td></tr>';
 }
 
+/* Echo every submitted field (not just a fixed set) so any form on the
+ * site — RFQ, dossier, sample intake — arrives complete. Known fields
+ * sort first in a sensible order; extras follow alphabetically. */
+var FIELD_ORDER = ["name", "company", "email", "contact", "phone", "service",
+                   "test", "matrix", "quantity", "turnaround", "estimate",
+                   "message", "notes", "dossier_spec"];
+
+function orderedKeys(p) {
+  var keys = Object.keys(p).filter(function (k) {
+    return k !== "action" && k !== "callback" && p[k];
+  });
+  keys.sort(function (a, b) {
+    var ia = FIELD_ORDER.indexOf(a), ib = FIELD_ORDER.indexOf(b);
+    if (ia < 0) ia = 99; if (ib < 0) ib = 99;
+    return (ia - ib) || (a < b ? -1 : 1);
+  });
+  return keys;
+}
+
 function quoteTable(p, stamp) {
+  var rows = "";
+  orderedKeys(p).forEach(function (k) {
+    var label = k.replace(/_/g, " ").toUpperCase();
+    rows += row(label, p[k], k === "estimate" ? { bold: true, size: "20px", bg: "#14233f" } : null);
+  });
   return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" ' +
     'style="max-width:560px;border:1px solid #1c2d4d;background:#0a1428;">' +
     '<tr><td colspan="2" style="padding:16px 18px;' +
       'font-family:Arial,sans-serif;font-size:13px;letter-spacing:3px;' +
       'color:#d4af37;background:#060d1b;border-bottom:2px solid #d4af37;">' +
       'TNT — NEW QUOTE REQUEST</td></tr>' +
-    row("NAME", p.name) +
-    row("COMPANY", p.company) +
-    row("EMAIL", p.email || p.contact) +
-    row("PHONE", p.phone) +
-    '<tr><td colspan="2" style="height:8px;background:#060d1b;padding:0;"></td></tr>' +
-    row("TEST", p.test) +
-    row("QUANTITY", p.quantity) +
-    row("TURNAROUND", p.turnaround) +
-    row("ESTIMATE", p.estimate, { bold: true, size: "20px", bg: "#14233f" }) +
-    row("NOTES", p.notes) +
+    rows +
     row("SUBMITTED", stamp) +
     '</table>';
 }
 
 function plainBody(p, stamp) {
-  var keys = ["name", "company", "email", "phone", "test", "quantity",
-              "turnaround", "estimate", "notes"];
-  var lines = ["NEW QUOTE REQUEST — tnt-testing.github.io/website", ""];
-  keys.forEach(function (k) {
-    if (p[k]) lines.push(k.toUpperCase() + ": " + p[k]);
+  var lines = ["NEW QUOTE REQUEST — tnt-labs.com", ""];
+  orderedKeys(p).forEach(function (k) {
+    lines.push(k.replace(/_/g, " ").toUpperCase() + ": " + p[k]);
   });
   lines.push("SUBMITTED: " + stamp);
   return lines.join("\n");

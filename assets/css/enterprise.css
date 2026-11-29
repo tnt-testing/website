@@ -615,6 +615,10 @@ main .section { padding-top: 48px; padding-bottom: 48px; }
 .brandmark .map-embed { border-color: rgba(176,141,70,.45); }
 .brandmark .map-embed iframe { height: 200px; }
 
+/* ---- h1 parity: sec-head h1 renders like the section h2; hero title spacing ---- */
+.sec-head h1 { font-size: 1.6rem; letter-spacing: 0.14em; margin: 0; }
+.hero-title { margin: 12px 0 14px; color: #F5F3EA; font-weight: 700; }
+
 /* ---- print rules (printable chain-of-custody + sample report) ---- */
 @media print {
   .nav, .contact-fab, .footer, .inst-cta, .skyline, .mobile-menu, .no-print,

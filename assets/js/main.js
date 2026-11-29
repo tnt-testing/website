@@ -1,9 +1,6 @@
 /* ============================================================
    TNT — main.js
-   Nav state · mobile menu · scroll reveals
-   Note: quote engine lives in assets/js/quote.js and is also
-   side-effect imported via <script type="module"> in index.html
-   (import './assets/js/quote.js') — quote.js is import-safe.
+   Nav state · mobile menu · scroll reveals · footer year
    ============================================================ */
 
 (function () {
@@ -13,6 +10,12 @@
   window.__TNT_BOOTED = true;
 
   function init() {
+    /* --- footer copyright year --- */
+    var year = String(new Date().getFullYear());
+    document.querySelectorAll(".footer-copy").forEach(function (el) {
+      el.textContent = el.textContent.replace(/20\d{2}/, year);
+    });
+
     /* --- nav state on scroll --- */
     var nav = document.querySelector(".nav");
     var onScroll = function () {
