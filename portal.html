@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Portal — Job Status Lookup | TNT Contract Laboratory</title>
+  <meta name="description" content="TNT client portal — check the status of testing, extraction and R&D jobs with your reference number and email. No password, one chain-of-custody record." />
+  <link rel="icon" type="image/jpeg" href="assets/img/logo-mark.jpg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/enterprise.css?v=13" />
+  <link rel="canonical" href="https://www.tnt-labs.com/portal.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Client Portal — Job Status Lookup | TNT Contract Laboratory" />
+  <meta property="og:description" content="Check the status of testing, extraction and R&D jobs with your reference number and email." />
+  <meta property="og:url" content="https://www.tnt-labs.com/portal.html" />
+  <meta property="og:image" content="https://www.tnt-labs.com/assets/img/lab-instrument-room.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    .lookup-card { max-width: 560px; border: 1px solid var(--ent-line, #DCD5C2); background: #fff; padding: 20px; }
+    .lookup-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .lookup-card label { display: block; font-size: 11px; letter-spacing: 0.14em; font-weight: 700; color: #6E6A5E; margin-bottom: 4px; }
+    .lookup-card input { width: 100%; padding: 10px 12px; border: 1px solid #DCD5C2; background: #fff; font-size: 14px; color: #1B1C21; box-sizing: border-box; }
+    .lookup-card input:focus { outline: 1px solid var(--gold, #B08D46); }
+    .lookup-hint { font-size: 12px; color: #6E6A5E; margin-top: 10px; }
+    .status-result { margin-top: 16px; }
+    .status-result .st-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--gold, #B08D46); padding-bottom: 8px; margin-bottom: 10px; }
+    .status-result .st-ref { font-weight: 800; letter-spacing: 0.12em; }
+    .status-result .st-stage { font-weight: 800; color: var(--gold, #B08D46); letter-spacing: 0.1em; }
+    .status-result dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px; margin: 0; font-size: 13px; }
+    .status-result dt { font-size: 11px; letter-spacing: 0.14em; font-weight: 700; color: #6E6A5E; }
+    .status-result dd { margin: 0; color: #1B1C21; }
+    .status-error { margin-top: 16px; padding: 12px 14px; border: 1px solid #DCD5C2; font-size: 13px; color: #6E6A5E; }
+    .rail { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .rail span { font-size: 11px; letter-spacing: 0.12em; font-weight: 700; padding: 4px 9px; border: 1px solid #DCD5C2; color: #6E6A5E; }
+    .rail span.on { background: #17181C; color: #E8E1CE; border-color: #17181C; }
+    @media (max-width: 560px) { .lookup-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html" aria-label="Texas Nuclear Technologies — home">
+        <span class="nav-word"><strong>TNT</strong><em>CONTRACT&nbsp;LAB</em></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">HOME</a>
+        <a href="analytical.html">ANALYTICAL</a>
+        <a href="extraction.html">EXTRACTION</a>
+        <a href="innovation.html">INNOVATION</a>
+    <a href="about.html">ABOUT</a>
+        <a href="dossier.html">DOSSIER</a>
+        <a href="checkout.html">PAY</a>
+      </nav>
+      <div class="nav-right">
+        <a class="btn btn-gold" href="mailto:contact@tnt-labs.com?subject=Quote%20request" onclick="return window.tntContact?(window.tntContact(),false):true">GET A QUOTE</a>
+        <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="index.html">HOME</a><a href="analytical.html">ANALYTICAL</a><a href="extraction.html">EXTRACTION</a><a href="innovation.html">INNOVATION</a>
+    <a href="services.html">SERVICES</a>
+    <a href="request.html">REQUEST</a>
+    <a href="checkout.html">PAY</a>
+    <a href="portal.html">PORTAL</a>
+    <a href="careers.html">CAREERS</a>
+    <a href="mailto:contact@tnt-labs.com?subject=Quote%20request" onclick="return window.tntContact?(window.tntContact(),false):true">QUOTE</a>
+    <a href="quality.html">QUALITY</a><a href="samples.html">SEND SAMPLES</a><a href="about.html">ABOUT</a>
+  </div>
+
+  <main>
+
+    <section class="inst-hero">
+      <p class="inst-id reveal"><span class="led"></span>CLIENT&nbsp;PORTAL&nbsp;·&nbsp;STATUS&nbsp;UPDATES</p>
+      <h1 class="inst-name reveal d1">TRACK YOUR<br /><em>WORK</em></h1>
+      <p class="inst-type reveal d2">REFERENCE + EMAIL · NO PASSWORD NEEDED</p>
+      <p class="inst-role reveal d3">Every job carries a reference number on its quote confirmation. Enter it with the email on the order to see where the batch stands — same record the lab desk sees.</p>
+
+      <div class="kpi-strip reveal d4">
+        <div class="kpi-stat"><b>&lt;1<i>HR</i></b><span>DESK&nbsp;RESPONSE</span></div>
+        <div class="kpi-stat"><b>1</b><span>CUSTODY&nbsp;RECORD</span></div>
+        <div class="kpi-stat"><b>24<i>/7</i></b><span>OPERATION</span></div>
+      </div>
+    </section>
+
+    <!-- 01 LOOKUP -->
+    <section class="section" id="lookup">
+      <div class="sec-head reveal"><span class="sec-idx">01</span><h2>STATUS LOOKUP</h2><span class="sec-rule"></span><span class="sec-tag">REFERENCE&nbsp;+&nbsp;EMAIL</span></div>
+      <p class="sec-lead reveal d1">Your reference is on the quote confirmation and the chain-of-custody — format TNT-####. Pair it with the email address on the order.</p>
+      <div class="lookup-card reveal d2">
+        <form id="status-form">
+          <div class="lookup-row">
+            <div>
+              <label for="ref">REFERENCE</label>
+              <input id="ref" name="ref" type="text" placeholder="TNT-1042" autocomplete="off" required />
+            </div>
+            <div>
+              <label for="email">EMAIL ON THE ORDER</label>
+              <input id="email" name="email" type="email" placeholder="you@company.com" required />
+            </div>
+          </div>
+          <button class="btn btn-gold" type="submit">CHECK STATUS</button>
+          <p class="lookup-hint">No account or password — the reference and email pair is the key. References are never guessable sequences shared across clients.</p>
+        </form>
+        <div class="status-result" id="status-result" hidden></div>
+        <div class="status-error" id="status-error" hidden></div>
+        <div class="rail" id="rail" hidden>
+          <span data-stage="RECEIVED">RECEIVED</span>
+          <span data-stage="IN PREP">IN PREP</span>
+          <span data-stage="ANALYSIS">ANALYSIS</span>
+          <span data-stage="QC REVIEW">QC REVIEW</span>
+          <span data-stage="REPORTED">REPORTED</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 HOW IT WORKS -->
+    <section class="section" id="how">
+      <div class="sec-head reveal"><span class="sec-idx">02</span><h2>HOW TRACKING WORKS</h2><span class="sec-rule"></span><span class="sec-tag">ONE&nbsp;RECORD</span></div>
+      <div class="proc-list">
+        <div class="proc-step reveal"><span class="proc-num">REF</span><div><h3>REFERENCE ISSUED AT INTAKE</h3><p>When your quote is accepted and the order is logged, the job gets a reference number — it's on your confirmation email and the chain-of-custody form that travels with the sample.</p></div></div>
+        <div class="proc-step reveal"><span class="proc-num">STAGE</span><div><h3>STATUS FOLLOWS THE BATCH</h3><p>The desk updates the record as the batch moves — received, in prep, analysis, QC review, reported. What the portal shows is the same line the lab desk is working from.</p></div></div>
+        <div class="proc-step reveal"><span class="proc-num">REPORT</span><div><h3>DELIVERY BY EMAIL</h3><p>Reports and certificates are delivered to the email on the order with the reference in the subject line. Need a re-issue or a copy to a colleague? Reply to that email or call the desk.</p></div></div>
+        <div class="proc-step reveal"><span class="proc-num">NDA</span><div><h3>CONFIDENTIAL BY DEFAULT</h3><p>Job details, notes and results stay between you and the lab — the portal never exposes client names, matrices or results, only the stage and timestamps tied to your reference.</p></div></div>
+      </div>
+    </section>
+
+    <section class="inst-cta">
+      <h2 class="reveal">CAN'T FIND YOUR REFERENCE?</h2>
+      <p class="reveal d1">THE&nbsp;DESK&nbsp;ANSWERS&nbsp;WITHIN&nbsp;1&nbsp;BUSINESS&nbsp;HOUR</p>
+      <a class="btn btn-gold" href="mailto:contact@tnt-labs.com?subject=Status%20question" onclick="return window.tntContact?(window.tntContact(),false):true">ASK THE DESK</a>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p>2101 GATEWAY DR<br /><span>IRVING, TX 75038</span></p>
+      </div>
+      <div class="footer-meta">
+        <a class="footer-mail" href="mailto:contact@tnt-labs.com">CONTACT@TNT-LABS.COM</a>
+        <a class="footer-mail" href="tel:+18173847003">(817) 384-7003</a>
+        <p class="footer-nav"><a href="index.html">HOME</a> · <a href="services.html">SERVICES</a> · <a href="quality.html">QUALITY</a> · <a href="samples.html">SEND SAMPLES</a> · <a href="about.html">ABOUT</a> · <a href="request.html">REQUEST</a> · <a href="dossier.html">DOSSIER</a> · <a href="checkout.html">PAY</a> · <a href="portal.html">PORTAL</a> · <a href="careers.html">CAREERS</a> · <a href="privacy.html">PRIVACY</a> · <a href="terms.html">TERMS</a></p>
+        <p class="footer-copy">© 2025 TEXAS NUCLEAR TECHNOLOGIES</p>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/contact.js"></script>
+  <script>
+    (function () {
+      var ENDPOINT = "https://script.google.com/macros/s/AKfycbxkbQmAwpDNOkrYvhp3xfjSLMXrpi4T4eBqJJm9VA6YbNzOPHFSjc0FglkG1DgCRmC7/exec";
+      var form = document.getElementById("status-form");
+      var result = document.getElementById("status-result");
+      var error = document.getElementById("status-error");
+      var rail = document.getElementById("rail");
+
+      window.tntStatus = function (data) {
+        if (data && data.found) {
+          error.hidden = true; result.hidden = false; rail.hidden = false;
+          result.innerHTML =
+            '<div class="st-head"><span class="st-ref">' + esc(data.ref) + '</span><span class="st-stage">' + esc(data.stage || "LOGGED") + '</span></div>' +
+            '<dl>' +
+            (data.service ? '<dt>SERVICE</dt><dd>' + esc(data.service) + '</dd>' : '') +
+            (data.updated ? '<dt>UPDATED</dt><dd>' + esc(data.updated) + '</dd>' : '') +
+            (data.notes ? '<dt>NOTES</dt><dd>' + esc(data.notes) + '</dd>' : '') +
+            '</dl>';
+          var stage = (data.stage || "").toUpperCase();
+          var hit = false;
+          Array.prototype.forEach.call(rail.children, function (el) {
+            var match = el.getAttribute("data-stage") === stage;
+            if (match) hit = true;
+            el.classList.toggle("on", match || (!hit && false));
+          });
+          if (!hit) Array.prototype.forEach.call(rail.children, function (el) {
+            el.classList.toggle("on", el.getAttribute("data-stage") === "RECEIVED" && stage.indexOf("RECEIVED") > -1);
+          });
+        } else {
+          result.hidden = true; rail.hidden = true; error.hidden = false;
+          error.textContent = (data && data.error)
+            ? "Status lookup is being finished on our end — call (817) 384-7003 or email the desk and we'll confirm your batch position directly."
+            : "No job matches that reference + email pair. Check the reference on your confirmation email — or call (817) 384-7003 and the desk will look it up.";
+        }
+      };
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        result.hidden = true; error.hidden = true; rail.hidden = true;
+        var cb = "tntStatus";
+        var url = ENDPOINT + "?action=status&ref=" + encodeURIComponent(form.ref.value.trim()) +
+          "&email=" + encodeURIComponent(form.email.value.trim()) + "&callback=" + cb;
+        var s = document.createElement("script");
+        s.src = url;
+        s.onerror = function () {
+          error.hidden = false;
+          error.textContent = "Lookup didn't connect — call (817) 384-7003 or email contact@tnt-labs.com and the desk will confirm your batch position.";
+        };
+        document.body.appendChild(s);
+      });
+    })();
+  </script>
+  <div class="skyline" aria-hidden="true"></div>
+</body>
+</html>

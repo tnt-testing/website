@@ -11,6 +11,20 @@
  * ───────────────────────────────────────────────────────────────────────
  * First-time deploy: see the previous version's notes or ask Devin.
  * Test: open the /exec URL in a browser → {"status":"ok","service":"tnt-quote"}
+ *
+ * ─── CLIENT PORTAL STATUS LOOKUP (portal.html) ──────────────────────────
+ * One-time setup:
+ * 1. Create a Google Sheet named "TNT Job Status" with header row:
+ *      ref | email | service | stage | updated | notes
+ *    e.g.  TNT-1042 | client@co.com | ICP-MS metals panel | ANALYSIS |
+ *          Nov 29, 2026 2:15 PM CT | Batch on instrument, QC review Friday
+ *    Valid stages: RECEIVED / IN PREP / ANALYSIS / QC REVIEW / REPORTED
+ * 2. Copy the sheet's ID from its URL (the long string between /d/ and /edit)
+ * 3. Apps Script → Project Settings → Script Properties → add
+ *      STATUS_SHEET_ID = <that ID>
+ * 4. Redeploy as above. Clients look up jobs at tnt-labs.com/portal.html
+ *    with reference + email — no passwords to manage.
+ * ───────────────────────────────────────────────────────────────────────
  */
 
 var NOTIFY = "texas.nuclear.technologies@gmail.com";
@@ -19,6 +33,7 @@ var TZ = "America/Chicago";
 function doGet(e) {
   var p = (e && e.parameter) || {};
   if (p.action === "checkout" || p.action === "invoice") return checkoutJsonp(p);
+  if (p.action === "status") return statusJsonp(p);
   if (p.action === "diag") {
     var keys = PropertiesService.getScriptProperties().getKeys();
     return ContentService
@@ -224,6 +239,49 @@ function checkoutJsonp(p) {
   return ContentService
     .createTextOutput(cb + "(" + JSON.stringify(out) + ");")
     .setMimeType(ContentService.MimeType.JAVASCRIPT);
+}
+
+/* ─── CLIENT PORTAL STATUS LOOKUP ─────────────────────────────────────
+ * GET ?action=status&ref=TNT-1042&email=client@co.com&callback=fn
+ * Reads the "TNT Job Status" sheet (STATUS_SHEET_ID in Script
+ * Properties). Match requires BOTH the reference and the email on the
+ * order, so a reference alone never exposes anything. Returns only
+ * stage/service/updated/notes — never client names or results.
+ * ──────────────────────────────────────────────────────────────────── */
+function statusJsonp(p) {
+  var out = lookupStatus(p);
+  var cb = String(p.callback || "callback").replace(/[^\w$.]/g, "");
+  return ContentService
+    .createTextOutput(cb + "(" + JSON.stringify(out) + ");")
+    .setMimeType(ContentService.MimeType.JAVASCRIPT);
+}
+
+function lookupStatus(p) {
+  var id = PropertiesService.getScriptProperties().getProperty("STATUS_SHEET_ID");
+  if (!id) return { found: false, error: "not_configured" };
+  var ref = String(p.ref || "").trim().toUpperCase();
+  var email = String(p.email || "").trim().toLowerCase();
+  if (!ref || email.indexOf("@") < 0) return { found: false };
+  var rows;
+  try {
+    rows = SpreadsheetApp.openById(id).getSheets()[0].getDataRange().getValues();
+  } catch (err) {
+    return { found: false, error: "not_configured" };
+  }
+  for (var i = 1; i < rows.length; i++) {
+    if (String(rows[i][0]).trim().toUpperCase() === ref &&
+        String(rows[i][1]).trim().toLowerCase() === email) {
+      return {
+        found: true,
+        ref: ref,
+        service: String(rows[i][2] || ""),
+        stage: String(rows[i][3] || "").toUpperCase(),
+        updated: String(rows[i][4] || ""),
+        notes: String(rows[i][5] || "")
+      };
+    }
+  }
+  return { found: false };
 }
 
 function doPost(e) {
