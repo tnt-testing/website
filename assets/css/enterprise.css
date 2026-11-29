@@ -653,10 +653,10 @@ main .section { padding-top: 26px !important; padding-bottom: 26px !important; }
 .acc-chip { font-size: .66rem !important; padding: 5px 9px !important; }
 
 /* ---- hero scale: full-landscape, brand-first hierarchy (final word) ---- */
-.eyebrow-brand .eb-text { font-size: clamp(1.9rem, 4vw, 3.5rem) !important; }
+.eyebrow-brand .eb-text { font-size: clamp(2.4rem, 5vw, 4.5rem) !important; }
 .hero-title { font-size: clamp(1.7rem, 3.6vw, 3rem) !important; max-width: 38ch !important; margin: 14px auto 10px !important; }
-.hero-quote { font-size: 1rem !important; letter-spacing: .32em !important; margin: 0 0 8px !important; }
-.hero-tag { font-size: clamp(1rem, 1.6vw, 1.25rem) !important; letter-spacing: .26em !important; margin: 0 0 14px !important; }
+.hero-quote { font-size: clamp(1.3rem, 2.2vw, 1.8rem) !important; letter-spacing: .28em !important; margin: 0 0 10px !important; }
+.hero-tag { font-size: clamp(1.25rem, 2vw, 1.6rem) !important; letter-spacing: .26em !important; margin: 0 0 16px !important; }
 .hero-sub { font-size: clamp(1.05rem, 1.5vw, 1.25rem) !important; max-width: 60ch !important; margin: 0 auto 26px !important; }
 
 /* FAQ accordion (sector pages + index) */
