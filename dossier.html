@@ -18,15 +18,13 @@
   <style>
     .dz-wrap { display: grid; grid-template-columns: 1fr; gap: clamp(24px,3vw,44px); align-items: start; }
     .dz-controls { margin-bottom: 20px; }
-    .dz-search { width: 100%; padding: 13px 15px; background: #14161B; border: 1px solid rgba(201,162,39,.4); color: #F5F3EA; font-family: var(--font-mono); font-size: 14px; letter-spacing: .08em; margin-bottom: 14px; }
+    .dz-filterbar { display: grid; grid-template-columns: 1fr 280px; gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 640px) { .dz-filterbar { grid-template-columns: 1fr; } }
+    .dz-search { width: 100%; padding: 12px 15px; background: #14161B; border: 1px solid rgba(201,162,39,.4); color: #F5F3EA; font-family: var(--font-mono); font-size: 14px; letter-spacing: .08em; }
     .dz-search::placeholder { color: #8A8577; }
     .dz-search:focus { border-color: var(--gold-2); outline: none; }
-    .dz-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
-    .dz-pill { padding: 9px 15px; background: #14161B; border: 1px solid rgba(201,162,39,.4); color: #E8E1CE; font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; font-weight: 600; cursor: pointer; transition: all .18s; }
-    .dz-pill i { font-style: normal; color: var(--gold-2); margin-left: 5px; font-weight: 700; }
-    .dz-pill:hover { background: #1F232B; border-color: var(--gold-2); color: #fff; }
-    .dz-pill.on { background: var(--gold-2); border-color: var(--gold-2); color: #0B0B0B; font-weight: 700; }
-    .dz-pill.on i { color: #0B0B0B; }
+    .dz-groupsel { width: 100%; padding: 12px; background: #14161B; border: 1px solid rgba(201,162,39,.4); color: #F5F3EA; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .1em; cursor: pointer; }
+    .dz-groupsel:focus { border-color: var(--gold-2); outline: none; }
     .dz-meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: .22em; color: var(--silver-dim); margin: 8px 0 0; }
     .dz-presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 6px; padding: 13px 14px; border: 1px solid rgba(201,162,39,.35); background: rgba(201,162,39,.05); }
     .dz-pr-lab { font-family: var(--font-mono); font-size: 11px; letter-spacing: .22em; color: var(--gold-2); margin-right: 4px; }
@@ -36,25 +34,26 @@
     .dz-grp span { font-family: var(--font-mono); font-size: 12px; letter-spacing: .26em; color: var(--gold-2); font-weight: 700; }
     .dz-grp i { font-family: var(--font-mono); font-size: 11px; color: var(--silver-dim); font-style: normal; }
     .dz-none { padding: 40px 0; text-align: center; font-family: var(--font-mono); font-size: 13px; letter-spacing: .12em; color: var(--silver-dim); }
-    .dz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 10px; }
-    .dz-list { max-height: 640px; overflow-y: auto; padding-right: 6px; }
+    .dz-rows { border-top: 1px solid var(--line-soft); }
+    .dz-list { max-height: 620px; overflow-y: auto; padding-right: 6px; }
     .dz-list::-webkit-scrollbar { width: 8px; }
     .dz-list::-webkit-scrollbar-thumb { background: var(--line-soft); }
-    .dz-card { position: relative; padding: 14px 13px 12px; border: 1px solid var(--line-soft); background: rgba(255,255,255,.02); cursor: pointer; transition: border-color .18s, background .18s, transform .18s, box-shadow .18s; }
-    .dz-card:hover { border-color: rgba(201,162,39,.6); transform: translateY(-2px); }
-    .dz-card.on { border-color: var(--gold-2); background: rgba(201,162,39,.10); box-shadow: 0 0 0 1px var(--gold-2), 0 6px 18px rgba(0,0,0,.35); }
-    .dz-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
-    .dz-check { width: 17px; height: 17px; border: 1px solid var(--line-soft); color: var(--gold-2); font-size: 12px; line-height: 17px; text-align: center; font-weight: 700; }
-    .dz-card.on .dz-check { border-color: var(--gold-2); background: var(--gold-2); color: #0B0B0B; }
-    .dz-badge { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .18em; padding: 3px 7px; border: 1px solid; }
+    .dz-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line-soft); background: rgba(255,255,255,.02); cursor: pointer; transition: background .15s; }
+    .dz-row:hover { background: rgba(201,162,39,.06); }
+    .dz-row.on { background: rgba(201,162,39,.12); }
+    .dz-check { width: 16px; height: 16px; flex: 0 0 auto; border: 1px solid var(--line-soft); color: var(--gold-2); font-size: 11px; line-height: 16px; text-align: center; font-weight: 700; }
+    .dz-row.on .dz-check { border-color: var(--gold-2); background: var(--gold-2); color: #0B0B0B; }
+    .dz-row-main { flex: 1 1 auto; min-width: 200px; }
+    .dz-badge { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .18em; padding: 3px 7px; border: 1px solid; flex: 0 0 auto; }
     .dz-badge.both { color: #8FC97E; border-color: rgba(140,200,125,.5); }
     .dz-badge.liq { color: #7FB6D9; border-color: rgba(127,182,217,.5); }
     .dz-badge.cap { color: #C9A95F; border-color: rgba(201,169,95,.5); }
-    .dz-name { font-family: var(--font-mono); font-size: 13.5px; letter-spacing: .04em; color: var(--silver); font-weight: 600; line-height: 1.35; min-height: 2.6em; }
-    .dz-card.on .dz-name { color: #fff; }
-    .dz-cat { font-size: 10.5px; color: var(--silver-dim); letter-spacing: .1em; margin-top: 5px; line-height: 1.45; }
-    .dz-note { font-size: 10.5px; color: #C9A95F; margin-top: 6px; line-height: 1.45; }
-    .dz-dose { display: flex; align-items: center; gap: 5px; margin-top: 10px; }
+    .dz-name { font-family: var(--font-mono); font-size: 13px; letter-spacing: .04em; color: var(--silver); font-weight: 600; line-height: 1.3; }
+    .dz-row.on .dz-name { color: #fff; }
+    .dz-cat { display: inline; font-size: 10.5px; color: var(--silver-dim); letter-spacing: .1em; line-height: 1.4; }
+    .dz-note { display: inline; font-size: 10.5px; color: #C9A95F; line-height: 1.4; }
+    .dz-cat + .dz-note::before { content: " — "; color: var(--silver-dim); }
+    .dz-dose { display: flex; align-items: center; gap: 5px; margin-left: auto; flex: 0 0 auto; }
     .dz-dose input { width: 100%; min-width: 48px; padding: 6px 7px; background: rgba(255,255,255,.06); border: 1px solid var(--line-soft); color: var(--silver); font-family: var(--font-mono); font-size: 13px; text-align: right; }
     .dz-dose input:focus { border-color: var(--gold-2); outline: none; }
     .dz-dose em { font-style: normal; font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; color: var(--silver-dim); white-space: nowrap; }
@@ -187,8 +186,10 @@
       <div class="dz-wrap reveal">
         <div>
           <div class="dz-controls">
-            <input class="dz-search" id="dzSearch" type="text" placeholder="FILTER COMPOUNDS — e.g., adaptogen, sleep, joint, focus…">
-            <div class="dz-pills" id="dzPills"></div>
+            <div class="dz-filterbar">
+              <input class="dz-search" id="dzSearch" type="text" placeholder="FILTER COMPOUNDS — e.g., adaptogen, sleep, joint, focus…">
+              <select class="dz-groupsel" id="dzGroupSel" aria-label="Filter by category"></select>
+            </div>
             <div class="dz-presets" id="dzPresets"></div>
             <p class="dz-meta" id="dzCount"></p>
           </div>
@@ -466,7 +467,7 @@ var DB = [
     var CAP_FILL = 750;
     var list = document.getElementById('dzList'), spec = document.getElementById('dzSpec'),
         form = document.getElementById('dzForm'), specJson = document.getElementById('dzSpecJson'),
-        formSel = document.getElementById('dzFormSel'), pills = document.getElementById('dzPills'),
+        formSel = document.getElementById('dzFormSel'), groupSel = document.getElementById('dzGroupSel'),
         presetRow = document.getElementById('dzPresets'), searchEl = document.getElementById('dzSearch'),
         countEl = document.getElementById('dzCount');
 
@@ -475,26 +476,27 @@ var DB = [
       if (row[4]) return '<span class="dz-badge liq">LIQ</span>';
       return '<span class="dz-badge cap">CAP</span>';
     }
-    function renderPills() {
-      pills.innerHTML = '<button class="dz-pill' + (activeGrp === 'all' ? ' on' : '') + '" data-g="all">ALL COMPOUNDS</button>';
+    function renderGroups() {
+      var opts = '<option value="all">ALL COMPOUNDS (' + DB.length + ')</option>';
       GROUPS.forEach(function (g) {
         var n = DB.filter(function (r) { return grpOf(r) === g[0]; }).length;
         if (!n) return;
-        pills.innerHTML += '<button class="dz-pill' + (activeGrp === g[0] ? ' on' : '') + '" data-g="' + g[0] + '">' + g[1] + ' <i>' + n + '</i></button>';
+        opts += '<option value="' + g[0] + '">' + g[1] + ' — ' + n + '</option>';
       });
+      groupSel.innerHTML = opts;
     }
     function renderPresets() {
       presetRow.innerHTML = '<span class="dz-pr-lab">PRESET BUILDS —</span>' + PRESETS.map(function (p, i) {
         return '<button class="dz-preset" data-p="' + i + '">' + p[0] + '</button>';
       }).join('');
     }
-    function card(row) {
+    function rowHtml(row) {
       var name = row[0], on = sel[name] !== undefined;
-      return '<div class="dz-card' + (on ? ' on' : '') + '" data-n="' + name.replace(/"/g, '&quot;') + '">' +
-        '<div class="dz-card-top"><span class="dz-check">' + (on ? '✓' : '') + '</span>' + formBadge(row) + '</div>' +
-        '<div class="dz-name">' + name + '</div>' +
+      return '<div class="dz-row' + (on ? ' on' : '') + '" data-n="' + name.replace(/"/g, '&quot;') + '">' +
+        '<span class="dz-check">' + (on ? '✓' : '') + '</span>' +
+        '<div class="dz-row-main"><div class="dz-name">' + name + ' &nbsp;' + formBadge(row) + '</div>' +
         '<div class="dz-cat">' + row[1].toUpperCase() + '</div>' +
-        (row[5] ? '<div class="dz-note">' + row[5] + '</div>' : '') +
+        (row[5] ? '<div class="dz-note">' + row[5] + '</div>' : '') + '</div>' +
         '<div class="dz-dose"><button class="dz-step" data-d="-1" type="button">−</button>' +
         '<input type="number" min="0.05" max="5000" step="any" value="' + (on ? sel[name] : row[2]) + '">' +
         '<button class="dz-step" data-d="1" type="button">+</button><em>MG/SRV</em></div></div>';
@@ -511,11 +513,11 @@ var DB = [
         });
         if (!rows.length) return;
         if (activeGrp === 'all') html += '<div class="dz-grp"><span>' + g[1] + '</span><i>' + rows.length + '</i></div>';
-        html += '<div class="dz-grid">' + rows.map(card).join('') + '</div>';
+        html += '<div class="dz-rows">' + rows.map(rowHtml).join('') + '</div>';
         shown += rows.length;
       });
       var other = DB.filter(function (r) { return grpOf(r) === 'other' && activeGrp === 'all' && (!f || (r[0] + ' ' + r[1]).toLowerCase().indexOf(f) >= 0); });
-      if (other.length) { html += '<div class="dz-grp"><span>OTHER</span><i>' + other.length + '</i></div><div class="dz-grid">' + other.map(card).join('') + '</div>'; shown += other.length; }
+      if (other.length) { html += '<div class="dz-grp"><span>OTHER</span><i>' + other.length + '</i></div><div class="dz-rows">' + other.map(rowHtml).join('') + '</div>'; shown += other.length; }
       list.innerHTML = html || '<div class="dz-none">NO MATCH — custom compounds quoted via the form below</div>';
       countEl.textContent = shown + ' COMPOUNDS';
     }
@@ -544,9 +546,8 @@ var DB = [
       if (liqBlocked.length && formSel.value === 'LIQUID') formSel.value = 'BEST FIT';
       specJson.value = names.map(function (n) { return n + ' @ ' + sel[n] + 'mg'; }).join(' | ') + ' || TOTAL ' + total + 'mg/serving';
     }
-    pills.addEventListener('click', function (e) {
-      var b = e.target.closest('.dz-pill'); if (!b) return;
-      activeGrp = b.dataset.g; renderPills(); render();
+    groupSel.addEventListener('change', function () {
+      activeGrp = groupSel.value; render();
     });
     presetRow.addEventListener('click', function (e) {
       var b = e.target.closest('.dz-preset'); if (!b) return;
@@ -558,7 +559,7 @@ var DB = [
     });
     searchEl.addEventListener('input', render);
     list.addEventListener('click', function (e) {
-      var cardEl = e.target.closest('.dz-card'); if (!cardEl) return;
+      var cardEl = e.target.closest('.dz-row'); if (!cardEl) return;
       var name = cardEl.dataset.n;
       var step = e.target.closest('.dz-step');
       if (step) {
@@ -575,7 +576,7 @@ var DB = [
     });
     list.addEventListener('input', function (e) {
       if (e.target.tagName !== 'INPUT') return;
-      var name = e.target.closest('.dz-card').dataset.n;
+      var name = e.target.closest('.dz-row').dataset.n;
       if (sel[name] !== undefined) { sel[name] = +e.target.value || 0; update(); }
     });
     spec.addEventListener('click', function (e) {
@@ -706,7 +707,7 @@ var DB = [
       document.getElementById('dzSpec').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     gfInit();
-    renderPills(); renderPresets(); render(); update();
+    renderGroups(); renderPresets(); render(); update();
   })();
   </script>
 
