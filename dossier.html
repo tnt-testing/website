@@ -16,15 +16,15 @@
   <link rel="stylesheet" href="assets/css/components.css" />
   <link rel="stylesheet" href="assets/css/enterprise.css?v=17" />
   <style>
-    .dz-wrap { display: grid; grid-template-columns: 1.25fr .8fr; gap: clamp(24px,3vw,44px); align-items: start; }
-    @media (max-width: 900px) { .dz-wrap { grid-template-columns: 1fr; } }
+    .dz-wrap { display: grid; grid-template-columns: 1fr; gap: clamp(24px,3vw,44px); align-items: start; }
     .dz-controls { margin-bottom: 20px; }
-    .dz-search { width: 100%; padding: 13px 15px; background: rgba(255,255,255,.04); border: 1px solid var(--line-soft); color: var(--silver); font-family: var(--font-mono); font-size: 14px; letter-spacing: .08em; margin-bottom: 14px; }
+    .dz-search { width: 100%; padding: 13px 15px; background: #14161B; border: 1px solid rgba(201,162,39,.4); color: #F5F3EA; font-family: var(--font-mono); font-size: 14px; letter-spacing: .08em; margin-bottom: 14px; }
+    .dz-search::placeholder { color: #8A8577; }
     .dz-search:focus { border-color: var(--gold-2); outline: none; }
     .dz-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
-    .dz-pill { padding: 8px 13px; background: rgba(255,255,255,.03); border: 1px solid var(--line-soft); color: var(--silver-dim); font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .14em; cursor: pointer; transition: all .18s; }
-    .dz-pill i { font-style: normal; color: var(--gold-2); margin-left: 4px; }
-    .dz-pill:hover { border-color: var(--gold-2); color: var(--silver); }
+    .dz-pill { padding: 9px 15px; background: #14161B; border: 1px solid rgba(201,162,39,.4); color: #E8E1CE; font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; font-weight: 600; cursor: pointer; transition: all .18s; }
+    .dz-pill i { font-style: normal; color: var(--gold-2); margin-left: 5px; font-weight: 700; }
+    .dz-pill:hover { background: #1F232B; border-color: var(--gold-2); color: #fff; }
     .dz-pill.on { background: var(--gold-2); border-color: var(--gold-2); color: #0B0B0B; font-weight: 700; }
     .dz-pill.on i { color: #0B0B0B; }
     .dz-meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: .22em; color: var(--silver-dim); margin: 8px 0 0; }
@@ -60,7 +60,7 @@
     .dz-dose em { font-style: normal; font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; color: var(--silver-dim); white-space: nowrap; }
     .dz-step { width: 24px; height: 26px; flex: 0 0 auto; background: rgba(255,255,255,.05); border: 1px solid var(--line-soft); color: var(--gold-2); font-size: 15px; cursor: pointer; line-height: 1; }
     .dz-step:hover { border-color: var(--gold-2); }
-    .dz-panel { position: sticky; top: calc(var(--nav-h) + 20px); border: 1px solid rgba(201,162,39,.55); padding: 24px; background: linear-gradient(180deg, rgba(201,162,39,.07), rgba(255,255,255,.02)); box-shadow: 0 10px 40px rgba(0,0,0,.4); }
+    .dz-panel { border: 1px solid rgba(201,162,39,.55); padding: 24px; background: linear-gradient(180deg, rgba(201,162,39,.07), rgba(255,255,255,.02)); box-shadow: 0 10px 40px rgba(0,0,0,.4); max-width: 760px; }
     .dz-panel > h3 { font-family: var(--font-mono); font-size: 13px; letter-spacing: .3em; color: var(--gold-2); margin: 0 0 6px; }
     .dz-panel-sub { font-size: 11px; color: var(--silver-dim); letter-spacing: .14em; margin: 0 0 16px; font-family: var(--font-mono); }
     .dz-empty { font-size: 13px; color: var(--silver-dim); line-height: 1.7; }
@@ -197,7 +197,7 @@
         <div class="dz-panel">
           <h3>YOUR BUILD</h3>
           <p class="dz-panel-sub">CUSTOM FORMULATION DOSSIER — SCOPED BY A PROJECT SCIENTIST</p>
-          <div id="dzSpec"><p class="dz-empty">Your build sheet is empty.<br><br>Select compounds on the left — or start from a preset build and tune it. Every dossier is bench-verified before production.</p></div>
+          <div id="dzSpec"><p class="dz-empty">Your build sheet is empty.<br><br>Select compounds above — or start from a preset build and tune it. Every dossier is bench-verified before production.</p></div>
           <form class="rfq-form" data-subject="TNT Dossier Request" novalidate id="dzForm" hidden>
             <input type="hidden" name="dossier_spec" id="dzSpecJson">
             <div class="dz-field"><span>NAME *</span><input type="text" name="name" required autocomplete="name"></div>
@@ -522,7 +522,7 @@ var DB = [
     function update() {
       var names = Object.keys(sel);
       if (!names.length) {
-        spec.innerHTML = '<p class="dz-empty">Your build sheet is empty.<br><br>Select compounds on the left — or start from a preset build and tune it. Every dossier is bench-verified before production.</p>';
+        spec.innerHTML = '<p class="dz-empty">Your build sheet is empty.<br><br>Select compounds above — or start from a preset build and tune it. Every dossier is bench-verified before production.</p>';
         form.hidden = true; return;
       }
       var total = 0, liqBlocked = [], html = '<div class="dz-spec"><div class="dz-spec-h">FORMULA — ' + names.length + ' COMPOUNDS</div><table>';
