@@ -74,14 +74,14 @@
   letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
 }
-.kpi-stat b i { font-style: normal; font-size: 0.55em; color: var(--silver-dim); }
+.kpi-stat b i { font-style: normal; font-size: 0.55em; color: var(--silver); }
 .kpi-stat span {
   display: block;
   margin-top: 8px;
   font-family: var(--font-mono);
   font-size: 15.5px;
   letter-spacing: 0.26em;
-  color: var(--silver-dim);
+  color: var(--silver);
 }
 
 /* ---------- COMPOUND KPI CARDS ---------- */

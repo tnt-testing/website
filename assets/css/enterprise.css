@@ -439,9 +439,9 @@ body { font-size: .92rem; }
 .inst-hero .inst-name { color: #F4EFDD; margin: 12px 0 14px; }
 .inst-hero .inst-type { color: #B08D46; }
 .inst-hero .inst-role { color: #CFC8B4; max-width: 640px; }
-.inst-hero .kpi-stat { border-color: rgba(176,141,70,.4); background: rgba(255,255,255,.03); }
-.inst-hero .kpi-stat b { color: #B08D46; }
-.inst-hero .kpi-stat span { color: #9C947F; }
+.inst-hero .kpi-stat { border-color: rgba(176,141,70,.45); background: rgba(255,255,255,.07); }
+.inst-hero .kpi-stat b { color: #D9B968; }
+.inst-hero .kpi-stat span { color: #D8CFBB; }
 
 /* home hero: tighter + stat band solid */
 .hero { min-height: 56vh; }
@@ -581,6 +581,17 @@ main .section { padding-top: 48px; padding-bottom: 48px; }
 .nav.scrolled {
   background: rgba(247, 245, 236, 0.97) !important;
   border-bottom-color: var(--line) !important;
+}
+
+/* ---- mobile: solid bar, titles wrap ---- */
+@media (max-width: 720px) {
+  .nav {
+    background: #F7F5EC;
+    border-bottom-color: var(--line) !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .sec-head h2, .section h2, h1, h2 { white-space: normal !important; }
 }
 
 /* ---- definitions blocks ---- */
