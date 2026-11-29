@@ -14,7 +14,23 @@
   <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/layout.css" />
   <link rel="stylesheet" href="assets/css/components.css" />
-  <link rel="stylesheet" href="assets/css/enterprise.css?v=18" />
+  <link rel="stylesheet" href="assets/css/enterprise.css?v=19" />
+  <style>
+    .job { border: 1px solid var(--line-soft, #DCD5C2); border-bottom: 0; background: #fff; }
+    .job:last-child { border-bottom: 1px solid var(--line-soft, #DCD5C2); }
+    .job summary { cursor: pointer; list-style: none; padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+    .job summary::-webkit-details-marker { display: none; }
+    .job summary::after { content: "+"; color: var(--gold, #B08D46); font-weight: 700; margin-left: auto; }
+    .job[open] summary::after { content: "–"; }
+    .job-title { font-weight: 800; font-size: .95rem; letter-spacing: .06em; }
+    .job-meta { font-family: var(--font-mono, monospace); font-size: 10.5px; letter-spacing: .12em; color: #6E6A5E; }
+    .job-body { padding: 0 16px 16px; border-top: 1px dashed var(--line-soft, #DCD5C2); font-size: .84rem; line-height: 1.55; }
+    .job-body h4 { font-size: 11px; letter-spacing: .18em; color: var(--gold, #B08D46); margin: 12px 0 4px; }
+    .job-body ul { margin: 0 0 4px; padding-left: 18px; }
+    .job-body li { margin-bottom: 2px; }
+    .job-apply { margin-top: 10px; display: inline-block; padding: 8px 16px; background: var(--gold, #B08D46); color: #0B0B0B; font-family: var(--font-mono, monospace); font-size: 11px; letter-spacing: .18em; font-weight: 700; border: 0; cursor: pointer; }
+    .app-wrap { max-width: 720px; border: 1px solid var(--line-soft, #DCD5C2); background: #fff; padding: 20px; }
+  </style>
   <link rel="canonical" href="https://www.tnt-labs.com/careers.html" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Careers — Build the Lab | TNT Contract Laboratory" />
@@ -75,16 +91,95 @@
       </div>
     </section>
 
-    <!-- 01 ROLES -->
+    <!-- 01 OPEN POSITIONS -->
     <section class="section" id="roles">
-      <div class="sec-head reveal"><span class="sec-idx">01</span><h2>ROLE TRACKS</h2><span class="sec-rule"></span><span class="sec-tag">AS&nbsp;DEPARTMENTS&nbsp;RAMP</span></div>
-      <p class="sec-lead reveal d1">Four tracks, one lab. Titles and openings post as departments come online — if your track isn't open yet, apply anyway; bench practicals are scheduled in the order applications arrive.</p>
-      <div class="proc-list">
-        <div class="proc-step reveal"><span class="proc-num">MS</span><div><h3>ANALYTICAL CHEMIST</h3><p>Runs and reports on ICP-MS, LC-MS/MS, GC-MS and exact-MS platforms — method execution, calibration, batch QC and signed reporting. Degree in chemistry or equivalent bench experience; compendial-method familiarity (USP/EPA/AOAC) is the differentiator.</p></div></div>
-        <div class="proc-step reveal"><span class="proc-num">TECH</span><div><h3>LABORATORY TECHNICIAN</h3><p>Sample intake, preparation, glassware, logging and instrument support — the hands the custody record depends on. Detail-driven; prior lab or production experience helps but training is part of the role.</p></div></div>
-        <div class="proc-step reveal"><span class="proc-num">OPS</span><div><h3>EXTRACTION OPERATOR</h3><p>Operates extraction and refinement equipment on production runs — batch records, in-process checks, sanitation and turnaround discipline. Mechanical aptitude and process-plant or production-floor experience transfer well.</p></div></div>
-        <div class="proc-step reveal"><span class="proc-num">QA</span><div><h3>QA / QC COORDINATOR</h3><p>Document control, audit trails, batch-record review and release oversight — independent eyes on every reported number. Quality-systems experience (ISO/IEC 17025, cGMP or 21 CFR Part 11 environments) preferred.</p></div></div>
-      </div>
+      <div class="sec-head reveal"><span class="sec-idx">01</span><h2>OPEN POSITIONS</h2><span class="sec-rule"></span><span class="sec-tag">CLICK&nbsp;A&nbsp;ROLE&nbsp;·&nbsp;APPLY&nbsp;BELOW</span></div>
+      <p class="sec-lead reveal d1">Departments are staffing up as operations scale. Expand a role for the full description and requirements, then apply at the bottom — bench practicals are scheduled in the order applications arrive.</p>
+
+      <details class="job" id="job-chemist">
+        <summary><span class="job-title">ANALYTICAL CHEMIST</span><span class="job-meta">ANALYTICAL DEPT · FULL-TIME · ROTATING SHIFTS</span></summary>
+        <div class="job-body">
+          <p>Owns instrument time on ICP-MS, LC-MS/MS, GC-MS and exact-MS platforms — from calibration through signed reporting.</p>
+          <h4>RESPONSIBILITIES</h4>
+          <ul>
+            <li>Execute compendial-referenced methods (USP, EPA, AOAC families) on production batches</li>
+            <li>Run calibrations and batch QC — blanks, duplicates, spike recoveries — and evaluate acceptance criteria</li>
+            <li>Review and sign analytical reports under the lab's dual sign-off policy</li>
+            <li>Maintain audit-trailed instrument records (21 CFR Part 11-aligned software)</li>
+            <li>Flag out-of-spec results and document deviations</li>
+          </ul>
+          <h4>REQUIREMENTS</h4>
+          <ul>
+            <li>BS in chemistry or equivalent bench experience on mass-spec platforms</li>
+            <li>Compendial-method familiarity is the differentiator</li>
+            <li>Documentation discipline — you sign what you report</li>
+          </ul>
+          <button class="job-apply" data-role="ANALYTICAL CHEMIST" type="button">APPLY FOR THIS ROLE →</button>
+        </div>
+      </details>
+
+      <details class="job" id="job-tech">
+        <summary><span class="job-title">LABORATORY TECHNICIAN</span><span class="job-meta">OPERATIONS · FULL-TIME · DAY &amp; NIGHT SHIFTS</span></summary>
+        <div class="job-body">
+          <p>The hands the custody record depends on — intake, preparation, logging and instrument support across all departments.</p>
+          <h4>RESPONSIBILITIES</h4>
+          <ul>
+            <li>Receive, log and prep samples at intake — condition, quantity, timestamps on the custody record</li>
+            <li>Glassware, reagent and consumables management; instrument support and bench turnover</li>
+            <li>Document every handoff — nothing moves off-record</li>
+            <li>Support analysts during batch runs (weighing, dilutions, vial prep)</li>
+          </ul>
+          <h4>REQUIREMENTS</h4>
+          <ul>
+            <li>Detail-driven — accuracy over speed, always</li>
+            <li>Prior lab, production or clean-room experience helps; full training provided</li>
+            <li>Comfortable on rotating shifts in a 24/7 operation</li>
+          </ul>
+          <button class="job-apply" data-role="LABORATORY TECHNICIAN" type="button">APPLY FOR THIS ROLE →</button>
+        </div>
+      </details>
+
+      <details class="job" id="job-ops">
+        <summary><span class="job-title">EXTRACTION OPERATOR</span><span class="job-meta">EXTRACTION DEPT · FULL-TIME · ROTATING SHIFTS</span></summary>
+        <div class="job-body">
+          <p>Operates extraction and refinement equipment on production runs — UMAE and supercritical-CO2 skids through downstream finishing.</p>
+          <h4>RESPONSIBILITIES</h4>
+          <ul>
+            <li>Run production batches to the approved spec — loading, in-process checks, discharge</li>
+            <li>Keep batch records and log in-process measurements in real time</li>
+            <li>Sanitation, line clearance and turnaround between runs</li>
+            <li>Coordinate with analytical on in-process and release samples</li>
+          </ul>
+          <h4>REQUIREMENTS</h4>
+          <ul>
+            <li>Mechanical aptitude — pumps, vessels, valves, gauges</li>
+            <li>Process-plant or production-floor experience transfers directly</li>
+            <li>Batch-record discipline; comfortable on rotating shifts</li>
+          </ul>
+          <button class="job-apply" data-role="EXTRACTION OPERATOR" type="button">APPLY FOR THIS ROLE →</button>
+        </div>
+      </details>
+
+      <details class="job" id="job-qa">
+        <summary><span class="job-title">QA / QC COORDINATOR</span><span class="job-meta">QUALITY · FULL-TIME · DAY SHIFT</span></summary>
+        <div class="job-body">
+          <p>Independent eyes on every reported number — document control, audit trails and release oversight across the lab.</p>
+          <h4>RESPONSIBILITIES</h4>
+          <ul>
+            <li>Control SOPs, method files and controlled documents — versioning and retrieval</li>
+            <li>Review batch records and audit trails before release sign-off</li>
+            <li>Coordinate client audits and supplier-qualification requests</li>
+            <li>Track deviations, CAPAs and calibration/maintenance schedules</li>
+          </ul>
+          <h4>REQUIREMENTS</h4>
+          <ul>
+            <li>Quality-systems experience — ISO/IEC 17025, cGMP or 21 CFR Part 11 environments</li>
+            <li>Comfortable saying "no" when the record doesn't support release</li>
+            <li>Organized, documented, audit-ready by default</li>
+          </ul>
+          <button class="job-apply" data-role="QA / QC COORDINATOR" type="button">APPLY FOR THIS ROLE →</button>
+        </div>
+      </details>
     </section>
 
     <!-- 02 PATH -->
@@ -109,10 +204,42 @@
       </div>
     </section>
 
-    <section class="inst-cta">
-      <h2 class="reveal">APPLY — RESUME + TRACK + AVAILABILITY</h2>
-      <p class="reveal d1">SUBJECT&nbsp;LINE:&nbsp;CAREERS&nbsp;—&nbsp;[ROLE&nbsp;TRACK]</p>
-      <a class="btn btn-gold" href="mailto:contact@tnt-labs.com?subject=Careers%20—%20application">APPLY BY EMAIL</a>
+    <!-- 04 APPLY -->
+    <section class="section" id="apply">
+      <div class="sec-head reveal"><span class="sec-idx">04</span><h2>APPLY</h2><span class="sec-rule"></span><span class="sec-tag">REVIEWED&nbsp;IN&nbsp;ORDER&nbsp;RECEIVED</span></div>
+      <p class="sec-lead reveal d1">Pick the role, tell us your availability and what you've done at the bench. We respond within 1 business day — strong applications go straight to a paid bench practical.</p>
+      <div class="app-wrap reveal d2">
+        <form class="rfq-form mm-form" data-subject="TNT Career Application" novalidate>
+          <div class="mm-grid">
+            <label class="mm-field"><span>NAME *</span><input type="text" name="name" required autocomplete="name" /></label>
+            <label class="mm-field"><span>EMAIL *</span><input type="email" name="email" required autocomplete="email" /></label>
+            <label class="mm-field"><span>PHONE</span><input type="tel" name="phone" autocomplete="tel" /></label>
+            <label class="mm-field"><span>ROLE *</span>
+              <select name="role" id="appRole" required>
+                <option value="">SELECT…</option>
+                <option>ANALYTICAL CHEMIST</option>
+                <option>LABORATORY TECHNICIAN</option>
+                <option>EXTRACTION OPERATOR</option>
+                <option>QA / QC COORDINATOR</option>
+                <option>GENERAL — KEEP ME ON FILE</option>
+              </select></label>
+            <label class="mm-field"><span>SHIFT AVAILABILITY</span>
+              <select name="shift">
+                <option value="">SELECT…</option>
+                <option>DAY</option>
+                <option>NIGHT</option>
+                <option>ROTATING — EITHER</option>
+              </select></label>
+            <label class="mm-field"><span>START DATE</span><input type="text" name="start_date" placeholder="e.g., immediately, 2 weeks" /></label>
+            <label class="mm-field full"><span>EXPERIENCE *</span><textarea name="experience" rows="4" required placeholder="Relevant bench, lab or production experience — instruments, environments, industries"></textarea></label>
+            <label class="mm-field full"><span>RESUME LINK OR NOTES</span><textarea name="resume_notes" rows="2" placeholder="Link to resume/LinkedIn, or paste a short summary"></textarea></label>
+          </div>
+          <button type="submit" class="mm-submit" style="margin-top:14px;">SUBMIT APPLICATION</button>
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+        </form>
+        <div class="rfq-done" hidden>APPLICATION RECEIVED<b>REVIEWED IN ORDER RECEIVED · RESPONSE WITHIN 1 BUSINESS DAY</b></div>
+        <p class="dz-tn" style="margin-top:12px;">Prefer email? Send a resume, role and availability to <a href="mailto:contact@tnt-labs.com?subject=Careers%20—%20application">contact@tnt-labs.com</a> — subject "CAREERS — [ROLE]". TNT is an equal-opportunity employer.</p>
+      </div>
     </section>
 
   </main>
@@ -125,7 +252,12 @@
       <div class="footer-meta">
         <a class="footer-mail" href="mailto:contact@tnt-labs.com">CONTACT@TNT-LABS.COM</a>
         <a class="footer-mail" href="tel:+18173847003">(817) 384-7003</a>
-        <p class="footer-nav"><a href="index.html">HOME</a> · <a href="services.html">SERVICES</a> · <a href="quality.html">QUALITY</a> · <a href="samples.html">SEND SAMPLES</a> · <a href="about.html">ABOUT</a> · <a href="request.html">REQUEST</a> · <a href="dossier.html">DOSSIER</a> · <a href="checkout.html">PAY</a> · <a href="portal.html">PORTAL</a> · <a href="careers.html">CAREERS</a> · <a href="privacy.html">PRIVACY</a> · <a href="terms.html">TERMS</a></p>
+<div class="footer-cols">
+        <div class="footer-col"><b>SERVICES</b><a href="analytical.html">ANALYTICAL</a><a href="extraction.html">EXTRACTION</a><a href="innovation.html">INNOVATION</a><a href="services.html">SERVICE MENU</a></div>
+        <div class="footer-col"><b>THE LAB</b><a href="about.html">ABOUT</a><a href="quality.html">QUALITY</a><a href="samples.html">SEND SAMPLES</a><a href="careers.html">CAREERS</a></div>
+        <div class="footer-col"><b>CLIENTS</b><a href="portal.html">PORTAL</a><a href="dossier.html">DOSSIER</a><a href="request.html">REQUEST QUOTE</a><a href="checkout.html">PAY</a></div>
+        <div class="footer-col"><b>LEGAL</b><a href="privacy.html">PRIVACY</a><a href="terms.html">TERMS</a></div>
+        </div>
         <p class="footer-copy">© 2025 TEXAS NUCLEAR TECHNOLOGIES</p>
       </div>
     </div>
@@ -133,6 +265,17 @@
 
   <script defer src="assets/js/main.js"></script>
   <script defer src="assets/js/contact.js"></script>
+  <script defer src="assets/js/rfq.js"></script>
+  <script>
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest(".job-apply"); if (!b) return;
+      var sel = document.getElementById("appRole");
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].text === b.getAttribute("data-role")) { sel.selectedIndex = i; break; }
+      }
+      document.getElementById("apply").scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
   <div class="skyline" aria-hidden="true"></div>
 </body>
 </html>

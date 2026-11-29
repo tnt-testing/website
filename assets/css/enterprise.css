@@ -328,6 +328,36 @@ a.svc-card, .svc-card { display: block; }
   margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--ent-line);
 }
 .rfq-trust span { font-size: .62rem; letter-spacing: .14em; font-weight: 700; color: #6A6E78; }
+/* ---- footer link columns ---- */
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 8px 40px;
+  margin: 16px 0 12px;
+  text-align: left;
+  justify-content: end;
+}
+.footer-col b {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--ent-gold);
+  margin-bottom: 7px;
+}
+.footer-col a {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: #B9B3A4;
+  padding: 2.5px 0;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--ent-gold); }
+@media (max-width: 900px) {
+  .footer-cols { grid-template-columns: repeat(2, minmax(130px, auto)); justify-content: start; }
+}
+
 .rfq-done {
   text-align: center; padding: 36px 0 20px;
   font-weight: 700; letter-spacing: .12em; font-size: .95rem; color: var(--ent-ink, #23262e);

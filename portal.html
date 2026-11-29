@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/layout.css" />
   <link rel="stylesheet" href="assets/css/components.css" />
-  <link rel="stylesheet" href="assets/css/enterprise.css?v=18" />
+  <link rel="stylesheet" href="assets/css/enterprise.css?v=19" />
   <link rel="canonical" href="https://www.tnt-labs.com/portal.html" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Client Portal — Job Status Lookup | TNT Contract Laboratory" />
@@ -83,23 +83,10 @@
 
   <main>
 
-    <section class="inst-hero">
-      <p class="inst-id reveal"><span class="led"></span>CLIENT&nbsp;PORTAL&nbsp;·&nbsp;STATUS&nbsp;UPDATES</p>
-      <h1 class="inst-name reveal d1">TRACK YOUR<br /><em>WORK</em></h1>
-      <p class="inst-type reveal d2">REFERENCE + EMAIL · NO PASSWORD NEEDED</p>
-      <p class="inst-role reveal d3">Every job carries a reference number on its quote confirmation. Enter it with the email on the order to see where the batch stands — same record the lab desk sees.</p>
-
-      <div class="kpi-strip reveal d4">
-        <div class="kpi-stat"><b>&lt;1<i>HR</i></b><span>DESK&nbsp;RESPONSE</span></div>
-        <div class="kpi-stat"><b>1</b><span>CUSTODY&nbsp;RECORD</span></div>
-        <div class="kpi-stat"><b>24<i>/7</i></b><span>OPERATION</span></div>
-      </div>
-    </section>
-
     <!-- 01 LOOKUP -->
-    <section class="section" id="lookup">
-      <div class="sec-head reveal"><span class="sec-idx">01</span><h2>STATUS LOOKUP</h2><span class="sec-rule"></span><span class="sec-tag">REFERENCE&nbsp;+&nbsp;EMAIL</span></div>
-      <p class="sec-lead reveal d1">Your reference is on the quote confirmation and the chain-of-custody — format TNT-####. Pair it with the email address on the order.</p>
+    <section class="section page-top" id="lookup">
+      <div class="sec-head reveal"><span class="sec-idx">01</span><h1>CLIENT PORTAL — STATUS LOOKUP</h1><span class="sec-rule"></span><span class="sec-tag">REFERENCE&nbsp;+&nbsp;EMAIL</span></div>
+      <p class="sec-lead reveal d1">When your order is logged, the desk assigns it a reference number — format TNT-#### — printed on your confirmation email and the chain-of-custody form. Enter it below with the email on the order to see where your batch stands right now. No account, no password.</p>
       <div class="lookup-card reveal d2">
         <form id="status-form">
           <div class="lookup-row">
@@ -131,8 +118,8 @@
     <section class="section" id="how">
       <div class="sec-head reveal"><span class="sec-idx">02</span><h2>HOW TRACKING WORKS</h2><span class="sec-rule"></span><span class="sec-tag">ONE&nbsp;RECORD</span></div>
       <div class="proc-list">
-        <div class="proc-step reveal"><span class="proc-num">REF</span><div><h3>REFERENCE ISSUED AT INTAKE</h3><p>When your quote is accepted and the order is logged, the job gets a reference number — it's on your confirmation email and the chain-of-custody form that travels with the sample.</p></div></div>
-        <div class="proc-step reveal"><span class="proc-num">STAGE</span><div><h3>STATUS FOLLOWS THE BATCH</h3><p>The desk updates the record as the batch moves — received, in prep, analysis, QC review, reported. What the portal shows is the same line the lab desk is working from.</p></div></div>
+        <div class="proc-step reveal"><span class="proc-num">REF</span><div><h3>WHERE THE REFERENCE COMES FROM</h3><p>You don't create it — we do. When your quote is accepted and the order is logged at intake, the lab desk assigns the job a reference number. It appears on your confirmation email and on the chain-of-custody form that travels with the sample.</p></div></div>
+        <div class="proc-step reveal"><span class="proc-num">STAGE</span><div><h3>HOW STATUS UPDATES</h3><p>The desk updates the job record as your batch physically moves — received at intake, in prep, on the instrument, QC review, reported. The lookup above reads that same record, so what you see is the live position, not a delayed copy.</p></div></div>
         <div class="proc-step reveal"><span class="proc-num">REPORT</span><div><h3>DELIVERY BY EMAIL</h3><p>Reports and certificates are delivered to the email on the order with the reference in the subject line. Need a re-issue or a copy to a colleague? Reply to that email or call the desk.</p></div></div>
         <div class="proc-step reveal"><span class="proc-num">NDA</span><div><h3>CONFIDENTIAL BY DEFAULT</h3><p>Job details, notes and results stay between you and the lab — the portal never exposes client names, matrices or results, only the stage and timestamps tied to your reference.</p></div></div>
       </div>
@@ -154,7 +141,12 @@
       <div class="footer-meta">
         <a class="footer-mail" href="mailto:contact@tnt-labs.com">CONTACT@TNT-LABS.COM</a>
         <a class="footer-mail" href="tel:+18173847003">(817) 384-7003</a>
-        <p class="footer-nav"><a href="index.html">HOME</a> · <a href="services.html">SERVICES</a> · <a href="quality.html">QUALITY</a> · <a href="samples.html">SEND SAMPLES</a> · <a href="about.html">ABOUT</a> · <a href="request.html">REQUEST</a> · <a href="dossier.html">DOSSIER</a> · <a href="checkout.html">PAY</a> · <a href="portal.html">PORTAL</a> · <a href="careers.html">CAREERS</a> · <a href="privacy.html">PRIVACY</a> · <a href="terms.html">TERMS</a></p>
+<div class="footer-cols">
+        <div class="footer-col"><b>SERVICES</b><a href="analytical.html">ANALYTICAL</a><a href="extraction.html">EXTRACTION</a><a href="innovation.html">INNOVATION</a><a href="services.html">SERVICE MENU</a></div>
+        <div class="footer-col"><b>THE LAB</b><a href="about.html">ABOUT</a><a href="quality.html">QUALITY</a><a href="samples.html">SEND SAMPLES</a><a href="careers.html">CAREERS</a></div>
+        <div class="footer-col"><b>CLIENTS</b><a href="portal.html">PORTAL</a><a href="dossier.html">DOSSIER</a><a href="request.html">REQUEST QUOTE</a><a href="checkout.html">PAY</a></div>
+        <div class="footer-col"><b>LEGAL</b><a href="privacy.html">PRIVACY</a><a href="terms.html">TERMS</a></div>
+        </div>
         <p class="footer-copy">© 2025 TEXAS NUCLEAR TECHNOLOGIES</p>
       </div>
     </div>
