@@ -121,10 +121,11 @@
   font-weight: 600;
   letter-spacing: 0.07em;
   margin-bottom: 8px;
+  color: #F5F1E4;
 }
 .cmpd-card p {
   font-size: 19px;
-  color: var(--silver);
+  color: #E2DCCC;
   line-height: 1.5;
 }
 .cmpd-lod {

@@ -256,9 +256,9 @@ h3 { color: #1B1C21; }
 
 /* darker stat band for contrast on the light page */
 .stats { background: #17181C; }
-.stats .stat-num { color: #EDE6D3; }
-.stats .stat-num i { color: #B08D46; }
-.stats .stat-label { color: #9C947F; }
+.stats .stat-num { color: #FFFFFF; }
+.stats .stat-num i { color: #D9B968; }
+.stats .stat-label { color: #C9C2B0; }
 
 /* clickable matrix cards */
 a.svc-card { text-decoration: none; color: inherit; cursor: pointer; }
@@ -440,8 +440,9 @@ body { font-size: .92rem; }
 .inst-hero .inst-type { color: #B08D46; }
 .inst-hero .inst-role { color: #CFC8B4; max-width: 640px; }
 .inst-hero .kpi-stat { border-color: rgba(176,141,70,.45); background: rgba(255,255,255,.07); }
-.inst-hero .kpi-stat b { color: #D9B968; }
-.inst-hero .kpi-stat span { color: #D8CFBB; }
+.inst-hero .kpi-stat b { color: #FFFFFF; }
+.inst-hero .kpi-stat b i { color: #C9C2B0; }
+.inst-hero .kpi-stat span { color: #EDE6D3; }
 
 /* home hero: tighter + stat band solid */
 .hero { min-height: 56vh; }
