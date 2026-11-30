@@ -516,8 +516,11 @@ body { font-size: .92rem; }
 .hero { min-height: 56vh; }
 .hero-content { padding-bottom: 52px; }
 .stats { position: relative; z-index: 2; background: #17181C; padding: 18px 0; }
-.stats .stat-num { font-size: 1.9rem; }
-.stats .stat-label { letter-spacing: .22em; }
+.stats { padding: clamp(26px, 3.4vw, 44px) 0; }
+.stats .stat-num { font-size: clamp(2.6rem, 4.6vw, 3.8rem) !important; }
+.stats .stat-num i { font-size: .42em; }
+.stats .stat-label { font-size: .78rem !important; letter-spacing: .24em; margin-top: 8px; }
+@media (max-width: 760px) { .stats .stat-num { font-size: 1.9rem !important; } .stats .stat-label { font-size: .62rem !important; } }
 
 /* LARGER TYPE THROUGHOUT */
 body { font-size: 1rem; }
