@@ -680,8 +680,16 @@ main .section { padding-top: 48px; padding-bottom: 48px; }
 /* ---- embedded map ---- */
 .map-embed { margin-top: 24px; border: 1px solid var(--ent-line); }
 .map-embed iframe { display: block; width: 100%; height: 260px; border: 0; }
-.brandmark .map-embed { border-color: rgba(176,141,70,.45); }
-.brandmark .map-embed iframe { height: 200px; }
+/* ---- compact brandmark contact block ---- */
+.brandmark { padding-top: clamp(28px, 3vw, 42px); }
+.brand-contact { padding: 22px 32px; }
+.bc-label { font-size: 11.5px; margin-bottom: 10px; }
+.bc-title { font-size: 1.3rem !important; margin-bottom: 14px; }
+.bc-row { grid-template-columns: 90px 1fr; gap: 12px; padding: 9px 0; }
+.bc-row dt { font-size: 10.5px; }
+.bc-row dd { font-size: 13.5px; }
+.brandmark .map-embed { border-color: rgba(176,141,70,.45); margin-top: 14px; }
+.brandmark .map-embed iframe { height: 140px; }
 
 /* ---- h1 parity: sec-head h1 renders like the section h2; hero title spacing ---- */
 .sec-head h1 { font-size: 1.6rem; letter-spacing: 0.14em; margin: 0; }
