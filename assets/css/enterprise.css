@@ -1187,7 +1187,7 @@ main .section { padding-top: 26px !important; padding-bottom: 26px !important; }
   max-width: none;
   margin: 0;
   padding: calc(var(--nav-h) + clamp(30px, 4vw, 58px)) clamp(24px, 6vw, 104px) clamp(30px, 3.5vw, 48px);
-  background: #151619;
+  background: linear-gradient(105deg, rgba(13,14,16,.58), rgba(13,14,16,.38) 50%, rgba(13,14,16,.56));
   border-bottom: 1px solid var(--sector-rule);
 }
 .inst-hero.sector-hero::before {
@@ -1197,6 +1197,7 @@ main .section { padding-top: 26px !important; padding-bottom: 26px !important; }
   inset: 0;
   pointer-events: none;
   background:
+    linear-gradient(180deg, rgba(8,9,11,.16), rgba(8,9,11,.04) 46%, rgba(8,9,11,.28)),
     radial-gradient(ellipse at 82% 38%, rgba(215, 182, 91, .13), transparent 38%),
     linear-gradient(110deg, rgba(255,255,255,.018), transparent 42%),
     repeating-linear-gradient(90deg, transparent 0 79px, rgba(255,255,255,.022) 80px);
@@ -1216,14 +1217,14 @@ main .section { padding-top: 26px !important; padding-bottom: 26px !important; }
   gap: 13px;
   margin-bottom: 12px;
   color: #BEB49A;
-  font-size: .9rem;
+  font-size: .95rem !important;
   letter-spacing: .2em;
 }
 .inst-hero.sector-hero .inst-name {
-  margin: 8px 0 17px;
+  margin: 8px 0 17px !important;
   color: #F5F0E2;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(3.2rem, 5.5vw, 5.85rem);
+  font-size: clamp(3.2rem, 5.5vw, 5.85rem) !important;
   font-weight: 600;
   line-height: .88;
   letter-spacing: -.015em;
@@ -1237,7 +1238,7 @@ main .section { padding-top: 26px !important; padding-bottom: 26px !important; }
   max-width: 56ch;
   margin-top: 20px;
   color: #D7B65B;
-  font-size: 1rem;
+  font-size: 1rem !important;
   font-weight: 600;
   line-height: 1.5;
   letter-spacing: .12em;
@@ -1246,7 +1247,7 @@ main .section { padding-top: 26px !important; padding-bottom: 26px !important; }
   max-width: 54ch;
   margin-top: 16px;
   color: #D6D1C4;
-  font-size: clamp(1.05rem, 1.25vw, 1.25rem);
+  font-size: clamp(1.05rem, 1.25vw, 1.25rem) !important;
   line-height: 1.58;
 }
 .sector-hero-panel {
