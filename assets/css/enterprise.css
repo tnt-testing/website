@@ -1224,7 +1224,7 @@ main .section { padding-top: 26px !important; padding-bottom: 26px !important; }
   margin: 8px 0 17px !important;
   color: #F5F0E2;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(3.2rem, 5.5vw, 5.85rem) !important;
+  font-size: clamp(3.1rem, 5.1vw, 5.2rem) !important;
   font-weight: 600;
   line-height: .88;
   letter-spacing: -.015em;
