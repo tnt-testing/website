@@ -39,7 +39,16 @@
     .coa-sign div { font-size: .72rem; color: #3E4148; line-height: 1.8; }
     .coa-sign b { display: block; font-size: .6rem; letter-spacing: .2em; color: #6E6A5E; }
     .coa-banner { max-width: 880px; margin: 0 auto 18px; padding: 10px 14px; border: 1px dashed var(--ent-gold); background: rgba(138,110,53,.08); font-size: .68rem; letter-spacing: .14em; font-weight: 700; color: var(--ent-gold-dim); text-align: center; }
-    @media print { .coa-banner, .coc-print { display: none !important; } }
+    .coa-sheet caption { caption-side: top; text-align: left; font-size: .72rem; line-height: 1.45; color: #55503F; padding: 0 0 8px; }
+    .coa-print { display: block; margin: 0 auto 18px; }
+    @media print {
+      .coa-print { display: none !important; }
+      .coa-banner { display: block !important; visibility: visible !important; color: #000 !important; background: #fff !important; border: 2px solid #000 !important; }
+      .coa-watermark { display: flex !important; visibility: visible !important; }
+      .coa-watermark span { color: rgba(0,0,0,.16) !important; }
+      .coa-sheet { border: 1px solid #000; overflow: visible; }
+      .coa-sheet table, .coa-sheet tr, .coa-sign { break-inside: avoid; }
+    }
   </style>
   <link rel="canonical" href="https://www.tnt-labs.com/sample-coa.html" />
   <meta property="og:type" content="website" />
@@ -93,8 +102,8 @@
   <main>
 
     <section class="section page-top">
-      <div class="sec-head reveal"><span class="sec-idx">01</span><h1>WHAT A REPORT <em>LOOKS LIKE</em></h1><span class="sec-rule"></span><span class="sec-tag">METHOD REFERENCES · QC BATCH SUMMARY · ANALYST SIGN-OFF</span></div>
-      <p class="sec-lead reveal d1">Every TNT report follows the same structure — sample identity, method-referenced results with limits of quantitation, the QC batch that proves the run, and a signing analyst. Format shown below with demonstration data.</p>
+      <div class="sec-head reveal"><span class="sec-idx">01</span><h1>EXAMPLE CERTIFICATE <em>OF ANALYSIS</em></h1><span class="sec-rule"></span><span class="sec-tag">METHOD REFERENCES · QC BATCH SUMMARY · ANALYST SIGN-OFF</span></div>
+      <p class="sec-lead reveal d1">TNT reports present sample identity, method-referenced results with applicable reporting limits or limits of quantitation, batch QC and authorized sign-off. TNT is an ISO/IEC 17025-accredited laboratory; any accredited-report statement is limited to the method and scope identified on the issued report. The format below uses demonstration data only.</p>
       <div class="kpi-strip reveal d2" style="margin-top:18px;">
         <div class="kpi-stat"><b>METHOD</b><span>REFERENCED</span></div>
         <div class="kpi-stat"><b>QC</b><span>PER&nbsp;BATCH</span></div>
@@ -106,7 +115,8 @@
     <!-- SAMPLE REPORT -->
     <section class="section" id="report">
       <div class="sec-head reveal"><span class="sec-idx">02</span><h2>EXAMPLE CERTIFICATE</h2><span class="sec-rule"></span><span class="sec-tag">DEMONSTRATION&nbsp;DATA</span></div>
-      <p class="coa-banner">SAMPLE — NOT A CERTIFIED REPORT · DEMONSTRATION DATA ONLY</p>
+      <p class="coa-banner" role="note">DEMONSTRATION ONLY — NOT A CERTIFIED OR ACCREDITED REPORT · ALL RESULTS, LOQs, LIMITS AND QC VALUES ARE PLACEHOLDERS</p>
+      <button type="button" class="btn btn-gold coa-print" onclick="window.print()">PRINT SAMPLE REPORT</button>
       <div class="coa-sheet reveal">
         <div class="coa-watermark" aria-hidden="true"><span>SAMPLE</span></div>
 
@@ -123,52 +133,60 @@
           </div>
         </div>
 
-        <p class="coa-sect">SAMPLE INFORMATION</p>
+        <h3 class="coa-sect">SAMPLE INFORMATION</h3>
         <table class="tbl">
+          <caption>Demonstration sample identity, matrix and custody information.</caption>
           <tbody>
-            <tr><td>Client</td><td>[Client company name]</td></tr>
-            <tr><td>Matrix</td><td>Botanical extract — oil</td></tr>
-            <tr><td>Description</td><td>Winterized crude oil, lot [client lot #]</td></tr>
-            <tr><td>Chain-of-custody</td><td>COC-0000 — intact at receipt, condition normal</td></tr>
+            <tr><th scope="row">Client</th><td>[Client company name]</td></tr>
+            <tr><th scope="row">Matrix</th><td>Botanical extract — oil</td></tr>
+            <tr><th scope="row">Description</th><td>Winterized crude oil, lot [client lot #]</td></tr>
+            <tr><th scope="row">Chain-of-custody</th><td>COC-0000 — intact at receipt, condition normal</td></tr>
           </tbody>
         </table>
 
-        <p class="coa-sect">RESULTS — ELEMENTAL IMPURITIES · USP &lt;232&gt;/&lt;233&gt; · ICP-MS</p>
+        <h3 class="coa-sect">RESULTS — ELEMENTAL IMPURITIES · USP &lt;232&gt;/&lt;233&gt; · ICP-MS</h3>
         <table class="tbl">
-          <thead><tr><th>ANALYTE</th><th>RESULT</th><th>UNIT</th><th>LOQ</th><th>ACTION LIMIT</th><th>STATUS</th></tr></thead>
+          <caption>Illustrative elemental results only. Method applicability, specifications, LOQs and decision rules must be confirmed for the actual product and matrix.</caption>
+          <thead><tr><th scope="col">ANALYTE</th><th scope="col">RESULT</th><th scope="col">UNIT</th><th scope="col">LOQ</th><th scope="col">ACTION LIMIT</th><th scope="col">STATUS</th></tr></thead>
           <tbody>
-            <tr><td>Arsenic (As)</td><td>0.04</td><td>µg/g</td><td>0.01</td><td>1.5</td><td>PASS</td></tr>
-            <tr><td>Cadmium (Cd)</td><td>&lt; 0.005</td><td>µg/g</td><td>0.005</td><td>0.5</td><td>PASS</td></tr>
-            <tr><td>Mercury (Hg)</td><td>&lt; 0.005</td><td>µg/g</td><td>0.005</td><td>1.5</td><td>PASS</td></tr>
-            <tr><td>Lead (Pb)</td><td>0.08</td><td>µg/g</td><td>0.01</td><td>0.5</td><td>PASS</td></tr>
+            <tr><th scope="row">Arsenic (As)</th><td>0.04</td><td>µg/g</td><td>0.01</td><td>1.5</td><td>PASS</td></tr>
+            <tr><th scope="row">Cadmium (Cd)</th><td>&lt; 0.005</td><td>µg/g</td><td>0.005</td><td>0.5</td><td>PASS</td></tr>
+            <tr><th scope="row">Mercury (Hg)</th><td>&lt; 0.005</td><td>µg/g</td><td>0.005</td><td>1.5</td><td>PASS</td></tr>
+            <tr><th scope="row">Lead (Pb)</th><td>0.08</td><td>µg/g</td><td>0.01</td><td>0.5</td><td>PASS</td></tr>
           </tbody>
         </table>
 
-        <p class="coa-sect">RESULTS — RESIDUAL SOLVENTS · USP &lt;467&gt; · HEADSPACE GC-MS</p>
+        <h3 class="coa-sect">RESULTS — RESIDUAL SOLVENTS · USP &lt;467&gt; · HEADSPACE GC-MS</h3>
         <table class="tbl">
-          <thead><tr><th>ANALYTE</th><th>RESULT</th><th>UNIT</th><th>LOQ</th><th>LIMIT</th><th>STATUS</th></tr></thead>
+          <caption>Illustrative residual-solvent results only; the displayed values are not a specification or performance claim.</caption>
+          <thead><tr><th scope="col">ANALYTE</th><th scope="col">RESULT</th><th scope="col">UNIT</th><th scope="col">LOQ</th><th scope="col">LIMIT</th><th scope="col">STATUS</th></tr></thead>
           <tbody>
-            <tr><td>Ethanol</td><td>320</td><td>ppm</td><td>25</td><td>5000</td><td>PASS</td></tr>
-            <tr><td>Hexane</td><td>&lt; 25</td><td>ppm</td><td>25</td><td>290</td><td>PASS</td></tr>
+            <tr><th scope="row">Ethanol</th><td>320</td><td>ppm</td><td>25</td><td>5000</td><td>PASS</td></tr>
+            <tr><th scope="row">Hexane</th><td>&lt; 25</td><td>ppm</td><td>25</td><td>290</td><td>PASS</td></tr>
           </tbody>
         </table>
 
-        <p class="coa-sect">QC BATCH SUMMARY — BATCH B-0000</p>
+        <h3 class="coa-sect">QC BATCH SUMMARY — BATCH B-0000</h3>
         <table class="tbl">
-          <thead><tr><th>CHECK</th><th>RESULT</th><th>ACCEPTANCE</th><th>STATUS</th></tr></thead>
+          <caption>Illustrative batch QC entries; acceptance criteria are method-specific and shown here only to demonstrate layout.</caption>
+          <thead><tr><th scope="col">CHECK</th><th scope="col">RESULT</th><th scope="col">ACCEPTANCE</th><th scope="col">STATUS</th></tr></thead>
           <tbody>
-            <tr><td>Method blank</td><td>&lt; LOQ all analytes</td><td>&lt; LOQ</td><td>PASS</td></tr>
-            <tr><td>Duplicate RPD</td><td>3.1%</td><td>≤ 20%</td><td>PASS</td></tr>
-            <tr><td>Spike recovery</td><td>97–103%</td><td>85–115%</td><td>PASS</td></tr>
-            <tr><td>Calibration linearity</td><td>R² &gt; 0.999</td><td>R² ≥ 0.995</td><td>PASS</td></tr>
+            <tr><th scope="row">Method blank</th><td>&lt; LOQ all analytes</td><td>&lt; LOQ</td><td>PASS</td></tr>
+            <tr><th scope="row">Duplicate RPD</th><td>3.1%</td><td>≤ 20%</td><td>PASS</td></tr>
+            <tr><th scope="row">Spike recovery</th><td>97–103%</td><td>85–115%</td><td>PASS</td></tr>
+            <tr><th scope="row">Calibration linearity</th><td>R² &gt; 0.999</td><td>R² ≥ 0.995</td><td>PASS</td></tr>
           </tbody>
         </table>
 
-        <p class="coa-sect">NOTES</p>
+        <h3 class="coa-sect">NOTES · DEFINITIONS · DECISION RULE</h3>
         <table class="tbl">
+          <caption>Reporting definitions and limitations for interpreting an issued TNT report; no numerical performance claim is made by this example.</caption>
           <tbody>
-            <tr><td>Uncertainty</td><td>Measurement uncertainty available on request for release-critical lots.</td></tr>
-            <tr><td>Scope</td><td>Results apply to the sample as received. Demonstration data — not for release use.</td></tr>
+            <tr><th scope="row">LOQ</th><td>Limit of quantitation — the lowest concentration that can be quantitatively reported with acceptable performance under the stated method and matrix. LOQs are method- and matrix-specific; the numerical LOQs above are demonstration placeholders, not TNT performance claims.</td></tr>
+            <tr><th scope="row">ND / &lt; LIMIT</th><td>ND means not detected under the method's detection and identification criteria; it does not mean that a substance is absent. A result shown as less than a stated limit is below that reporting limit and does not establish zero concentration. The issued report defines the convention used.</td></tr>
+            <tr><th scope="row">Decision rule</th><td>When a pass/fail or other conformity statement is requested, the issued report identifies the specification and decision rule, including how measurement uncertainty is considered. The illustrative PASS entries above are not release decisions for any real sample.</td></tr>
+            <tr><th scope="row">Uncertainty</th><td>Measurement uncertainty is method- and matrix-specific and is reported or made available according to the agreed method and decision rule. No uncertainty estimate is implied by this demonstration.</td></tr>
+            <tr><th scope="row">Scope</th><td>Results apply only to the sample as received and the tests actually performed. Method references and limits shown here are for layout demonstration; applicability and any accreditation claim must be confirmed on the issued report. Demonstration data — not for release use.</td></tr>
           </tbody>
         </table>
 

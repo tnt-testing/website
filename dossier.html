@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dossier Creator | TNT — Custom Compound Specs</title>
-  <meta name="description" content="Build a custom compound dossier — select natural compounds, set doses, choose capsule or liquid production, and get a scoped formulation spec back." />
+  <title>Formulation Requirements Brief | TNT Contract Lab</title>
+  <meta name="description" content="Create a B2B formulation requirements brief with candidate compounds, target amounts, delivery-format constraints, and testing needs for scientist and regulatory review." />
   <link rel="icon" type="image/jpeg" href="assets/img/logo-mark.jpg" />
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
@@ -38,12 +38,14 @@
     .dz-list { max-height: 620px; overflow-y: auto; padding-right: 6px; }
     .dz-list::-webkit-scrollbar { width: 8px; }
     .dz-list::-webkit-scrollbar-thumb { background: var(--line-soft); }
-    .dz-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line-soft); background: rgba(255,255,255,.02); cursor: pointer; transition: background .15s; }
+    .dz-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line-soft); background: rgba(255,255,255,.02); transition: background .15s; }
     .dz-row:hover { background: rgba(201,162,39,.06); }
     .dz-row.on { background: rgba(201,162,39,.12); }
+    .dz-row-label { display: flex; align-items: center; flex: 1 1 320px; min-width: 0; gap: 10px; cursor: pointer; }
     .dz-check { width: 16px; height: 16px; flex: 0 0 auto; border: 1px solid var(--line-soft); color: var(--gold-2); font-size: 11px; line-height: 16px; text-align: center; font-weight: 700; }
     .dz-row.on .dz-check { border-color: var(--gold-2); background: var(--gold-2); color: #0B0B0B; }
-    .dz-row-main { flex: 1 1 auto; min-width: 200px; }
+    .dz-native-check:focus-visible + .dz-row-label .dz-check { outline: 2px solid var(--gold-2); outline-offset: 3px; }
+    .dz-row-main { display: block; flex: 1 1 auto; min-width: 200px; }
     .dz-badge { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .18em; padding: 3px 7px; border: 1px solid; flex: 0 0 auto; }
     .dz-badge.both { color: #8FC97E; border-color: rgba(140,200,125,.5); }
     .dz-badge.liq { color: #7FB6D9; border-color: rgba(127,182,217,.5); }
@@ -53,10 +55,10 @@
     .dz-cat { display: inline; font-size: 10.5px; color: var(--silver-dim); letter-spacing: .1em; line-height: 1.4; }
     .dz-note { display: inline; font-size: 10.5px; color: #C9A95F; line-height: 1.4; }
     .dz-cat + .dz-note::before { content: " — "; color: var(--silver-dim); }
-    .dz-dose { display: flex; align-items: center; gap: 5px; margin-left: auto; flex: 0 0 auto; }
-    .dz-dose input { width: 100%; min-width: 48px; padding: 6px 7px; background: rgba(255,255,255,.06); border: 1px solid var(--line-soft); color: var(--silver); font-family: var(--font-mono); font-size: 13px; text-align: right; }
-    .dz-dose input:focus { border-color: var(--gold-2); outline: none; }
-    .dz-dose em { font-style: normal; font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; color: var(--silver-dim); white-space: nowrap; }
+    .dz-amount { display: flex; align-items: center; gap: 5px; margin-left: auto; flex: 0 0 auto; }
+    .dz-amount input { width: 100%; min-width: 48px; padding: 6px 7px; background: rgba(255,255,255,.06); border: 1px solid var(--line-soft); color: var(--silver); font-family: var(--font-mono); font-size: 13px; text-align: right; }
+    .dz-amount input:focus { border-color: var(--gold-2); outline: none; }
+    .dz-amount em { font-style: normal; font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; color: var(--silver-dim); white-space: nowrap; }
     .dz-step { width: 24px; height: 26px; flex: 0 0 auto; background: rgba(255,255,255,.05); border: 1px solid var(--line-soft); color: var(--gold-2); font-size: 15px; cursor: pointer; line-height: 1; }
     .dz-step:hover { border-color: var(--gold-2); }
     .dz-panel { border: 1px solid rgba(201,162,39,.55); padding: 24px; background: linear-gradient(180deg, rgba(201,162,39,.07), rgba(255,255,255,.02)); box-shadow: 0 10px 40px rgba(0,0,0,.4); max-width: 760px; }
@@ -69,17 +71,30 @@
     .dz-spec td { padding: 7px 0; border-bottom: 1px dotted var(--line-soft); vertical-align: top; line-height: 1.4; }
     .dz-spec td:last-child { text-align: right; white-space: nowrap; padding-left: 10px; }
     .dz-spec .dz-totals td { border-bottom: 0; padding-top: 9px; }
-    .dz-x { color: var(--gold-2); cursor: pointer; font-weight: 700; padding: 0 2px; }
+    .dz-x { color: var(--gold-2); cursor: pointer; font: inherit; font-weight: 700; padding: 0 2px; background: transparent; border: 0; }
     .dz-x:hover { color: #fff; }
     .dz-warn { font-size: 12px; color: #E0B34C; border: 1px solid rgba(201,162,39,.5); padding: 10px 12px; margin: 12px 0; line-height: 1.55; }
-    .dz-ok { font-size: 12px; color: #9CC48B; border: 1px solid rgba(120,160,110,.5); padding: 10px 12px; margin: 12px 0; line-height: 1.55; }
+    .dz-neutral { font-size: 12px; color: var(--silver); border: 1px solid var(--line-soft); padding: 10px 12px; margin: 12px 0; line-height: 1.55; }
     .dz-field { margin-top: 12px; }
-    .dz-field span { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .24em; color: var(--silver-dim); margin-bottom: 6px; }
+    .dz-field label { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .24em; color: var(--silver-dim); margin-bottom: 6px; }
     .dz-field select, .dz-field input[type=text], .dz-field input[type=email] { width: 100%; padding: 11px; background: rgba(255,255,255,.05); border: 1px solid var(--line-soft); color: var(--silver); font-family: var(--font-mono); font-size: 13px; }
     .dz-field select:focus, .dz-field input:focus { border-color: var(--gold-2); outline: none; }
     .dz-tn { font-size: 11.5px; color: var(--silver-dim); line-height: 1.6; margin-top: 14px; }
+    .dz-review-note { border-left: 3px solid var(--gold-2); background: rgba(201,162,39,.09); padding: 12px 14px; margin: 0 0 16px; color: #E8E1CE; font-size: 12px; line-height: 1.65; }
+    .dz-review-note strong { display: block; color: var(--gold-2); font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; margin-bottom: 4px; }
+    .dz-guide-note { margin: 14px 14px 0; }
+    .dz-sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
+    .dz-info-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-top: 24px; }
+    .dz-info-card, .dz-example { border: 1px solid rgba(201,162,39,.35); background: #10131A; padding: 20px; }
+    .dz-info-card h3, .dz-example h3 { font-family: var(--font-mono); font-size: 12px; letter-spacing: .2em; color: var(--gold-2); margin: 0 0 10px; }
+    .dz-info-card p, .dz-example li { color: var(--silver); font-size: 13px; line-height: 1.75; }
+    .dz-info-card p { margin: 0; }
+    .dz-example { margin-top: 16px; }
+    .dz-example ol { margin: 10px 0 0 20px; padding: 0; }
+    .dz-example li { margin: 8px 0; padding-left: 4px; }
+    @media (max-width: 760px) { .dz-info-grid { grid-template-columns: 1fr; } }
 
-    /* --- guided build wizard --- */
+    /* --- guided brief wizard --- */
     .dz-guide { margin-bottom: 22px; border: 1px solid rgba(201,162,39,.45); background: #10131A; }
     .dz-guide-open { width: 100%; text-align: left; padding: 16px 18px; background: transparent; border: 0; color: var(--gold-2); font-family: var(--font-mono); font-size: 13px; letter-spacing: .2em; cursor: pointer; }
     .dz-guide-open:hover { background: rgba(201,162,39,.08); }
@@ -95,24 +110,21 @@
     .gf-tile.dis { opacity: .4; pointer-events: none; }
     .gf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .gf-nav { margin-top: 16px; display: flex; gap: 10px; align-items: center; }
-    .gf-next { padding: 12px 22px; background: var(--gold-2); border: 0; color: #0B0B0B; font-family: var(--font-mono); font-size: 12px; letter-spacing: .2em; font-weight: 700; cursor: pointer; }
+    .gf-next { padding: 12px 22px; background: var(--gold-2); border: 0; color: #0B0B0B; font-family: var(--font-mono); font-size: 12px; letter-spacing: .2em; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .gf-next[disabled] { opacity: .4; cursor: default; }
     .gf-back { background: none; border: 0; color: var(--silver-dim); font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .16em; cursor: pointer; }
     .gf-back:hover { color: var(--gold-2); }
-    .gf-res { border: 1px solid rgba(201,162,39,.3); background: rgba(255,255,255,.05); padding: 12px 14px; margin-bottom: 8px; display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: start; }
-    .gf-rank { font-family: var(--font-mono); color: var(--gold-2); font-size: 13px; font-weight: 700; padding-top: 2px; }
+    .gf-res { border: 1px solid rgba(201,162,39,.3); background: rgba(255,255,255,.05); padding: 12px 14px; margin-bottom: 8px; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: start; }
     .gf-rname { font-family: var(--font-mono); font-size: 13px; color: var(--silver); font-weight: 600; }
-    .gf-rdose { font-family: var(--font-mono); font-size: 11px; color: var(--gold-2); margin-top: 2px; }
+    .gf-ramount { font-family: var(--font-mono); font-size: 11px; color: var(--gold-2); margin-top: 2px; }
     .gf-why { font-size: 11.5px; color: var(--silver-dim); margin-top: 4px; line-height: 1.5; }
-    .gf-bar { height: 4px; background: var(--line-soft); margin-top: 7px; }
-    .gf-bar i { display: block; height: 4px; background: var(--gold-2); }
     .gf-disc { font-size: 10.5px; color: var(--silver-dim); letter-spacing: .1em; margin-top: 12px; line-height: 1.6; }
     .gf-note { font-size: 11.5px; color: #C9A95F; margin: 10px 0; line-height: 1.5; }
   </style>
   <link rel="canonical" href="https://www.tnt-labs.com/dossier.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Dossier Creator | TNT — Custom Compound Specs" />
-  <meta property="og:description" content="Build a custom compound dossier — select natural compounds, set doses, choose capsule or liquid production, and get a scoped formulation spec back." />
+  <meta property="og:title" content="Formulation Requirements Brief | TNT Contract Lab" />
+  <meta property="og:description" content="Create a B2B formulation requirements brief with candidate compounds, target amounts, delivery-format constraints, and testing needs for scientist and regulatory review." />
   <meta property="og:url" content="https://www.tnt-labs.com/dossier.html" />
   <meta property="og:image" content="https://www.tnt-labs.com/assets/img/lab-instrument-room.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -159,78 +171,124 @@
 
   <main>
     <section class="section page-top">
-      <div class="sec-head reveal"><span class="sec-idx">01</span><h1>DOSSIER CREATOR</h1><span class="sec-rule"></span><span class="sec-tag">COMPOUNDS&nbsp;→&nbsp;SPEC&nbsp;→&nbsp;PRODUCTION</span></div>
-      <p class="sec-lead reveal d1">Select natural compounds, set the dose per serving, choose capsule or liquid production — the tool builds a formulation dossier our scientists scope against. Feasibility flags (solubility, fill capacity) update live.</p>
+      <div class="sec-head reveal"><span class="sec-idx">01</span><h1>FORMULATION BRIEF</h1><span class="sec-rule"></span><span class="sec-tag">CANDIDATES&nbsp;→&nbsp;REQUIREMENTS&nbsp;→&nbsp;REVIEW</span></div>
+      <p class="sec-lead reveal d1">For brands, product teams, and other business customers: select candidate compounds, enter target amounts per serving, and identify capsule or liquid requirements. The result is a formulation requirements brief for scientist review — not dosing guidance, a health recommendation, or evidence of safety, efficacy, or regulatory compliance.</p>
 
       <div class="dz-guide reveal">
-        <button class="dz-guide-open" id="dzGuideBtn" type="button">NOT SURE WHERE TO START? — GUIDED BUILD, 3 QUESTIONS <b>+</b></button>
+        <aside class="dz-review-note dz-guide-note" id="gfReviewNotice"><strong>B2B GUIDED WORKFLOW — SCIENTIST REVIEW REQUIRED.</strong>The guided questions create a candidate ingredient shortlist from catalog categories and your constraints. They do not recommend doses, establish efficacy or safety, or determine regulatory eligibility.</aside>
+        <button class="dz-guide-open" id="dzGuideBtn" type="button" aria-expanded="false" aria-controls="dzGuide">GUIDED REQUIREMENTS BRIEF — 3 QUESTIONS <b aria-hidden="true">+</b></button>
         <div class="dz-guide-body" id="dzGuide" hidden>
           <div class="gf-step on" data-s="1">
-            <p class="gf-q">01 — WHAT ARE YOU BUILDING TOWARD? <span style="color:var(--silver-dim)">(pick up to 3)</span></p>
-            <div class="gf-tiles" id="gfGoals"></div>
-            <div class="gf-nav"><button class="gf-next" id="gfNext1" disabled>CONTINUE →</button></div>
+            <p class="gf-q" id="gfGoalsQ">01 — WHICH CATALOG CATEGORIES SHOULD THE BRIEF EXPLORE? <span style="color:var(--silver-dim)">(pick up to 3)</span></p>
+            <div class="gf-tiles" id="gfGoals" role="group" aria-labelledby="gfGoalsQ"></div>
+            <div class="gf-nav"><button class="gf-next" id="gfNext1" type="button" disabled>CONTINUE →</button></div>
           </div>
-          <div class="gf-step" data-s="2">
-            <p class="gf-q">02 — FORMAT &amp; CONSTRAINTS</p>
-            <div class="gf-tiles" id="gfFormat"></div>
-            <div class="gf-chips" id="gfFlags"></div>
-            <div class="gf-nav"><button class="gf-next" id="gfNext2">SEE MY STACK →</button><button class="gf-back" data-back="1">← BACK</button></div>
+          <div class="gf-step" data-s="2" hidden>
+            <p class="gf-q" id="gfFormatQ">02 — FORMAT &amp; SOURCING CONSTRAINTS</p>
+            <div class="gf-tiles" id="gfFormat" role="group" aria-label="Delivery format preference"></div>
+            <div class="gf-chips" id="gfFlags" role="group" aria-label="Sourcing constraints"></div>
+            <div class="gf-nav"><button class="gf-next" id="gfNext2" type="button">VIEW CANDIDATE INGREDIENTS →</button><button class="gf-back" data-back="1" type="button">← BACK</button></div>
           </div>
-          <div class="gf-step" data-s="3">
-            <p class="gf-q">03 — YOUR SCOPED STACK</p>
+          <div class="gf-step" data-s="3" hidden>
+            <p class="gf-q">03 — CANDIDATE INGREDIENT SHORTLIST</p>
             <div id="gfResults"></div>
-            <div class="gf-nav"><button class="gf-next" id="gfLoad">LOAD INTO BUILD SHEET →</button><button class="gf-back" data-back="2">← BACK</button><button class="gf-back" id="gfRetake">RETAKE</button></div>
-            <p class="gf-disc">Formulation scoping tool — not medical advice. Recommendations reflect structure/function support categories; final stacks, doses and interactions are verified by our scientists at bench before production.</p>
+            <div class="gf-nav"><button class="gf-next" id="gfLoad" type="button" disabled>LOAD INTO REQUIREMENTS BRIEF →</button><button class="gf-back" data-back="2" type="button">← BACK</button><button class="gf-back" id="gfRetake" type="button">START OVER</button></div>
+            <p class="gf-disc">Catalog matches are unranked candidates for discussion. Target amounts remain editable in the brief and require formulation, analytical, and client regulatory review.</p>
           </div>
         </div>
+        <p class="dz-sr-only" id="gfStatus" role="status" aria-live="polite" aria-atomic="true"></p>
       </div>
       <div class="dz-wrap reveal">
         <div>
+          <aside class="dz-review-note"><strong>B2B MANUAL WORKFLOW — SCIENTIST REVIEW REQUIRED.</strong>Select compounds and record target amounts as business requirements. Catalog tags and format flags are screening aids only; they are not dosing, efficacy, safety, or regulatory recommendations.</aside>
           <div class="dz-controls">
             <div class="dz-filterbar">
-              <input class="dz-search" id="dzSearch" type="text" placeholder="FILTER COMPOUNDS — e.g., adaptogen, sleep, joint, focus…">
-              <select class="dz-groupsel" id="dzGroupSel" aria-label="Filter by category"></select>
+              <div>
+                <label class="dz-sr-only" for="dzSearch">Filter compounds by name or catalog tag</label>
+                <input class="dz-search" id="dzSearch" type="search" placeholder="FILTER COMPOUNDS — e.g., adaptogen, sleep, joint, focus…">
+              </div>
+              <div>
+                <label class="dz-sr-only" for="dzGroupSel">Filter compounds by catalog category</label>
+                <select class="dz-groupsel" id="dzGroupSel"></select>
+              </div>
             </div>
             <div class="dz-presets" id="dzPresets"></div>
             <p class="dz-meta" id="dzCount"></p>
           </div>
           <div class="dz-list" id="dzList"></div>
         </div>
-        <div class="dz-panel">
-          <h3>YOUR BUILD</h3>
-          <p class="dz-panel-sub">CUSTOM FORMULATION DOSSIER — SCOPED BY A PROJECT SCIENTIST</p>
-          <div id="dzSpec"><p class="dz-empty">Your build sheet is empty.<br><br>Select compounds above — or start from a preset build and tune it. Every dossier is bench-verified before production.</p></div>
-          <form class="rfq-form" data-subject="TNT Dossier Request" novalidate id="dzForm" hidden>
+        <div class="dz-panel" aria-describedby="dzOutputNotice">
+          <h3>YOUR REQUIREMENTS BRIEF</h3>
+          <p class="dz-panel-sub">CANDIDATE FORMULA &amp; TARGETS — PROJECT SCIENTIST REVIEW</p>
+          <aside class="dz-review-note" id="dzOutputNotice"><strong>B2B OUTPUT — NOT A FINAL SPECIFICATION.</strong>This output records candidate ingredients and target amounts only. TNT scientists must assess formulation feasibility and testing needs; the client’s qualified regulatory and legal reviewers must assess ingredients, claims, labeling, and market compliance. No approval or safety determination is created.</aside>
+          <div id="dzSpec"><p class="dz-empty">Your requirements brief is empty.<br><br>Select candidate compounds above or load an example brief. Target amounts and format choices are requirements for review, not dosing or efficacy recommendations.</p></div>
+          <p class="dz-sr-only" id="dzStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+          <form class="rfq-form" data-subject="TNT Formulation Requirements Brief" novalidate id="dzForm" hidden>
             <input type="hidden" name="dossier_spec" id="dzSpecJson">
-            <div class="dz-field"><span>NAME *</span><input type="text" name="name" required autocomplete="name"></div>
-            <div class="dz-field"><span>COMPANY</span><input type="text" name="company" autocomplete="organization"></div>
-            <div class="dz-field"><span>EMAIL *</span><input type="email" name="email" required autocomplete="email"></div>
-            <div class="dz-field"><span>DELIVERY FORM *</span>
+            <div class="dz-field"><label for="dzName">NAME *</label><input type="text" name="name" id="dzName" required autocomplete="name"></div>
+            <div class="dz-field"><label for="dzCompany">COMPANY</label><input type="text" name="company" id="dzCompany" autocomplete="organization"></div>
+            <div class="dz-field"><label for="dzEmail">EMAIL *</label><input type="email" name="email" id="dzEmail" required autocomplete="email"></div>
+            <div class="dz-field"><label for="dzFormSel">DELIVERY FORM *</label>
               <select name="form" id="dzFormSel" required>
                 <option value="">SELECT…</option>
                 <option value="CAPSULES">CAPSULES</option>
                 <option value="LIQUID">LIQUID (TINCTURE / OIL)</option>
-                <option value="BEST FIT">RECOMMENDED BY LAB</option>
+                <option value="BEST FIT">LAB TO ASSESS FORMAT</option>
               </select></div>
-            <div class="dz-field"><span>BATCH SIZE</span>
-              <select name="batch">
-                <option>PILOT — ~1,000 UNITS</option>
+            <div class="dz-field"><label for="dzBatch">TARGET BATCH SIZE</label>
+              <select name="batch" id="dzBatch">
+                <option>PILOT — TARGET QUANTITY TO CONFIRM</option>
                 <option>5,000 UNITS</option>
                 <option>10,000 UNITS</option>
                 <option>25,000+ UNITS</option>
               </select></div>
-            <button type="submit" class="mm-submit" style="margin-top:16px;">SUBMIT BUILD</button>
-            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+            <button type="submit" class="mm-submit" style="margin-top:16px;">SUBMIT BRIEF FOR SCIENTIST REVIEW</button>
+            <label class="dz-sr-only" for="dzHoney">Leave this field blank</label><input type="text" name="_honey" id="dzHoney" style="display:none" tabindex="-1" autocomplete="off">
           </form>
-          <div class="rfq-done" hidden>BUILD RECEIVED<b>SCOPED PROPOSAL WITHIN 1 BUSINESS HOUR · (817) 384-7003</b></div>
-          <p class="dz-tn">Every build is bench-verified before production — identity, potency and purity confirmed in-house on the analytical floor, one custody record from extract to finished unit.</p>
+          <div class="rfq-done" role="status" aria-live="polite" hidden>BRIEF RECEIVED<b>PROJECT SCOPING FOLLOWS SCIENTIST REVIEW · (817) 384-7003</b></div>
+          <p class="dz-tn">If TNT accepts the scope, the written project plan defines bench work, analytical methods, acceptance criteria, custody records, and any release steps. Submitting this brief does not authorize production or establish compliance.</p>
         </div>
       </div>
     </section>
 
+    <section class="section dz-info" aria-labelledby="dossierInfoTitle">
+      <div class="sec-head reveal"><span class="sec-idx">02</span><h2 id="dossierInfoTitle">FROM BRIEF TO PROJECT SCOPE</h2><span class="sec-rule"></span><span class="sec-tag">DELIVERABLES&nbsp;·&nbsp;REVIEW&nbsp;·&nbsp;TESTING</span></div>
+      <p class="sec-lead reveal d1">The brief is a structured starting point for B2B scoping. It does not itself issue a final specification, certificate of analysis, regulatory approval, or production authorization.</p>
+      <div class="dz-info-grid">
+        <article class="dz-info-card reveal">
+          <h3>DELIVERABLES</h3>
+          <p>After scientist review, an accepted project scope may define the candidate formula, raw-material and supplier document requirements, delivery format, analytical testing plan, packaging needs, batch-record requirements, and a quotation or pilot plan. The written scope identifies which items TNT will deliver and which remain client responsibilities.</p>
+        </article>
+        <article class="dz-info-card reveal d1">
+          <h3>REGULATORY REVIEW</h3>
+          <p>Scientist review is not regulatory approval. The client and its qualified regulatory and legal advisers remain responsible for ingredient eligibility, intended use, labeling, claims, notifications, and market-specific compliance. No statement or selection on this page establishes safety, efficacy, or legal status.</p>
+        </article>
+        <article class="dz-info-card reveal">
+          <h3>TESTING &amp; SPECIFICATIONS</h3>
+          <p>Where included in the accepted scope, testing may address identity, assay or potency, contaminants, microbiological attributes, uniformity, stability, or other matrix-specific characteristics. Methods, sampling, acceptance criteria, and release decisions belong in the project quality documentation. TNT’s laboratory is built and operating; any accredited work is limited to the specific accredited scope identified for the project.</p>
+        </article>
+        <article class="dz-info-card reveal d1">
+          <h3>PILOT LEAD TIMES</h3>
+          <p>No universal pilot timeline is promised. Timing is quoted after scientist review and depends on ingredient qualification and availability, format development, method readiness, testing and stability requirements, packaging, pilot scale, and client approvals. TNT confirms a project-specific schedule in the written scope.</p>
+        </article>
+      </div>
+      <article class="dz-example reveal">
+        <h3>EXAMPLE DOSSIER STRUCTURE</h3>
+        <ol>
+          <li><b>Project definition:</b> business contact, product concept, intended market, delivery format, serving presentation, and target batch or pilot quantity.</li>
+          <li><b>Candidate formula:</b> ingredient names, target amounts per serving, overages only if scientifically justified, excipients, and format or sourcing constraints.</li>
+          <li><b>Raw-material package:</b> supplier qualification, material specifications, certificates of analysis, allergen and origin information, and other required source documents.</li>
+          <li><b>Formulation and packaging:</b> fill-weight or solvent-system targets, processing considerations, container closure, storage conditions, and label requirements for review.</li>
+          <li><b>Analytical plan:</b> proposed methods, sampling plan, matrix-appropriate acceptance criteria, and identity, potency, purity, microbiological, uniformity, or stability work as scoped.</li>
+          <li><b>Client regulatory record:</b> ingredient eligibility, claims, label, notification, and market-review decisions documented by the client’s qualified reviewers.</li>
+          <li><b>Pilot and change control:</b> approved project scope, batch and custody records, deviations, test results, release responsibilities, stability plan, and subsequent changes.</li>
+        </ol>
+      </article>
+    </section>
+
     <section class="inst-cta">
-      <h2 class="reveal">EXTRACT&nbsp;→&nbsp;FORMULATE&nbsp;→&nbsp;CERTIFY</h2>
-      <p class="reveal d1">ONE&nbsp;CUSTODY&nbsp;RECORD&nbsp;·&nbsp;PILOT&nbsp;TO&nbsp;PRODUCTION</p>
+      <h2 class="reveal">EXTRACT&nbsp;→&nbsp;FORMULATE&nbsp;→&nbsp;TEST</h2>
+      <p class="reveal d1">PROJECT-SCOPED&nbsp;CUSTODY&nbsp;·&nbsp;PILOT&nbsp;PLANNING&nbsp;TO&nbsp;PRODUCTION</p>
       <a class="btn btn-gold" href="request.html">FULL REQUEST FORM</a>
     </section>
   </main>
@@ -272,60 +330,60 @@ var DB = [
       ["Rhodiola rosea 3% rosavins","adaptogen energy focus fatigue",300,1,1,""],
       ["Rhodiola crenulata 3% salidroside","adaptogen energy endurance",200,1,1,""],
       ["Bacopa monnieri (bacosides)","adaptogen cognition memory",300,1,1,""],
-      ["Bacopa phytosome (enhanced)","adaptogen cognition memory enhanced",150,1,0,"enhanced-bioavailability form — capsule only"],
+      ["Bacopa phytosome","adaptogen cognition memory enhanced",150,1,0,"phytosome form — capsule only"],
       ["Eleuthero (Siberian ginseng)","adaptogen energy endurance",300,1,1,""],
-      ["Schisandra chinensis","adaptogen liver antioxidant",500,1,1,"classic ethanol tincture — liquid OK"],
+      ["Schisandra chinensis","adaptogen liver antioxidant",500,1,1,"classic ethanol tincture — liquid format to assess"],
       ["Cistanche tubulosa","adaptogen vitality hormone support",200,1,1,""],
-      ["Cordyceps militaris","energy endurance oxygen",1000,1,1,"high dose — may need 2 capsules/serving"],
-      ["Maca root","vitality energy hormone-free",1500,1,1,"high dose — 2 capsules/serving"],
-      ["Peruvian black maca","vitality energy high-potency",1000,1,1,"high dose — 2 capsules/serving"],
+      ["Cordyceps militaris","energy endurance oxygen",1000,1,1,"high target amount — capsule count requires review"],
+      ["Maca root","vitality energy hormone-free",1500,1,1,"high target amount — capsule count requires review"],
+      ["Peruvian black maca","vitality energy high-potency",1000,1,1,"high target amount — capsule count requires review"],
       ["Tongkat ali 2% eurycomanone","vitality testosterone stress",200,1,0,"very bitter — capsule only"],
       ["Fenugreek extract","vitality metabolic",500,1,1,""],
       ["Tribulus terrestris","vitality",500,1,0,"bitter — capsule only"],
       ["Black ginger (Kaempferia)","metabolic energy circulation",100,1,0,"capsule only"],
       ["Horny goat weed 10% icariin","vitality circulation",500,1,0,"bitter — capsule only"],
       ["Dioscorea nipponica","vitality hormone precursor",300,1,0,"capsule only"],
-      ["Holy basil CO2 extract (eugenol)","adaptogen calm stress",300,1,1,"oil-dispersible — liquid OK"],
+      ["Holy basil CO2 extract (eugenol)","adaptogen calm stress",300,1,1,"oil-dispersible — liquid format to assess"],
       ["Polygala tenuifolia 20:1 (Yuan Zhi)","nootropic calm cognition",100,1,1,""],
       ["Celastrus paniculatus","nootropic neuro seed oil",500,1,0,"seed-oil extract — capsule only"],
       // ---- NOOTROPICS & COGNITION ----
-      ["Lion's mane (30% polysac.)","nootropic nerve mushroom",1000,1,1,"high dose — may need 2 capsules/serving"],
+      ["Lion's mane (30% polysac.)","nootropic nerve mushroom",1000,1,1,"high target amount — capsule count requires review"],
       ["Lion's mane 8:1 extract","nootropic nerve mushroom concentrated",500,1,1,""],
       ["7,8-Dihydroxyflavone (7,8-DHF)","nootropic BDNF",30,1,0,"oxidation-sensitive — capsule only"],
       ["Alpha-GPC","nootropic choline acetylcholine",600,1,0,"hygroscopic — capsule only"],
       ["Citicoline (CDP-choline)","nootropic choline focus",250,1,0,"capsule only"],
-      ["Choline L-bitartrate","nootropic choline",500,1,1,"water-soluble — liquid OK"],
+      ["Choline L-bitartrate","nootropic choline",500,1,1,"water-soluble — liquid format to assess"],
       ["Uridine monophosphate","nootropic membrane synapse",250,1,0,"capsule only"],
       ["Triacetyluridine","nootropic membrane",25,1,0,"capsule only"],
       ["Phosphatidylserine","nootropic membrane cortisol",100,1,0,"lipid — softgel/capsule only"],
       ["Huperzine A 1%","nootropic memory acetylcholine",20,1,0,"20mg of 1% powder = 200mcg active — capsule only"],
-      ["DMAE L-bitartrate","nootropic focus",300,1,1,"water-soluble — liquid OK"],
+      ["DMAE L-bitartrate","nootropic focus",300,1,1,"water-soluble — liquid format to assess"],
       ["L-pyroglutamic acid","nootropic cognition",500,1,1,""],
       ["N-acetyl L-tyrosine (NALT)","nootropic dopamine focus",350,1,1,""],
       ["L-tyrosine","nootropic dopamine stress",500,1,1,""],
       ["DL-phenylalanine","mood dopamine pain",500,1,1,""],
-      ["Sarcosine","nootropic mood glycine",1000,1,1,"water-soluble — liquid OK"],
+      ["Sarcosine","nootropic mood glycine",1000,1,1,"water-soluble — liquid format to assess"],
       ["Agmatine sulfate","mood pain nitric oxide",500,1,1,""],
       ["Gotu kola extract","cognition circulation skin",250,1,1,""],
       ["Sage extract (Salvia)","cognition memory",300,1,1,""],
       ["Oroxylin A (oroxylum)","nootropic BDNF dopamine",150,1,0,"capsule only"],
-      ["Baikal skullcap (baicalin)","calm neuro antioxidant",500,1,1,"ethanol-soluble — liquid OK"],
+      ["Baikal skullcap (baicalin)","calm neuro antioxidant",500,1,1,"ethanol-soluble — liquid format to assess"],
       ["Ginkgo biloba 24/6","cognition circulation memory",120,1,1,""],
       ["Tetrahydromagnolol","calm neuro",100,1,0,"capsule only"],
-      ["Natural caffeine","energy focus",100,1,1,"water-soluble — liquid drops OK"],
+      ["Natural caffeine","energy focus",100,1,1,"water-soluble — liquid drops require review"],
       ["Theacrine","energy focus no-crash",100,1,0,"capsule only"],
       ["Methylliberine","energy focus",50,1,0,"capsule only"],
       // ---- CALM, MOOD & SLEEP ----
-      ["L-theanine","calm focus sleep",200,1,1,"water-soluble — liquid OK"],
-      ["GABA","calm relaxation",500,1,1,"water-soluble — liquid OK"],
+      ["L-theanine","calm focus sleep",200,1,1,"water-soluble — liquid format to assess"],
+      ["GABA","calm relaxation",500,1,1,"water-soluble — liquid format to assess"],
       ["L-tryptophan","sleep mood serotonin",500,1,1,""],
       ["5-HTP (griffonia)","mood sleep serotonin",150,1,1,""],
-      ["Apigenin (chamomile)","sleep calm senolytic",50,1,0,"low dose — capsule only"],
-      ["Melatonin","sleep",5,1,1,"micro-dose — liquid drops OK"],
-      ["Valerian root extract","sleep calm",400,1,1,"traditional tincture — liquid OK"],
-      ["Magnolia bark extract","calm sleep stress",300,1,1,"ethanol-soluble — liquid OK"],
+      ["Apigenin (chamomile)","sleep calm senolytic",50,1,0,"low target amount — capsule only"],
+      ["Melatonin","sleep",5,1,1,"low target amount — liquid drops require review"],
+      ["Valerian root extract","sleep calm",400,1,1,"traditional tincture — liquid format to assess"],
+      ["Magnolia bark extract","calm sleep stress",300,1,1,"ethanol-soluble — liquid format to assess"],
       ["Lemon balm extract","calm sleep digestive",300,1,1,""],
-      ["Kanna (Sceletium, mesembrine)","mood calm",25,1,1,"ethanol-soluble — liquid OK"],
+      ["Kanna (Sceletium, mesembrine)","mood calm",25,1,1,"ethanol-soluble — liquid format to assess"],
       ["Kava root (kavalactones)","calm relaxation",250,1,0,"regulated botanical — capsule only"],
       ["Saffron extract (safranal)","mood calm",28,1,1,""],
       ["Oleamide","sleep",100,1,0,"lipid — softgel/capsule only"],
@@ -336,18 +394,18 @@ var DB = [
       ["DHEA","hormone vitality",25,1,0,"hormone — capsule only"],
       // ---- ANTIOXIDANT & LONGEVITY ----
       ["Curcumin 95% (turmeric)","antioxidant joint inflammation",500,1,0,"fat-soluble — capsule or oil-based liquid only"],
-      ["Curcumin phytosome","antioxidant joint inflammation enhanced",250,1,0,"enhanced-absorption — capsule only"],
+      ["Curcumin phytosome","antioxidant joint inflammation enhanced",250,1,0,"phytosome form — capsule only"],
       ["Tetrahydrocurcumin (white curcumin)","antioxidant metabolic",400,1,0,"capsule only"],
       ["Resveratrol 98% (trans)","antioxidant longevity sirtuin",250,1,0,"light-sensitive — capsule only"],
-      ["Fisetin","senolytic antioxidant longevity",100,1,0,"low dose — capsule only"],
+      ["Fisetin","senolytic antioxidant longevity",100,1,0,"low target amount — capsule only"],
       ["Quercetin","antioxidant immune senolytic",500,1,0,"poor water solubility — capsule only"],
       ["Quercetin phytosome","antioxidant immune enhanced",250,1,0,"capsule only"],
-      ["Spermidine (wheat germ)","longevity autophagy",2,1,0,"micro-dose — capsule only"],
+      ["Spermidine (wheat germ)","longevity autophagy",2,1,0,"low target amount — capsule only"],
       ["NMN / NR (NAD+ precursor)","longevity energy NAD",300,1,0,"stability-sensitive — capsule only"],
       ["NADH","energy mitochondria",10,1,0,"unstable — capsule only"],
       ["Urolithin A","longevity mitochondria",250,1,0,"capsule only"],
       ["Astragaloside IV","longevity immune",50,1,0,"capsule only"],
-      ["Cycloastragenol","longevity telomere",25,1,0,"micro-dose — capsule only"],
+      ["Cycloastragenol","longevity telomere",25,1,0,"low target amount — capsule only"],
       ["Reduced glutathione","antioxidant detox liver",250,1,0,"oxidation-sensitive — capsule only"],
       ["S-acetyl glutathione","antioxidant detox stable",100,1,0,"capsule only"],
       ["Alpha-lipoic acid","antioxidant metabolic",600,1,0,"unstable in liquid — capsule only"],
@@ -361,26 +419,26 @@ var DB = [
       ["Sesame extract 70% sesamin","lipid metabolic antioxidant",500,1,0,"oil-based — softgel/capsule only"],
       ["Hesperidin","circulation antioxidant",500,1,0,"capsule only"],
       ["Sulforaphane (glucoraphanin)","detox NRF2 antioxidant",50,1,0,"unstable — capsule only"],
-      ["Pomegranate extract (punicalagins)","antioxidant heart",300,1,1,"water-dispersible — liquid OK"],
+      ["Pomegranate extract (punicalagins)","antioxidant heart",300,1,1,"water-dispersible — liquid format to assess"],
       ["Sorghum bioflavonoids","antioxidant",500,1,0,"capsule only"],
-      ["Green tea extract (EGCG 45%)","antioxidant metabolism",400,1,1,"water-dispersible — liquid OK"],
-      ["Elderberry extract","immune seasonal",300,1,1,"water-dispersible — liquid OK, classic syrup"],
+      ["Green tea extract (EGCG 45%)","antioxidant metabolism",400,1,1,"water-dispersible — liquid format to assess"],
+      ["Elderberry extract","immune seasonal",300,1,1,"water-dispersible — liquid format to assess, classic syrup"],
       ["Tart cherry extract","recovery sleep inflammation",500,1,1,""],
-      ["Astaxanthin 5%","antioxidant eye skin",8,1,0,"micro-dose, oil-based — softgel/oil only"],
-      ["Lutein 20%","eye vision",20,1,0,"micro-dose — capsule only"],
+      ["Astaxanthin 5%","antioxidant eye skin",8,1,0,"low target amount, oil-based — softgel/oil only"],
+      ["Lutein 20%","eye vision",20,1,0,"low target amount — capsule only"],
       ["CoQ10 (ubiquinone)","energy heart antioxidant",200,1,1,"oil-soluble — softgel or oil tincture"],
       ["Ubiquinol (reduced CoQ10)","energy heart antioxidant enhanced",100,1,1,"oil-soluble — softgel or oil tincture"],
       // ---- AMINOS & PERFORMANCE ----
-      ["Creatine monohydrate","muscle cognition performance",5000,1,1,"high dose — powder or multi-cap serving"],
+      ["Creatine monohydrate","muscle cognition performance",5000,1,1,"high target amount — powder or multi-capsule format requires review"],
       ["Acetyl-L-carnitine (ALCAR)","energy brain mitochondria",500,1,1,""],
       ["L-carnosine","longevity muscle",500,1,1,""],
-      ["AAKG 2:1 (arginine)","circulation pump",1500,1,1,"high dose"],
-      ["L-arginine","circulation nitric oxide",1000,1,1,"high dose"],
-      ["L-citrulline","circulation endurance",1500,1,1,"high dose"],
-      ["Taurine","energy heart calm",1000,1,1,"high dose"],
+      ["AAKG 2:1 (arginine)","circulation pump",1500,1,1,"high target amount"],
+      ["L-arginine","circulation nitric oxide",1000,1,1,"high target amount"],
+      ["L-citrulline","circulation endurance",1500,1,1,"high target amount"],
+      ["Taurine","energy heart calm",1000,1,1,"high target amount"],
       ["N-acetyl-L-cysteine (NAC)","antioxidant liver respiratory",600,1,1,""],
       ["L-BAIBA","metabolic exercise mimetic",250,1,0,"capsule only"],
-      ["Grains of paradise","metabolic thermogenic",30,1,0,"low dose — capsule only"],
+      ["Grains of paradise","metabolic thermogenic",30,1,0,"low target amount — capsule only"],
       // ---- LIPIDS, OILS & MINERALS ----
       ["Omega-3 fish oil 70% DHA","heart brain lipid",1000,1,1,"oil — softgel or bottled liquid"],
       ["Krill oil","heart brain lipid phospholipid",500,1,1,"oil — softgel or liquid"],
@@ -388,13 +446,13 @@ var DB = [
       ["Reishi spore oil (CO2)","immune lipid",500,1,1,"oil — softgel or liquid"],
       ["Palmitoylethanolamide (PEA)","pain inflammation lipid",400,1,0,"lipid powder — capsule only"],
       ["Hyaluronic acid","joint skin hydration",100,1,1,""],
-      ["Vitamin D3 + K2 (MK-7)","bone immune heart",0.15,1,1,"micro-dose — D3 5000IU + K2 100mcg, oil drops OK"],
+      ["Vitamin D3 + K2 (MK-7)","bone immune heart",0.15,1,1,"low target amount — D3 5000IU + K2 100mcg, oil drops require review"],
       ["Vitamin E (mixed tocopherols)","antioxidant skin",100,1,1,"oil — softgel or liquid"],
-      ["Vitamin C (ascorbic)","immune antioxidant collagen",500,1,1,"water-soluble — liquid OK"],
-      ["Vitamin B12 (methylcobalamin)","energy nerve",1,1,1,"micro-dose — sublingual drops OK"],
+      ["Vitamin C (ascorbic)","immune antioxidant collagen",500,1,1,"water-soluble — liquid format to assess"],
+      ["Vitamin B12 (methylcobalamin)","energy nerve",1,1,1,"low target amount — sublingual drops require review"],
       ["P5P (vitamin B6 active)","mood energy",25,1,1,""],
       ["Zinc carnosine complex","immune gut",25,1,1,""],
-      ["Boron glycinate","mineral bone hormone",5,1,1,"micro-dose"],
+      ["Boron glycinate","mineral bone hormone",5,1,1,"low target amount"],
       ["Shilajit extract (fulvic)","mineral vitality energy",250,1,0,"resin extract — capsule only"],
       // ---- MUSHROOMS & FUNGI ----
       ["Reishi extract","immune calm sleep",500,1,1,""],
@@ -416,29 +474,29 @@ var DB = [
       ["Dihydromyricetin (DHM)","liver alcohol metabolism",300,1,0,"capsule only"],
       ["TUDCA (bile acid)","liver cellular",250,1,0,"capsule only"],
       ["Nigella sativa (black seed)","immune metabolic",500,1,0,"oil-seed — capsule/softgel only"],
-      ["Coriander CO2 extract","digestive antioxidant",250,1,1,"oil-dispersible — liquid OK"],
-      ["Myrrh CO2 extract","inflammation oral",250,1,1,"classic resin tincture — liquid OK"],
-      ["Ginger extract (gingerols)","digestive nausea",250,1,1,"liquid OK"],
+      ["Coriander CO2 extract","digestive antioxidant",250,1,1,"oil-dispersible — liquid format to assess"],
+      ["Myrrh CO2 extract","inflammation oral",250,1,1,"classic resin tincture — liquid format to assess"],
+      ["Ginger extract (gingerols)","digestive nausea",250,1,1,"liquid format to assess"],
       ["Acmella/ginger phytosome","circulation oral",250,1,0,"capsule only"],
       ["Matrine","inflammation bitter",100,1,0,"very bitter — capsule only"],
-      ["Piperine 95% (bioavailability)","bioavailability enhancer",10,1,0,"micro-dose — capsule only"],
-      ["CBD isolate 99%","hemp cannabinoid calm",50,1,1,"hemp — compliance docs required; oil-based liquid OK"],
-      ["CBG isolate 98%","hemp cannabinoid focus",50,1,1,"hemp — compliance docs required; oil-based liquid OK"]
+      ["Piperine 95% (bioavailability)","bioavailability enhancer",10,1,0,"low target amount — capsule only"],
+      ["CBD isolate 99%","hemp cannabinoid calm",50,1,1,"hemp — compliance docs required; oil-based liquid format to assess"],
+      ["CBG isolate 98%","hemp cannabinoid focus",50,1,1,"hemp — compliance docs required; oil-based liquid format to assess"]
     ];
     var GROUPS = [
-      ["focus",   "COGNITION & FOCUS"],
-      ["adapt",   "STRESS & ADAPTOGENS"],
-      ["sleep",   "SLEEP & CALM"],
-      ["mood",    "MOOD"],
-      ["energy",  "ENERGY & PERFORMANCE"],
-      ["long",    "LONGEVITY & ANTIOXIDANT"],
-      ["immune",  "IMMUNE & GUT"],
-      ["joint",   "JOINT & INFLAMMATION"],
-      ["heart",   "HEART & CIRCULATION"],
-      ["liver",   "LIVER & DETOX"],
-      ["meta",    "METABOLIC"],
-      ["vital",   "VITALITY & HORMONE"],
-      ["skin",    "SKIN · EYE · BEAUTY"],
+      ["focus",   "COGNITION & FOCUS INGREDIENTS"],
+      ["adapt",   "STRESS & ADAPTOGEN INGREDIENTS"],
+      ["sleep",   "SLEEP & CALM INGREDIENTS"],
+      ["mood",    "MOOD INGREDIENTS"],
+      ["energy",  "ENERGY & PERFORMANCE INGREDIENTS"],
+      ["long",    "LONGEVITY & ANTIOXIDANT INGREDIENTS"],
+      ["immune",  "IMMUNE & GUT INGREDIENTS"],
+      ["joint",   "JOINT & MOBILITY INGREDIENTS"],
+      ["heart",   "HEART & CIRCULATION INGREDIENTS"],
+      ["liver",   "LIVER & BOTANICAL INGREDIENTS"],
+      ["meta",    "METABOLIC INGREDIENTS"],
+      ["vital",   "VITALITY INGREDIENTS"],
+      ["skin",    "SKIN · EYE · BEAUTY INGREDIENTS"],
       ["vits",    "VITAMINS & MINERALS"],
       ["mush",    "MUSHROOMS & FUNGI"]
     ];
@@ -465,21 +523,35 @@ var DB = [
       return "other";
     }
     var PRESETS = [
-      ["DEEP SLEEP", {"L-theanine":200,"Magnesium L-threonate":1500,"Apigenin (chamomile)":50,"Valerian root extract":300,"GABA":300}],
-      ["DIALED FOCUS", {"Natural caffeine":100,"L-theanine":200,"Citicoline (CDP-choline)":250,"Bacopa monnieri (bacosides)":300}],
-      ["LONGEVITY BASE", {"NMN / NR (NAD+ precursor)":300,"Resveratrol 98% (trans)":250,"Fisetin":100,"Spermidine (wheat germ)":2,"CoQ10 (ubiquinone)":100}],
-      ["IMMUNE SHIELD", {"Elderberry extract":300,"Vitamin C (ascorbic)":500,"Zinc carnosine complex":25,"Turkey tail extract":500,"Vitamin D3 + K2 (MK-7)":0.15}],
-      ["JOINT & RECOVER", {"Curcumin 95% (turmeric)":500,"Omega-3 fish oil 70% DHA":1000,"Hyaluronic acid":100,"Beta-caryophyllene":100,"Tart cherry extract":500}],
-      ["MUSHROOM SYNERGY", {"Lion's mane (30% polysac.)":1000,"Cordyceps militaris":1000,"Reishi extract":500,"Chaga extract":500,"Turkey tail extract":500}]
+      ["SLEEP CATEGORY EXAMPLE", {"L-theanine":200,"Magnesium L-threonate":1500,"Apigenin (chamomile)":50,"Valerian root extract":300,"GABA":300}],
+      ["FOCUS CATEGORY EXAMPLE", {"Natural caffeine":100,"L-theanine":200,"Citicoline (CDP-choline)":250,"Bacopa monnieri (bacosides)":300}],
+      ["LONGEVITY CATEGORY EXAMPLE", {"NMN / NR (NAD+ precursor)":300,"Resveratrol 98% (trans)":250,"Fisetin":100,"Spermidine (wheat germ)":2,"CoQ10 (ubiquinone)":100}],
+      ["IMMUNE CATEGORY EXAMPLE", {"Elderberry extract":300,"Vitamin C (ascorbic)":500,"Zinc carnosine complex":25,"Turkey tail extract":500,"Vitamin D3 + K2 (MK-7)":0.15}],
+      ["JOINT CATEGORY EXAMPLE", {"Curcumin 95% (turmeric)":500,"Omega-3 fish oil 70% DHA":1000,"Hyaluronic acid":100,"Beta-caryophyllene":100,"Tart cherry extract":500}],
+      ["MUSHROOM CATEGORY EXAMPLE", {"Lion's mane (30% polysac.)":1000,"Cordyceps militaris":1000,"Reishi extract":500,"Chaga extract":500,"Turkey tail extract":500}]
     ];
     var sel = {}, activeGrp = "all";
-    var CAP_FILL = 750;
+    var CAP_FILL = 750, AMOUNT_MIN = 0.05, AMOUNT_MAX = 5000;
     var list = document.getElementById('dzList'), spec = document.getElementById('dzSpec'),
         form = document.getElementById('dzForm'), specJson = document.getElementById('dzSpecJson'),
         formSel = document.getElementById('dzFormSel'), groupSel = document.getElementById('dzGroupSel'),
         presetRow = document.getElementById('dzPresets'), searchEl = document.getElementById('dzSearch'),
-        countEl = document.getElementById('dzCount');
+        countEl = document.getElementById('dzCount'), statusEl = document.getElementById('dzStatus');
 
+    function esc(value) {
+      return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function clampAmount(value, fallback) {
+      var n = parseFloat(value);
+      if (!isFinite(n)) n = parseFloat(fallback);
+      if (!isFinite(n)) n = AMOUNT_MIN;
+      n = Math.min(AMOUNT_MAX, Math.max(AMOUNT_MIN, n));
+      return Math.round(n * 100) / 100;
+    }
+    function groupLabel(id) {
+      var group = GROUPS.filter(function (g) { return g[0] === id; })[0];
+      return group ? group[1] : 'OTHER INGREDIENTS';
+    }
     function formBadge(row) {
       if (row[3] && row[4]) return '<span class="dz-badge both">CAP + LIQ</span>';
       if (row[4]) return '<span class="dz-badge liq">LIQ</span>';
@@ -495,20 +567,24 @@ var DB = [
       groupSel.innerHTML = opts;
     }
     function renderPresets() {
-      presetRow.innerHTML = '<span class="dz-pr-lab">PRESET BUILDS —</span>' + PRESETS.map(function (p, i) {
-        return '<button class="dz-preset" data-p="' + i + '">' + p[0] + '</button>';
+      presetRow.innerHTML = '<span class="dz-pr-lab">EXAMPLE BRIEFS —</span>' + PRESETS.map(function (p, i) {
+        return '<button class="dz-preset" data-p="' + i + '" type="button" aria-label="Load ' + esc(p[0]) + ' into the requirements brief">' + esc(p[0]) + '</button>';
       }).join('');
     }
     function rowHtml(row) {
-      var name = row[0], on = sel[name] !== undefined;
-      return '<div class="dz-row' + (on ? ' on' : '') + '" data-n="' + name.replace(/"/g, '&quot;') + '">' +
-        '<span class="dz-check">' + (on ? '✓' : '') + '</span>' +
-        '<div class="dz-row-main"><div class="dz-name">' + name + ' &nbsp;' + formBadge(row) + '</div>' +
-        '<div class="dz-cat">' + row[1].toUpperCase() + '</div>' +
-        (row[5] ? '<div class="dz-note">' + row[5] + '</div>' : '') + '</div>' +
-        '<div class="dz-dose"><button class="dz-step" data-d="-1" type="button">−</button>' +
-        '<input type="number" min="0.05" max="5000" step="any" value="' + (on ? sel[name] : row[2]) + '">' +
-        '<button class="dz-step" data-d="1" type="button">+</button><em>MG/SRV</em></div></div>';
+      var name = row[0], on = sel[name] !== undefined, id = DB.indexOf(row);
+      var amount = clampAmount(on ? sel[name] : row[2], row[2]);
+      return '<div class="dz-row' + (on ? ' on' : '') + '" data-n="' + esc(name) + '">' +
+        '<input class="dz-native-check dz-sr-only" type="checkbox" id="dzCompound' + id + '"' + (on ? ' checked' : '') + '>' +
+        '<label class="dz-row-label" for="dzCompound' + id + '">' +
+        '<span class="dz-check" aria-hidden="true">' + (on ? '✓' : '') + '</span>' +
+        '<span class="dz-row-main"><span class="dz-name">' + esc(name) + ' &nbsp;' + formBadge(row) + '</span>' +
+        '<span class="dz-cat">CATALOG CATEGORY: ' + esc(groupLabel(grpOf(row))) + '</span>' +
+        (row[5] ? '<span class="dz-note">' + esc(row[5]) + '</span>' : '') + '</span></label>' +
+        '<div class="dz-amount"><button class="dz-step" data-d="-1" type="button" aria-label="Decrease target amount for ' + esc(name) + '" aria-controls="dzAmount' + id + '">−</button>' +
+        '<label class="dz-sr-only" for="dzAmount' + id + '">Target amount for ' + esc(name) + ' in milligrams per serving, for scientist review</label>' +
+        '<input class="dz-amount-input" id="dzAmount' + id + '" type="number" min="' + AMOUNT_MIN + '" max="' + AMOUNT_MAX + '" step="any" value="' + amount + '" aria-describedby="dzAmountUnit' + id + '">' +
+        '<button class="dz-step" data-d="1" type="button" aria-label="Increase target amount for ' + esc(name) + '" aria-controls="dzAmount' + id + '">+</button><em id="dzAmountUnit' + id + '">MG/SERVING</em></div></div>';
     }
     function render() {
       var f = (searchEl.value || '').toLowerCase();
@@ -527,192 +603,257 @@ var DB = [
       });
       var other = DB.filter(function (r) { return grpOf(r) === 'other' && activeGrp === 'all' && (!f || (r[0] + ' ' + r[1]).toLowerCase().indexOf(f) >= 0); });
       if (other.length) { html += '<div class="dz-grp"><span>OTHER</span><i>' + other.length + '</i></div><div class="dz-rows">' + other.map(rowHtml).join('') + '</div>'; shown += other.length; }
-      list.innerHTML = html || '<div class="dz-none">NO MATCH — custom compounds quoted via the form below</div>';
+      list.innerHTML = html || '<div class="dz-none">NO MATCH — change the filters or use the <a href="request.html">FULL REQUEST FORM</a> for unlisted compounds.</div>';
       countEl.textContent = shown + ' COMPOUNDS';
+      statusEl.textContent = shown ? shown + ' compounds match the current filters.' : 'No compounds match the current filters.';
     }
     function update() {
       var names = Object.keys(sel);
       if (!names.length) {
-        spec.innerHTML = '<p class="dz-empty">Your build sheet is empty.<br><br>Select compounds above — or start from a preset build and tune it. Every dossier is bench-verified before production.</p>';
-        form.hidden = true; return;
+        spec.innerHTML = '<p class="dz-empty">Your requirements brief is empty.<br><br>Select candidate compounds above or load an example brief. Target amounts and format choices are requirements for review, not dosing or efficacy recommendations.</p>';
+        form.hidden = true;
+        specJson.value = '';
+        statusEl.textContent = 'Requirements brief empty.';
+        return;
       }
-      var total = 0, liqBlocked = [], html = '<div class="dz-spec"><div class="dz-spec-h">FORMULA — ' + names.length + ' COMPOUNDS</div><table>';
+      var total = 0, liqBlocked = [], html = '<div class="dz-spec"><div class="dz-spec-h">CANDIDATE FORMULA — ' + names.length + ' COMPOUNDS</div><table><caption class="dz-sr-only">Selected compounds and target amounts for scientist review</caption><tbody>';
       names.forEach(function (n, i) {
         var row = DB.filter(function (r) { return r[0] === n; })[0];
-        var dose = sel[n]; total += dose;
-        html += '<tr><td><b>' + (i + 1) + '.</b> ' + n + '</td><td>' + dose + ' mg <a class="dz-x" data-x="' + n.replace(/"/g, '&quot;') + '">×</a></td></tr>';
+        var amount = clampAmount(sel[n], row ? row[2] : AMOUNT_MIN);
+        sel[n] = amount;
+        total += amount;
+        html += '<tr><td><b>' + (i + 1) + '.</b> ' + esc(n) + '</td><td>' + amount + ' mg <button class="dz-x" data-x="' + esc(n) + '" type="button" aria-label="Remove ' + esc(n) + ' from the requirements brief">×</button></td></tr>';
         if (row && !row[4]) liqBlocked.push(n + (row[5] ? ' — ' + row[5] : ''));
       });
+      total = Math.round(total * 100) / 100;
       var caps = Math.max(1, Math.ceil(total / CAP_FILL));
-      html += '</table><table class="dz-totals"><tr><td>TOTAL ACTIVES / SERVING</td><td><b>' + total + ' mg</b></td></tr>' +
-        '<tr><td>CAPSULES / SERVING</td><td>' + caps + ' × size-0</td></tr></table>';
-      if (liqBlocked.length) html += '<div class="dz-warn"><b>LIQUID NOT RECOMMENDED:</b><br>' + liqBlocked.slice(0, 4).join('<br>') + (liqBlocked.length > 4 ? '<br>+ ' + (liqBlocked.length - 4) + ' more' : '') + '</div>';
-      else html += '<div class="dz-ok"><b>LIQUID FEASIBLE</b> — all compounds suit a tincture/oil base. Solvent system confirmed at bench.</div>';
-      if (total > CAP_FILL * 2) html += '<div class="dz-warn">Total actives exceed 2 capsules — consider two SKUs or trimming doses.</div>';
+      html += '</tbody></table><table class="dz-totals"><caption class="dz-sr-only">Target formula screening totals</caption><tbody><tr><td>TARGET ACTIVES / SERVING</td><td><b>' + total + ' mg</b></td></tr>' +
+        '<tr><td>ESTIMATED SIZE-0 CAPSULES / SERVING</td><td>' + caps + ' × size-0</td></tr></tbody></table>' +
+        '<p class="gf-disc">Capsule count is a screening estimate based on target actives only; final fill weight, excipients, and serving presentation require review.</p>';
+      if (liqBlocked.length) html += '<div class="dz-warn"><b>LIQUID FORMAT REVIEW FLAGS:</b><br>' + liqBlocked.slice(0, 4).map(esc).join('<br>') + (liqBlocked.length > 4 ? '<br>+ ' + (liqBlocked.length - 4) + ' more' : '') + '</div>';
+      else html += '<div class="dz-neutral"><b>NO AUTOMATIC LIQUID FORMAT FLAGS</b> — catalog data does not exclude a liquid format. Scientist review must assess solvent system, stability, uniformity, and specifications.</div>';
+      if (total > CAP_FILL * 2) html += '<div class="dz-warn">Target actives exceed the two-capsule screening threshold. Scientist review should assess serving format, fill weight, and whether the brief needs revision.</div>';
       html += '</div>';
       spec.innerHTML = html;
       form.hidden = false;
-      if (liqBlocked.length && formSel.value === 'LIQUID') formSel.value = 'BEST FIT';
-      specJson.value = names.map(function (n) { return n + ' @ ' + sel[n] + 'mg'; }).join(' | ') + ' || TOTAL ' + total + 'mg/serving';
+      var formatChanged = liqBlocked.length && formSel.value === 'LIQUID';
+      if (formatChanged) formSel.value = 'BEST FIT';
+      specJson.value = names.map(function (n) { return n + ' @ target ' + sel[n] + ' mg/serving (for review)'; }).join(' | ') + ' || TARGET TOTAL ' + total + ' mg/serving';
+      statusEl.textContent = names.length + ' candidate compounds in the brief. Target total ' + total + ' milligrams per serving.' + (formatChanged ? ' Liquid format flagged; delivery form set to lab assessment.' : '');
+    }
+    function syncRow(cardEl, name) {
+      var on = sel[name] !== undefined;
+      cardEl.classList.toggle('on', on);
+      cardEl.querySelector('.dz-native-check').checked = on;
+      cardEl.querySelector('.dz-check').textContent = on ? '✓' : '';
     }
     groupSel.addEventListener('change', function () {
       activeGrp = groupSel.value; render();
     });
     presetRow.addEventListener('click', function (e) {
       var b = e.target.closest('.dz-preset'); if (!b) return;
-      var p = PRESETS[+b.dataset.p][1];
+      var preset = PRESETS[+b.dataset.p], p = preset[1];
       Object.keys(p).forEach(function (n) {
-        if (DB.some(function (r) { return r[0] === n; })) sel[n] = p[n];
+        var row = DB.filter(function (r) { return r[0] === n; })[0];
+        if (row) sel[n] = clampAmount(p[n], row[2]);
       });
       render(); update();
+      statusEl.textContent = preset[0] + ' loaded into the requirements brief for review.';
     });
     searchEl.addEventListener('input', render);
     list.addEventListener('click', function (e) {
+      var step = e.target.closest('.dz-step'); if (!step) return;
       var cardEl = e.target.closest('.dz-row'); if (!cardEl) return;
       var name = cardEl.dataset.n;
-      var step = e.target.closest('.dz-step');
-      if (step) {
-        var inp = cardEl.querySelector('input');
-        var v = Math.max(0.05, (+inp.value || 0) + (+step.dataset.d) * (inp.value >= 100 ? 50 : 5));
-        inp.value = Math.round(v * 100) / 100;
-        if (sel[name] !== undefined) { sel[name] = inp.value * 1; update(); }
+      var row = DB.filter(function (r) { return r[0] === name; })[0];
+      var inp = cardEl.querySelector('.dz-amount-input');
+      var current = parseFloat(inp.value);
+      if (!isFinite(current)) current = row[2];
+      var amount = clampAmount(current + (+step.dataset.d) * (current >= 100 ? 50 : 5), row[2]);
+      inp.value = amount;
+      if (sel[name] !== undefined) { sel[name] = amount; update(); }
+      statusEl.textContent = 'Target amount for ' + name + ' set to ' + amount + ' milligrams per serving.';
+    });
+    list.addEventListener('change', function (e) {
+      var cardEl = e.target.closest('.dz-row'); if (!cardEl) return;
+      var name = cardEl.dataset.n;
+      var row = DB.filter(function (r) { return r[0] === name; })[0];
+      if (e.target.matches('.dz-native-check')) {
+        var inp = cardEl.querySelector('.dz-amount-input');
+        if (e.target.checked) {
+          var amount = clampAmount(inp.value, row[2]);
+          inp.value = amount;
+          sel[name] = amount;
+        } else delete sel[name];
+        syncRow(cardEl, name);
+        update();
+        statusEl.textContent = name + (sel[name] !== undefined ? ' added to' : ' removed from') + ' the requirements brief.';
         return;
       }
-      if (e.target.tagName === 'INPUT') return;
-      if (sel[name] !== undefined) { delete sel[name]; cardEl.classList.remove('on'); cardEl.querySelector('.dz-check').textContent = ''; }
-      else { var row = DB.filter(function (r) { return r[0] === name; })[0]; sel[name] = +cardEl.querySelector('input').value || row[2]; cardEl.classList.add('on'); cardEl.querySelector('.dz-check').textContent = '✓'; }
-      update();
+      if (e.target.matches('.dz-amount-input')) {
+        var value = clampAmount(e.target.value, row[2]);
+        e.target.value = value;
+        if (sel[name] !== undefined) { sel[name] = value; update(); }
+        statusEl.textContent = 'Target amount for ' + name + ' set to ' + value + ' milligrams per serving.';
+      }
     });
     list.addEventListener('input', function (e) {
-      if (e.target.tagName !== 'INPUT') return;
-      var name = e.target.closest('.dz-row').dataset.n;
-      if (sel[name] !== undefined) { sel[name] = +e.target.value || 0; update(); }
+      if (!e.target.matches('.dz-amount-input')) return;
+      var cardEl = e.target.closest('.dz-row');
+      var name = cardEl.dataset.n;
+      var row = DB.filter(function (r) { return r[0] === name; })[0];
+      var raw = parseFloat(e.target.value);
+      if (!isFinite(raw)) return;
+      var amount = clampAmount(raw, row[2]);
+      if (amount !== raw) e.target.value = amount;
+      if (sel[name] !== undefined) { sel[name] = amount; update(); }
     });
     spec.addEventListener('click', function (e) {
       var x = e.target.closest('.dz-x'); if (!x) return;
-      delete sel[x.dataset.x]; render(); update();
+      var name = x.dataset.x;
+      delete sel[name]; render(); update();
+      statusEl.textContent = name + ' removed from the requirements brief.';
     });
 
-    // ---------- guided build ----------
+    // ---------- guided requirements brief ----------
     var GF_GOALS = [
-      ["focus", "FOCUS & COGNITION"],
-      ["sleep", "SLEEP & RECOVERY"],
-      ["stress", "STRESS RESILIENCE"],
-      ["energy", "ENERGY & PERFORMANCE"],
-      ["long", "LONGEVITY"],
-      ["immune", "IMMUNE DEFENSE"],
-      ["joint", "JOINT & MOBILITY"],
-      ["mood", "MOOD BALANCE"],
-      ["meta", "METABOLIC HEALTH"],
-      ["vital", "VITALITY & HORMONES"]
+      ["focus", "FOCUS & COGNITION INGREDIENTS"],
+      ["sleep", "SLEEP & RECOVERY INGREDIENTS"],
+      ["stress", "STRESS & ADAPTOGEN INGREDIENTS"],
+      ["energy", "ENERGY & PERFORMANCE INGREDIENTS"],
+      ["long", "LONGEVITY INGREDIENTS"],
+      ["immune", "IMMUNE & GUT INGREDIENTS"],
+      ["joint", "JOINT & MOBILITY INGREDIENTS"],
+      ["mood", "MOOD INGREDIENTS"],
+      ["meta", "METABOLIC INGREDIENTS"],
+      ["vital", "VITALITY INGREDIENTS"]
     ];
+    // Category membership only: order is catalog order, not a ranking or recommendation.
     var GF_MAP = {
-      focus: [["Citicoline (CDP-choline)",3,"choline donor for acetylcholine — attention + processing speed"],["Bacopa monnieri (bacosides)",3,"memory consolidation — strongest chronic-use nootropic evidence"],["L-theanine",2,"calm-alert pairing — smooths stimulant edge"],["Lion's mane (30% polysac.)",2,"NGF-pathway mushroom — long-game cognition"],["Natural caffeine",2,"fast-acting alertness anchor"],["Alpha-GPC",2,"alternate choline form — stacks or replaces citicoline"],["Phosphatidylserine",2,"cell-membrane phospholipid — memory + stress buffer"],["Uridine monophosphate",1,"synaptic membrane synthesis — pairs with omega-3"],["Ginkgo biloba 24/6",1,"cerebral circulation"]],
-      sleep: [["Magnesium L-threonate",3,"the magnesium form studied for cognition + sleep quality"],["L-theanine",2,"winds down without next-morning grogginess"],["Apigenin (chamomile)",2,"benzodiazepine-site modulator — gentle onset"],["GABA",2,"inhibitory neurotransmitter — pairs with magnesium"],["Valerian root extract",2,"classic sedative botanical — GABA-A pathway"],["Melatonin",2,"circadian signal — effective at low doses"],["Magnolia bark extract",1,"honokiol — GABA-A modulation"]],
-      stress: [["Ashwagandha extract (withanolides)",3,"flagship adaptogen — most-studied cortisol modulator"],["Ashwagandha Shoden 35% withanolides",1,"higher-potency ashwagandha — lower required dose"],["Rhodiola rosea 3% rosavins",2,"anti-fatigue adaptogen — daytime resilience"],["Holy basil CO2 extract (eugenol)",2,"tulsi — calming adaptogen"],["Saffron extract (safranal)",2,"mood-lifting, stress-buffering"],["Phosphatidylserine",2,"blunts cortisol response to load"],["Magnolia bark extract",2,"calming GABA-A support"],["L-theanine",2,"acute calm without sedation"]],
-      energy: [["Cordyceps militaris",3,"cordycepin — aerobic capacity + ATP support"],["Creatine monohydrate",3,"the most-proven performance compound in existence"],["Natural caffeine",2,"immediate output anchor"],["Theacrine",2,"slower-build stimulant — less tolerance drift"],["CoQ10 (ubiquinone)",2,"mitochondrial electron transport"],["Acetyl-L-carnitine (ALCAR)",2,"fatty-acid transport into mitochondria"],["L-citrulline",2,"nitric-oxide precursor — blood flow + pump"],["Eleuthero (Siberian ginseng)",2,"endurance adaptogen"],["Beta-ecdysterone",1,"lean-mass signaling"]],
-      long: [["NMN / NR (NAD+ precursor)",3,"NAD+ restoration — flagship longevity molecule"],["Resveratrol 98% (trans)",2,"sirtuin-pathway polyphenol — pairs with NAD precursors"],["Spermidine (wheat germ)",2,"autophagy inducer"],["Fisetin",2,"senolytic — clears senescent cells"],["Curcumin 95% (turmeric)",2,"NF-kB modulation — inflammation master switch"],["Urolithin A",2,"mitophagy — mitochondrial renewal"],["Astaxanthin 5%",2,"membrane antioxidant — skin + eye bonus"],["Omega-3 fish oil 70% DHA",2,"EPA/DHA — membrane + cardiovascular foundation"],["Sulforaphane (glucoraphanin)",1,"NRF2 activation — cellular defense"],["Cycloastragenol",1,"telomerase-pathway support"]],
-      immune: [["Elderberry extract",3,"anthocyanin-rich — seasonal defense staple"],["Vitamin C (ascorbic)",2,"foundational immune vitamin"],["Zinc carnosine complex",2,"zinc + gut-lining support"],["Vitamin D3 + K2 (MK-7)",2,"immune-modulating vitamin pair"],["Turkey tail extract",2,"beta-glucan immunomodulator"],["Reishi extract",2,"the immunomodulating mushroom"],["Yeast fermentate (postbiotic)",1,"postbiotic immune metabolites"],["Andrographis 50% andrographolides",1,"seasonal-use botanical"]],
-      joint: [["Curcumin 95% (turmeric)",3,"NF-kB modulation — the joint-comfort evidence leader"],["Omega-3 fish oil 70% DHA",2,"resolves inflammatory mediators"],["Hyaluronic acid",2,"synovial lubricant — direct joint-matrix substrate"],["Beta-caryophyllene",2,"CB2-agonist terpene — comfort without THC"],["Palmitoylethanolamide (PEA)",2,"endocannabinoid-like comfort signaling"],["Tart cherry extract",2,"recovery + uric-acid support"],["Ginger extract (gingerols)",1,"COX-2 modulating botanical"]],
-      mood: [["Saffron extract (safranal)",3,"the most-clinically-studied mood botanical"],["Kanna (Sceletium, mesembrine)",2,"rapid-onset mood lift — SERT/PDE4"],["5-HTP (griffonia)",2,"direct serotonin precursor"],["L-tryptophan",2,"serotonin precursor — gentler route"],["L-theanine",2,"calm focus without sedation"],["Polygala tenuifolia 20:1 (Yuan Zhi)",1,"traditional calmative"],["Kava root (kavalactones)",1,"strong anxiolytic — evening use, liver-aware"]],
-      meta: [["Berberine HCl",3,"AMPK activation — the glucose-metabolism leader"],["Berberine phytosome",1,"enhanced-absorption berberine"],["Alpha-lipoic acid",2,"glucose disposal + antioxidant recycling"],["N-acetyl-L-cysteine (NAC)",2,"glutathione precursor — metabolic + liver"],["Green tea extract (EGCG 45%)",2,"catechin metabolism support"],["Cyanidin-3-glucoside",1,"glucose-uptake anthocyanin"],["Grains of paradise",1,"thermogenic"]],
-      vital: [["Tongkat ali 2% eurycomanone",3,"strongest clinical case for male vitality"],["Cistanche tubulosa",2,"vitality + cognition overlap"],["Maca root",2,"energy + drive adaptogen"],["Fenugreek extract",2,"hormone + metabolic support"],["Shilajit extract (fulvic)",2,"mineral-dense vitality resin"],["Boron glycinate",1,"free-hormone support mineral"],["Black ginger (Kaempferia)",1,"circulation-pathway botanical"],["DHEA",1,"adrenal precursor — lab-guided use only"]]
+      focus: ["Citicoline (CDP-choline)","Bacopa monnieri (bacosides)","L-theanine","Lion's mane (30% polysac.)","Natural caffeine","Alpha-GPC","Phosphatidylserine","Uridine monophosphate","Ginkgo biloba 24/6"],
+      sleep: ["Magnesium L-threonate","L-theanine","Apigenin (chamomile)","GABA","Valerian root extract","Melatonin","Magnolia bark extract"],
+      stress: ["Ashwagandha extract (withanolides)","Ashwagandha Shoden 35% withanolides","Rhodiola rosea 3% rosavins","Holy basil CO2 extract (eugenol)","Saffron extract (safranal)","Phosphatidylserine","Magnolia bark extract","L-theanine"],
+      energy: ["Cordyceps militaris","Creatine monohydrate","Natural caffeine","Theacrine","CoQ10 (ubiquinone)","Acetyl-L-carnitine (ALCAR)","L-citrulline","Eleuthero (Siberian ginseng)","Beta-ecdysterone"],
+      long: ["NMN / NR (NAD+ precursor)","Resveratrol 98% (trans)","Spermidine (wheat germ)","Fisetin","Curcumin 95% (turmeric)","Urolithin A","Astaxanthin 5%","Omega-3 fish oil 70% DHA","Sulforaphane (glucoraphanin)","Cycloastragenol"],
+      immune: ["Elderberry extract","Vitamin C (ascorbic)","Zinc carnosine complex","Vitamin D3 + K2 (MK-7)","Turkey tail extract","Reishi extract","Yeast fermentate (postbiotic)","Andrographis 50% andrographolides"],
+      joint: ["Curcumin 95% (turmeric)","Omega-3 fish oil 70% DHA","Hyaluronic acid","Beta-caryophyllene","Palmitoylethanolamide (PEA)","Tart cherry extract","Ginger extract (gingerols)"],
+      mood: ["Saffron extract (safranal)","Kanna (Sceletium, mesembrine)","5-HTP (griffonia)","L-tryptophan","L-theanine","Polygala tenuifolia 20:1 (Yuan Zhi)","Kava root (kavalactones)"],
+      meta: ["Berberine HCl","Berberine phytosome","Alpha-lipoic acid","N-acetyl-L-cysteine (NAC)","Green tea extract (EGCG 45%)","Cyanidin-3-glucoside","Grains of paradise"],
+      vital: ["Tongkat ali 2% eurycomanone","Cistanche tubulosa","Maca root","Fenugreek extract","Shilajit extract (fulvic)","Boron glycinate","Black ginger (Kaempferia)","DHEA"]
     };
     var GF_STIM = {"Natural caffeine":1,"Theacrine":1,"Methylliberine":1,"Green tea extract (EGCG 45%)":1};
     var GF_ANIMAL = {"Omega-3 fish oil 70% DHA":1,"Krill oil":1,"Vitamin D3 + K2 (MK-7)":1};
-    var gGoals = [], gFormat = "EITHER", gFlags = { stim:false, vegan:false, starter:false, max:false };
-    var gStep = 1;
+    var gGoals = [], gFormat = "EITHER", gFlags = { stim:false, vegan:false };
+    var gStep = 1, gfPicks = [];
 
     function gfShow(n) {
       gStep = n;
-      document.querySelectorAll('.gf-step').forEach(function (el) { el.classList.toggle('on', +el.dataset.s === n); });
+      document.querySelectorAll('.gf-step').forEach(function (el) {
+        var on = +el.dataset.s === n;
+        el.classList.toggle('on', on);
+        el.hidden = !on;
+      });
+      document.getElementById('gfStatus').textContent = 'Guided requirements brief step ' + n + ' of 3.';
+    }
+    function gfInvalidate() {
+      gfPicks = [];
+      document.getElementById('gfLoad').disabled = true;
+      document.getElementById('gfResults').innerHTML = '';
     }
     function gfInit() {
       document.getElementById('gfGoals').innerHTML = GF_GOALS.map(function (g) {
-        return '<button class="gf-tile" data-g="' + g[0] + '" type="button">' + g[1] + '</button>';
+        return '<button class="gf-tile" data-g="' + g[0] + '" type="button" aria-pressed="false">' + g[1] + '</button>';
       }).join('');
       document.getElementById('gfFormat').innerHTML = ['CAPSULES','LIQUID','EITHER'].map(function (f) {
-        return '<button class="gf-tile gf-fmt' + (f === gFormat ? ' on' : '') + '" data-f="' + f + '" type="button">' + f + '</button>';
+        return '<button class="gf-tile gf-fmt' + (f === gFormat ? ' on' : '') + '" data-f="' + f + '" type="button" aria-pressed="' + (f === gFormat) + '">' + f + '</button>';
       }).join('');
       document.getElementById('gfFlags').innerHTML =
-        '<button class="gf-chip" data-k="stim" type="button">STIMULANT-FREE</button>' +
-        '<button class="gf-chip" data-k="vegan" type="button">VEGAN</button>' +
-        '<button class="gf-chip" data-k="starter" type="button">STARTER DOSES</button>' +
-        '<button class="gf-chip" data-k="max" type="button">MAX STRENGTH</button>';
+        '<button class="gf-chip" data-k="stim" type="button" aria-pressed="false">STIMULANT-FREE REQUIREMENT</button>' +
+        '<button class="gf-chip" data-k="vegan" type="button" aria-pressed="false">VEGAN SOURCING REQUIREMENT</button>';
     }
     function gfRow(n) { return DB.filter(function (r) { return r[0] === n; })[0]; }
     function gfCompute() {
-      var acc = {};
+      var seen = {}, out = [], notes = [];
       gGoals.forEach(function (g) {
-        (GF_MAP[g] || []).forEach(function (e) {
-          var n = e[0], row = gfRow(n); if (!row) return;
-          if (!acc[n] || acc[n].s < e[1]) acc[n] = { s: e[1], why: e[2], row: row };
+        (GF_MAP[g] || []).forEach(function (n) {
+          var row = gfRow(n);
+          if (row && !seen[n]) { seen[n] = true; out.push({ n:n, row:row }); }
         });
       });
-      var notes = [];
-      var out = Object.keys(acc).map(function (n) { var o = acc[n]; o.n = n; return o; });
-      if (gFlags.stim) out = out.filter(function (o) { if (GF_STIM[o.n]) { notes.push(o.n + ' skipped — stimulant-free'); return false; } return true; });
-      if (gFlags.vegan) out = out.map(function (o) {
-        if (!GF_ANIMAL[o.n]) return o;
-        var alt = gfRow('Algae DHA (vegan omega-3)');
-        if (alt && o.n !== 'Vitamin D3 + K2 (MK-7)') { notes.push(o.n + ' → Algae DHA (vegan swap)'); return { n: alt[0], s: o.s, why: o.why + ' — vegan algae source', row: alt }; }
-        notes.push(o.n + ' skipped — not vegan'); return null;
-      }).filter(Boolean);
-      if (gFormat === 'LIQUID') out = out.filter(function (o) { if (!o.row[4]) { notes.push(o.n + ' skipped — capsule/solid only'); return false; } return true; });
-      out.sort(function (a, b) { return b.s - a.s; });
+      if (gFlags.stim) out = out.filter(function (o) { if (GF_STIM[o.n]) { notes.push(o.n + ' excluded — stimulant-free requirement'); return false; } return true; });
+      if (gFlags.vegan) out = out.filter(function (o) { if (GF_ANIMAL[o.n]) { notes.push(o.n + ' excluded — vegan sourcing requirement'); return false; } return true; });
+      if (gFormat === 'LIQUID') out = out.filter(function (o) { if (!o.row[4]) { notes.push(o.n + ' excluded — catalog format is capsule/solid only'); return false; } return true; });
+      if (out.length > 7) notes.push('Shortlist limited to seven candidates; use the manual catalog for additional options.');
       return { picks: out.slice(0, 7), notes: notes };
     }
     function gfResults() {
       var r = gfCompute(), box = document.getElementById('gfResults');
-      if (!r.picks.length) { box.innerHTML = '<p class="gf-note">No compounds survived those constraints — try EITHER format.</p>'; return; }
-      var maxS = r.picks[0].s || 1;
-      box.innerHTML = r.picks.map(function (p, i) {
-        var dose = p.row[2];
-        if (gFlags.starter) dose = Math.round(dose * 0.6 * 100) / 100;
-        if (gFlags.max) dose = Math.round(dose * 1.35 * 100) / 100;
-        p.dose = dose;
-        return '<div class="gf-res"><span class="gf-rank">' + (i + 1) + '</span><div>' +
-          '<div class="gf-rname">' + p.n + '</div>' +
-          '<div class="gf-rdose">' + dose + ' mg/serving · ' + (p.row[3] && p.row[4] ? 'capsule or liquid' : (p.row[4] ? 'liquid' : 'capsule')) + '</div>' +
-          '<div class="gf-why">' + p.why + '</div>' +
-          '<div class="gf-bar"><i style="width:' + Math.round(p.s / maxS * 100) + '%"></i></div></div>' +
+      gfPicks = r.picks;
+      document.getElementById('gfLoad').disabled = !gfPicks.length;
+      if (!r.picks.length) {
+        box.innerHTML = '<p class="gf-note">No candidate compounds match those constraints. Change the categories, format, or sourcing requirements; no previous shortlist can be loaded.</p>';
+        document.getElementById('gfStatus').textContent = 'No current candidate compounds. Load into requirements brief is disabled.';
+        return;
+      }
+      box.innerHTML = r.picks.map(function (p) {
+        var amount = clampAmount(p.row[2], AMOUNT_MIN);
+        p.amount = amount;
+        return '<div class="gf-res"><div>' +
+          '<div class="gf-rname">' + esc(p.n) + '</div>' +
+          '<div class="gf-ramount">CATALOG TARGET FOR REVIEW: ' + amount + ' MG/SERVING · ' + (p.row[3] && p.row[4] ? 'capsule or liquid' : (p.row[4] ? 'liquid' : 'capsule')) + '</div>' +
+          '<div class="gf-why">Catalog category match only. Inclusion, amount, format, and claims require scientist and client regulatory review.</div></div>' +
           formBadge(p.row) + '</div>';
-      }).join('') + (r.notes.length ? '<p class="gf-note">APPLIED CONSTRAINTS — ' + r.notes.slice(0, 6).join(' · ') + '</p>' : '');
-      window._gfPicks = r.picks;
+      }).join('') + (r.notes.length ? '<p class="gf-note">APPLIED CONSTRAINTS — ' + r.notes.slice(0, 8).map(esc).join(' · ') + '</p>' : '');
+      document.getElementById('gfStatus').textContent = gfPicks.length + ' current candidate compounds available to load into the requirements brief.';
     }
     document.getElementById('dzGuideBtn').addEventListener('click', function () {
-      var g = document.getElementById('dzGuide'); g.hidden = !g.hidden;
+      var g = document.getElementById('dzGuide');
+      g.hidden = !g.hidden;
+      this.setAttribute('aria-expanded', String(!g.hidden));
       this.querySelector('b').textContent = g.hidden ? '+' : '−';
     });
     document.getElementById('gfGoals').addEventListener('click', function (e) {
       var t = e.target.closest('.gf-tile'); if (!t) return;
       var g = t.dataset.g;
-      if (t.classList.contains('on')) { t.classList.remove('on'); gGoals = gGoals.filter(function (x) { return x !== g; }); }
-      else if (gGoals.length < 3) { t.classList.add('on'); gGoals.push(g); }
+      if (t.classList.contains('on')) { t.classList.remove('on'); t.setAttribute('aria-pressed', 'false'); gGoals = gGoals.filter(function (x) { return x !== g; }); }
+      else if (gGoals.length < 3) { t.classList.add('on'); t.setAttribute('aria-pressed', 'true'); gGoals.push(g); }
+      else { document.getElementById('gfStatus').textContent = 'Select up to three catalog categories.'; return; }
+      gfInvalidate();
       document.getElementById('gfNext1').disabled = !gGoals.length;
+      document.getElementById('gfStatus').textContent = gGoals.length + ' catalog categories selected.';
     });
     document.getElementById('gfFormat').addEventListener('click', function (e) {
       var t = e.target.closest('.gf-fmt'); if (!t) return;
       gFormat = t.dataset.f;
-      document.querySelectorAll('.gf-fmt').forEach(function (x) { x.classList.toggle('on', x === t); });
+      document.querySelectorAll('.gf-fmt').forEach(function (x) { var on = x === t; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+      gfInvalidate();
+      document.getElementById('gfStatus').textContent = 'Delivery format preference set to ' + gFormat + '.';
     });
     document.getElementById('gfFlags').addEventListener('click', function (e) {
       var t = e.target.closest('.gf-chip'); if (!t) return;
       var k = t.dataset.k;
-      if (!gFlags[k] && (k === 'starter' || k === 'max')) { gFlags.starter = gFlags.max = false; document.querySelectorAll('.gf-chip[data-k="starter"],.gf-chip[data-k="max"]').forEach(function (x) { x.classList.remove('on'); }); }
-      gFlags[k] = !gFlags[k]; t.classList.toggle('on', gFlags[k]);
+      gFlags[k] = !gFlags[k];
+      t.classList.toggle('on', gFlags[k]);
+      t.setAttribute('aria-pressed', String(gFlags[k]));
+      gfInvalidate();
+      document.getElementById('gfStatus').textContent = (gFlags[k] ? 'Added ' : 'Removed ') + (k === 'stim' ? 'stimulant-free' : 'vegan sourcing') + ' requirement.';
     });
     document.getElementById('gfNext1').addEventListener('click', function () { gfShow(2); });
-    document.getElementById('gfNext2').addEventListener('click', function () { gfResults(); gfShow(3); });
+    document.getElementById('gfNext2').addEventListener('click', function () { gfShow(3); gfResults(); });
     document.querySelectorAll('.gf-back[data-back]').forEach(function (b) { b.addEventListener('click', function () { gfShow(+b.dataset.back); }); });
     document.getElementById('gfRetake').addEventListener('click', function () {
-      gGoals = []; gFormat = 'EITHER'; gFlags = { stim:false, vegan:false, starter:false, max:false };
+      gGoals = []; gFormat = 'EITHER'; gFlags = { stim:false, vegan:false };
+      gfInvalidate();
+      document.getElementById('gfResults').innerHTML = '';
       gfInit(); document.getElementById('gfNext1').disabled = true; gfShow(1);
     });
     document.getElementById('gfLoad').addEventListener('click', function () {
-      (window._gfPicks || []).forEach(function (p) { sel[p.n] = p.dose || p.row[2]; });
+      if (!gfPicks.length) { document.getElementById('gfStatus').textContent = 'No current candidate compounds to load.'; return; }
+      gfPicks.forEach(function (p) { sel[p.n] = clampAmount(p.amount, p.row[2]); });
       if (gFormat !== 'EITHER') formSel.value = gFormat === 'LIQUID' ? 'LIQUID' : 'CAPSULES';
       render(); update();
+      statusEl.textContent = gfPicks.length + ' guided candidate compounds loaded into the requirements brief.';
+      document.getElementById('gfStatus').textContent = 'Candidate compounds loaded into the requirements brief.';
       document.getElementById('dzSpec').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     gfInit();

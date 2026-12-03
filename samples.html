@@ -16,17 +16,35 @@
   <link rel="stylesheet" href="assets/css/components.css" />
   <link rel="stylesheet" href="assets/css/enterprise.css?v=22" />
   <style>
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl caption { caption-side: top; text-align: left; font-size: .78rem; line-height: 1.5; color: #55503F; padding: 0 0 10px; }
     .coc-form { background: #fff; border: 1px solid var(--ent-line); border-top: 3px solid var(--ent-gold); padding: 26px 28px; max-width: 880px; }
     .coc-form h3 { font-size: 1rem; letter-spacing: .1em; margin: 0 0 4px; }
     .coc-sub { font-size: .68rem; letter-spacing: .16em; font-weight: 700; color: var(--ent-gold-dim); margin-bottom: 18px; }
-    .coc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; }
-    .coc-line { border-bottom: 1px solid #B9B29E; padding: 14px 2px 4px; font-size: .62rem; letter-spacing: .14em; font-weight: 700; color: #6E6A5E; }
+    .coc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px; }
+    .coc-line { display: flex; flex-direction: column; gap: 5px; min-width: 0; border-bottom: 1px solid #B9B29E; padding: 12px 2px 5px; font-size: .62rem; letter-spacing: .14em; font-weight: 700; color: #6E6A5E; }
     .coc-line.wide { grid-column: 1 / -1; }
+    .coc-line input, .coc-line textarea, .coc-line select { display: block; width: 100%; min-width: 0; border: 0; border-radius: 0; padding: 3px 0; background: transparent; color: #1B1C21; font: inherit; font-size: .86rem; font-weight: 400; letter-spacing: .02em; line-height: 1.45; }
+    .coc-line textarea { min-height: 42px; resize: vertical; }
+    .coc-line input:focus, .coc-line textarea:focus, .coc-line select:focus { outline: 2px solid var(--ent-gold); outline-offset: 3px; }
     .coc-note { font-size: .78rem; color: #3E4148; margin-top: 16px; line-height: 1.6; }
+    .coc-note a { color: var(--ent-gold-dim); }
     .coc-print { margin-top: 18px; }
+    @media (max-width: 640px) {
+      .coc-form { padding: 20px 16px; }
+      .coc-grid { grid-template-columns: 1fr; gap: 4px; }
+      .coc-line.wide { grid-column: auto; }
+      .coc-sub { letter-spacing: .08em; overflow-wrap: anywhere; }
+    }
     @media print {
-      .coc-form { border: none; padding: 0; }
-      .coc-print, .rfq-note { display: none !important; }
+      .coc-form { border: none; padding: 0; max-width: none; }
+      .coc-line input, .coc-line textarea, .coc-line select { color: #000; background: transparent; border: 0; box-shadow: none; }
+      .coc-line textarea { resize: none; }
+      .coc-print, .rfq-note, .no-print { display: none !important; }
+      .coc-form, .coc-line { break-inside: avoid; }
+      body.print-coc main > section:not(#coc),
+      body.print-coc #coc > :not(.coc-form) { display: none !important; }
+      body.print-coc #coc { padding: 0 !important; }
     }
   </style>
   <link rel="canonical" href="https://www.tnt-labs.com/samples.html" />
@@ -98,7 +116,7 @@
         <div class="proc-step reveal"><span class="proc-num">STEP 1</span><div><h3>GET THE QUOTE FIRST</h3><p>Send a request or call the lab desk before anything ships — the quote confirms scope, amount needed and any matrix-specific flags, and your sample ID range is reserved at intake.</p></div></div>
         <div class="proc-step reveal"><span class="proc-num">STEP 2</span><div><h3>PACK PER THE TABLE</h3><p>Containers and minimums are listed by department below. Seal containers, minimize headspace for volatiles, and keep micro aliquots unopened and separate from anything opened for chemistry.</p></div></div>
         <div class="proc-step reveal"><span class="proc-num">STEP 3</span><div><h3>INCLUDE THE PAPERWORK</h3><p>The chain-of-custody form below travels with the shipment. Hemp-derived feedstock adds source documentation and compliant THC paperwork — no exceptions at the dock.</p></div></div>
-        <div class="proc-step reveal"><span class="proc-num">STEP 4</span><div><h3>SHIP TO THE LAB</h3><p>2101 Gateway Dr, Irving, TX 75038 — receiving runs 24/7. Ship cool where flagged and same-day for micro; condition and quantity are logged at receipt and confirmed back to you.</p></div></div>
+        <div class="proc-step reveal"><span class="proc-num">STEP 4</span><div><h3>SHIP TO THE LAB</h3><p>2101 Gateway Dr, Irving, TX 75038 — receiving runs 24/7. Ship under the temperature and holding-time instructions in the quote; prompt shipment is important for micro and other hold-time-sensitive scopes. Condition and quantity are logged at receipt and confirmed back to you.</p></div></div>
       </div>
       <div class="map-embed reveal no-print">
         <iframe title="TNT location — 2101 Gateway Dr, Irving, TX 75038" loading="lazy"
@@ -110,43 +128,57 @@
     <section class="section" id="requirements">
       <div class="sec-head reveal"><span class="sec-idx">03</span><h2>AMOUNTS · CONTAINERS · HOLD TIMES</h2><span class="sec-rule"></span><span class="sec-tag">PER&nbsp;DEPARTMENT</span></div>
       <p class="sec-lead reveal d1">Minimums assume a single panel; multi-panel submissions may need more. When in doubt, ask before you ship — resampling costs more than a phone call.</p>
+      <div class="table-scroll">
       <table class="tbl reveal">
-        <thead><tr><th>DEPARTMENT</th><th>MINIMUM</th><th>CONTAINER</th><th>HOLD / HANDLING</th></tr></thead>
+        <caption>Submission requirements by department. Minimums are starting points for a single panel; the quote confirms the final amount, container, preservation and holding-time instructions for the selected method and matrix.</caption>
+        <thead><tr><th scope="col">DEPARTMENT</th><th scope="col">MINIMUM</th><th scope="col">CONTAINER</th><th scope="col">HOLD / HANDLING</th></tr></thead>
         <tbody>
-          <tr><td>Elemental &amp; metals</td><td>≥ 1 g solid / 25 mL liquid</td><td>Clean, unbreakable</td><td>Water: 28 days preserved — ship same-day where possible</td></tr>
-          <tr><td>Volatile organics</td><td>≥ 5 g / 10 mL</td><td>Sealed, minimal headspace</td><td>Ship cool — headspace air under-reads volatiles</td></tr>
-          <tr><td>Nonvolatile organics</td><td>≥ 10 g / 25 mL</td><td>Amber or foil-wrapped for light-sensitive analytes</td><td>PFAS: no PTFE contact anywhere in the chain</td></tr>
+          <tr><td>Elemental &amp; metals</td><td>≥ 1 g solid / 25 mL liquid</td><td>Clean, unbreakable</td><td>Water: preservation and holding time are method-specific — confirm before sampling</td></tr>
+          <tr><td>Volatile organics</td><td>≥ 5 g / 10 mL</td><td>Sealed, minimal headspace</td><td>Ship cool when instructed; minimize headspace for volatile scope</td></tr>
+          <tr><td>Nonvolatile organics</td><td>≥ 10 g / 25 mL</td><td>Amber or foil-wrapped for light-sensitive analytes</td><td>PFAS: use specified PFAS-appropriate materials and avoid PTFE-containing contact materials</td></tr>
           <tr><td>Unknown ID / discovery</td><td>Representative sample + control</td><td>Clean, sealed</td><td>A photo of the defect speeds scoping</td></tr>
-          <tr><td>Microbiology</td><td>≥ 50 g / 50 mL</td><td>Sealed aseptically, unopened aliquot</td><td>Ship same-day cool — short hold time</td></tr>
+          <tr><td>Microbiology</td><td>≥ 50 g / 50 mL</td><td>Sealed aseptically, unopened aliquot</td><td>Ship promptly under the method-specified temperature and holding-time instructions</td></tr>
           <tr><td>Nutrition &amp; allergen</td><td>≥ 100 g homogenized</td><td>Sealed retail packaging acceptable</td><td>Must represent the lot, not a scoop</td></tr>
           <tr><td>Physical &amp; stability</td><td>~3× the scheduled pull points</td><td>Final packaging</td><td>Units can't be back-filled mid-study</td></tr>
           <tr><td>Extraction feedstock</td><td>Bench from 100 g · toll from ~10 lb</td><td>Dried, sealed biomass / food-grade containers</td><td>Moisture documented at receipt; compliance packet in the truck</td></tr>
         </tbody>
       </table>
+      </div>
     </section>
 
     <!-- 03 CHAIN OF CUSTODY FORM -->
     <section class="section" id="coc">
       <div class="sec-head reveal"><span class="sec-idx">04</span><h2>CHAIN-OF-CUSTODY FORM</h2><span class="sec-rule"></span><span class="sec-tag">PRINT&nbsp;·&nbsp;FILL&nbsp;·&nbsp;SHIP</span></div>
-      <p class="sec-lead reveal d1 no-print">Print this form, fill it in, and include it with the shipment. A completed copy starts the custody record the moment the lab logs receipt.</p>
-      <div class="coc-form reveal">
-        <h3>TEXAS NUCLEAR TECHNOLOGIES — CHAIN OF CUSTODY</h3>
+      <p class="sec-lead reveal d1 no-print" id="coc-help">Fill in the fields on screen or print the blank form and complete it by hand. Include the completed record with the shipment; the lab confirms receipt and condition against this custody record. <a href="sample-coa.html">View a sample certificate of analysis</a> to see how results are presented.</p>
+      <form class="coc-form reveal" id="coc-form" aria-labelledby="coc-title" aria-describedby="coc-help" onsubmit="return false;">
+        <h3 id="coc-title">TEXAS NUCLEAR TECHNOLOGIES — CHAIN OF CUSTODY</h3>
         <p class="coc-sub">2101 GATEWAY DR, IRVING, TX 75038 · (817) 384-7003 · CONTACT@TNT-LABS.COM</p>
         <div class="coc-grid">
-          <div class="coc-line">CLIENT / COMPANY</div>
-          <div class="coc-line">CONTACT NAME · PHONE · EMAIL</div>
-          <div class="coc-line">QUOTE / REFERENCE #</div>
-          <div class="coc-line">DATE SHIPPED</div>
-          <div class="coc-line wide">SAMPLE ID(S) · MATRIX · QUANTITY PER CONTAINER</div>
-          <div class="coc-line wide">TESTS / SCOPE REQUESTED</div>
-          <div class="coc-line">TURNAROUND: STANDARD / RUSH</div>
-          <div class="coc-line">SPECIAL HANDLING / HAZARDS</div>
-          <div class="coc-line">RELINQUISHED BY (SIGNATURE · DATE)</div>
-          <div class="coc-line">RECEIVED BY — LAB USE ONLY</div>
+          <label class="coc-line" for="coc-client"><span>CLIENT / COMPANY</span><input id="coc-client" name="client" type="text" autocomplete="organization" /></label>
+          <label class="coc-line" for="coc-contact"><span>CONTACT NAME</span><input id="coc-contact" name="contact" type="text" autocomplete="name" /></label>
+          <label class="coc-line" for="coc-phone"><span>PHONE</span><input id="coc-phone" name="phone" type="tel" autocomplete="tel" /></label>
+          <label class="coc-line" for="coc-email"><span>EMAIL</span><input id="coc-email" name="email" type="email" autocomplete="email" /></label>
+          <label class="coc-line" for="coc-quote"><span>QUOTE / REFERENCE #</span><input id="coc-quote" name="quote_reference" type="text" /></label>
+          <label class="coc-line" for="coc-shipped"><span>DATE SHIPPED</span><input id="coc-shipped" name="date_shipped" type="date" /></label>
+          <label class="coc-line" for="coc-collected"><span>COLLECTION DATE / TIME</span><input id="coc-collected" name="collection_datetime" type="datetime-local" /></label>
+          <label class="coc-line" for="coc-sampler"><span>SAMPLED BY / SAMPLER</span><input id="coc-sampler" name="sampler" type="text" /></label>
+          <label class="coc-line" for="coc-location"><span>COLLECTION LOCATION</span><input id="coc-location" name="collection_location" type="text" /></label>
+          <label class="coc-line" for="coc-tracking"><span>CARRIER / TRACKING #</span><input id="coc-tracking" name="tracking" type="text" /></label>
+          <label class="coc-line" for="coc-temperature"><span>TRANSPORT TEMPERATURE / CONDITION</span><input id="coc-temperature" name="transport_temperature" type="text" placeholder="e.g., chilled; record actual reading" /></label>
+          <label class="coc-line wide" for="coc-samples"><span>SAMPLE ID(S) · MATRIX · COLLECTION LOCATION · QUANTITY PER CONTAINER</span><textarea id="coc-samples" name="samples" rows="2"></textarea></label>
+          <label class="coc-line" for="coc-containers"><span>CONTAINER COUNT</span><input id="coc-containers" name="container_count" type="number" min="0" inputmode="numeric" /></label>
+          <label class="coc-line" for="coc-preservative"><span>CONTAINER TYPE / PRESERVATIVE</span><input id="coc-preservative" name="preservative" type="text" placeholder="List each fraction if different" /></label>
+          <label class="coc-line wide" for="coc-tests"><span>TESTS / SCOPE REQUESTED</span><textarea id="coc-tests" name="tests_scope" rows="2"></textarea></label>
+          <label class="coc-line" for="coc-turnaround"><span>TURNAROUND</span><select id="coc-turnaround" name="turnaround"><option value="">SELECT…</option><option>STANDARD</option><option>RUSH — CONFIRMED BY QUOTE</option><option>SCHEDULED / RECURRING</option></select></label>
+          <label class="coc-line" for="coc-hazards"><span>SPECIAL HANDLING / HAZARDS</span><input id="coc-hazards" name="hazards" type="text" /></label>
+          <label class="coc-line" for="coc-relinquished"><span>RELINQUISHED BY — SIGNATURE · DATE / TIME</span><input id="coc-relinquished" name="relinquished_by" type="text" /></label>
+          <label class="coc-line" for="coc-received"><span>RECEIVED BY — SIGNATURE · DATE / TIME</span><input id="coc-received" name="received_by" type="text" /></label>
+          <label class="coc-line wide" for="coc-receipt-condition"><span>CUSTODY TRANSFER / RECEIPT CONDITION · TEMPERATURE · SEAL STATUS (LAB USE)</span><textarea id="coc-receipt-condition" name="receipt_condition" rows="2"></textarea></label>
         </div>
-        <p class="coc-note">By signing, the client certifies samples are as described, properly packaged for transport, and accompanied by any required compliance documentation. Chain-of-custody is standard on every submission at TNT.</p>
-        <button type="button" class="btn btn-gold coc-print" onclick="window.print()">PRINT THIS FORM</button>
-      </div>
+        <p class="coc-note">Complete a custody-transfer entry whenever possession changes. By signing, the client certifies that samples are as described, properly packaged for transport, and accompanied by any required compliance documentation. Keep collection, preservation and transport details with the record; the lab documents receipt condition and any deviations.</p>
+        <p class="coc-note">Need the report format? <a href="sample-coa.html">Open the sample certificate of analysis</a>.</p>
+        <button type="button" class="btn btn-gold coc-print" onclick="document.body.classList.add('print-coc');window.print();document.body.classList.remove('print-coc');">PRINT THIS FORM</button>
+      </form>
     </section>
 
     <section class="inst-cta">

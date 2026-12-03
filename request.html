@@ -70,7 +70,7 @@
       <p class="sec-lead reveal d1">One intake covers all three sectors — testing, toll extraction and contract R&amp;D. Tell us what the material is and what it needs to become; a project scientist returns a scoped proposal, not a form letter.</p>
       <div class="rfq-wrap reveal">
         <p class="rfq-note">TEST · EXTRACT · DEVELOP — NDA AVAILABLE BEFORE DETAILS</p>
-        <form class="rfq-form mm-form" data-subject="TNT Website Request" novalidate>
+        <form class="rfq-form mm-form" data-subject="TNT Website Request" data-request-form novalidate>
           <div class="mm-grid">
             <label class="mm-field"><span>NAME *</span><input type="text" name="name" required autocomplete="name"></label>
             <label class="mm-field"><span>COMPANY</span><input type="text" name="company" autocomplete="organization"></label>
@@ -120,12 +120,13 @@
                 <option>FLEXIBLE</option>
               </select></label>
             <label class="mm-field"><span>NDA NEEDED?</span>
-              <select name="nda">
+              <select name="nda" id="requestNda" aria-describedby="ndaFirstNotice">
                 <option>NO</option>
                 <option>YES — SEND MUTUAL NDA FIRST</option>
               </select></label>
-            <label class="mm-field full"><span>DETAILS *</span><textarea name="details" rows="4" required spellcheck="false" placeholder="What the material is, what it needs to become, target compounds or specs, and anything a scientist should know before scoping."></textarea></label>
+            <label class="mm-field full" id="requestDetailsField"><span id="requestDetailsLabel">DETAILS *</span><textarea name="details" id="requestDetails" rows="4" required spellcheck="false" aria-describedby="ndaFirstNotice" placeholder="What the material is, what it needs to become, target compounds or specs, and anything a scientist should know before scoping."></textarea></label>
           </div>
+          <p class="rfq-note" id="ndaFirstNotice" role="status" aria-live="polite" hidden><strong>NDA-FIRST REQUEST:</strong> Confidential details are optional and currently hidden. We will send a mutual NDA before requesting project specifics. Any text already entered in DETAILS will not be sent while this mode is active.</p>
           <button type="submit" class="mm-submit">SEND REQUEST</button>
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
         </form>
