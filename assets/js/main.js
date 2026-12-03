@@ -40,6 +40,26 @@
       window.addEventListener("scroll", onScroll, { passive: true });
     }
 
+    /* --- active page state for desktop and mobile navigation --- */
+    var currentPage = window.location.pathname.split("/").pop().toLowerCase();
+    if (!currentPage) currentPage = "index.html";
+    document.querySelectorAll(".nav-links a[href], .mobile-menu a[href]").forEach(function (link) {
+      var rawHref = link.getAttribute("href") || "";
+      if (!rawHref || rawHref.indexOf(":") !== -1) return;
+      var hashIndex = rawHref.indexOf("#");
+      var targetHash = hashIndex >= 0 ? rawHref.slice(hashIndex + 1).split("?")[0].toLowerCase() : "";
+      var targetPath = (hashIndex >= 0 ? rawHref.slice(0, hashIndex) : rawHref).split("?")[0];
+      var targetPage = targetPath.split("/").pop().toLowerCase();
+      if (!targetPage) targetPage = "index.html";
+      var hashMatches = !targetHash || targetHash === window.location.hash.slice(1).toLowerCase();
+      if (targetPage === currentPage && hashMatches) {
+        link.setAttribute("aria-current", "page");
+        link.classList.add("is-current");
+      } else {
+        link.removeAttribute("aria-current");
+        link.classList.remove("is-current");
+      }
+    });
     /* --- mobile menu --- */
     var toggle = document.querySelector(".nav-toggle");
     var menu = document.getElementById("mobileMenu");
