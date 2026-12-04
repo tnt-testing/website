@@ -21,14 +21,14 @@
     .hero-title.hero-brand-title {
       display: grid;
       grid-template-columns: repeat(3, auto);
-      justify-content: space-between;
-      column-gap: .5em;
+      justify-content: center;
+      column-gap: .42em;
       align-items: baseline;
       max-width: none !important;
       width: 100%;
       margin: 0 auto 15px !important;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(2.8rem, 4.85vw, 4.55rem) !important;
+      font-size: clamp(2.8rem, 5vw, 4.8rem) !important;
       font-weight: 600;
       line-height: .9;
       letter-spacing: .055em;
@@ -54,14 +54,14 @@
     .hero-subtitle {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: .35em;
+      justify-content: center;
+      gap: .55em;
       width: 100%;
       max-width: none;
       margin: 0 auto 13px !important;
       color: #F5F0E5;
       font-family: "Manrope", sans-serif;
-      font-size: clamp(1.35rem, 2.6vw, 2.05rem) !important;
+      font-size: clamp(1.6rem, 3.88vw, 3.49rem) !important;
       font-weight: 600;
       line-height: 1.15;
       letter-spacing: .12em;
@@ -74,7 +74,7 @@
     }
     .hero-quote.hero-capabilities {
       max-width: 100%;
-      font-size: clamp(.98rem, 1.35vw, 1.2rem) !important;
+      font-size: clamp(.98rem, 1.11vw, 1.01rem) !important;
       line-height: 1.45;
       letter-spacing: .1em;
       margin: 0 auto 11px !important;
@@ -82,7 +82,7 @@
     }
     .hero-sub.hero-slogan {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(1.15rem, 1.7vw, 1.45rem) !important;
+      font-size: clamp(1.15rem, 3.9vw, 3.51rem) !important;
       font-weight: 600;
       line-height: 1.05;
       letter-spacing: .015em;
@@ -119,16 +119,17 @@
       }
       .hero-quote.hero-capabilities {
         max-width: 36rem;
-        font-size: clamp(.93rem, 3.8vw, 1.04rem) !important;
+        font-size: clamp(.62rem, 2.7vw, .8rem) !important;
         letter-spacing: .09em;
       }
+      .hero-capabilities .cap-half { display: block; }
       .hero-subtitle {
-        font-size: clamp(1.06rem, 4.3vw, 1.34rem) !important;
+        font-size: clamp(.85rem, 3.55vw, 1.15rem) !important;
         letter-spacing: .09em;
         margin-bottom: 14px !important;
       }
       .hero-sub.hero-slogan {
-        font-size: clamp(1.1rem, 4.6vw, 1.3rem) !important;
+        font-size: clamp(1rem, 5.2vw, 1.45rem) !important;
       }
     }
   </style>
@@ -218,7 +219,7 @@
       <div class="hero-content">
         <h1 class="hero-title hero-brand-title reveal" aria-label="Texas Nuclear Technologies"><span>Texas</span><span>Nuclear</span><span>Technologies</span></h1>
         <p class="hero-subtitle reveal d1"><span>Extract</span><span class="hero-separator" aria-hidden="true">·</span><span>Analyze</span><span class="hero-separator" aria-hidden="true">·</span><span>Innovate</span></p>
-        <p class="hero-quote hero-capabilities reveal d2">ISO/IEC 17025 ACCREDITED · PATENT &amp; PRODUCT DEVELOPMENT</p>
+        <p class="hero-quote hero-capabilities reveal d2"><span class="cap-half">ISO/IEC 17025 ACCREDITED ·</span> <span class="cap-half">PATENT &amp; PRODUCT DEVELOPMENT</span></p>
         <p class="hero-sub hero-slogan reveal d2">I’m<em>Possible</em> Science</p>
         <div class="hero-ctas reveal d3">
           <a class="btn btn-gold" href="mailto:contact@tnt-labs.com?subject=Quote%20request" onclick="return window.tntContact?(window.tntContact(),false):true">GET A QUOTE</a>
