@@ -163,19 +163,19 @@
     @media (max-width: 980px) { .dz-wrap { grid-template-columns: minmax(0,1fr); } .dz-panel { position: static; max-height: none; } .dz-list { max-height: 54vh; } }
     @media (max-width: 700px) { .dz-workspace.section { padding: 120px 15px 32px !important; } .dz-hero { grid-template-columns: 1fr; gap: 12px; } .dz-hero-mark { min-width: 0; padding: 10px 0 0; border-left: 0; border-top: 1px solid rgba(215,182,91,.28); } .dz-hero-mark div { margin: 4px 0; } .dz-steps { gap: 8px 11px; font-size: .8rem; } .dz-catalog { padding: 12px; } .dz-filterbar { grid-template-columns: 1fr; } .dz-library-head h2, .dz-panel h2 { font-size: 1.6rem; } .dz-list { max-height: 52vh; } .dz-row-label { flex-basis: 100%; } .dz-amount { margin-left: 24px; } }
 
-    /* High-contrast ivory formulation workspace */
-    .dz-workspace.section { color: #28251F; background: radial-gradient(ellipse at 82% 0%,rgba(196,157,53,.14),transparent 36%), linear-gradient(135deg,#FBF9F3 0%,#F3EFE5 58%,#FAF7EF 100%) !important; }
-    .dz-hero { border-bottom-color: #D9D1BE; }
-    .dz-kicker, .dz-step-label { color: #765B17; }
-    .dz-hero h1 { color: #211F1A; }
-    .dz-hero-copy { color: #444139; }
-    .dz-hero-mark { border-left-color: rgba(120,92,24,.35); color: #765B17; }
-    .dz-hero-mark div { color: #28241B; }
-    .dz-hero-mark i { color: #8B6A17; }
-    .dz-hero-mark small { color: #625C50; }
-    .dz-steps { color: #413D34; }
-    .dz-steps span { color: #826315; }
-    .dz-step-arrow { color: #9C8B5D !important; }
+    /* Balanced contrast: charcoal hero and build panel, ivory catalog */
+    .dz-workspace.section { color: #F1EBDC; background: radial-gradient(ellipse at 82% 0%,rgba(215,182,91,.12),transparent 36%), linear-gradient(135deg,#202124 0%,#28292C 58%,#202124 100%) !important; }
+    .dz-hero { border-bottom-color: rgba(215,182,91,.34); }
+    .dz-kicker, .dz-step-label { color: #D7B65B; }
+    .dz-hero h1 { color: #F5F0E2; }
+    .dz-hero-copy { color: #E0DBD0; }
+    .dz-hero-mark { border-left-color: rgba(215,182,91,.4); color: #D7B65B; }
+    .dz-hero-mark div { color: #F2ECDC; }
+    .dz-hero-mark i { color: #D7B65B; }
+    .dz-hero-mark small { color: #C7C1B4; }
+    .dz-steps { color: #E2DCCF; }
+    .dz-steps span { color: #D7B65B; }
+    .dz-step-arrow { color: #A18A50 !important; }
     .dz-guide { border-color: #CFC5AC; background: #EEE9DD; }
     .dz-guide-open { color: #574414; }
     .dz-guide-open:hover { background: rgba(152,119,34,.08); }
@@ -195,8 +195,9 @@
     .gf-why { color: #5D584D; }
     .gf-note { color: #644C13; }
     .dz-catalog { border-color: #D3CBB8; background: #FFFEFA; box-shadow: 0 14px 36px rgba(54,45,24,.08); }
-    .dz-panel { border-color: #C8B98E; background: linear-gradient(145deg,rgba(196,157,53,.10),rgba(255,255,255,.7) 55%),#F2EDE1; box-shadow: 0 14px 36px rgba(54,45,24,.1); }
-    .dz-library-head h2, .dz-panel h2 { color: #28241D; }
+    .dz-panel { border-color: rgba(226,202,135,.52); background: linear-gradient(145deg,rgba(215,182,91,.12),rgba(255,255,255,.035) 52%),#292A2D; box-shadow: 0 18px 50px rgba(0,0,0,.24); }
+    .dz-library-head h2 { color: #28241D; }
+    .dz-panel h2 { color: #F3EDDD; }
     .dz-meta { color: #625A49; }
     .dz-search, .dz-groupsel { border-color: #B8AE95; background: #FFFFFF; color: #29261F; }
     .dz-search::placeholder { color: #746D5E; }
@@ -222,19 +223,19 @@
     .dz-amount em { color: #5D584D; }
     .dz-step { border-color: #BDB398; background: #F1ECDF; color: #715612; }
     .dz-step:hover { border-color: #8E6F22; background: #E9DDBB; }
-    .dz-panel-sub { color: #625C50; }
-    .dz-empty { color: #484338; }
-    .dz-spec { color: #302D25; }
-    .dz-spec-h { color: #765A14; }
-    .dz-spec td { border-bottom-color: #D8D1C0; }
-    .dz-x { color: #755A17; }
-    .dz-x:hover { color: #3A2D10; }
+    .dz-panel-sub { color: #C5BEAF; }
+    .dz-empty { color: #D8D1C2; }
+    .dz-spec { color: #F0EBDD; }
+    .dz-spec-h { color: #E2C875; }
+    .dz-spec td { border-bottom-color: rgba(240,234,219,.2); }
+    .dz-x { color: #E2C875; }
+    .dz-x:hover { color: #FFFFFF; }
     .dz-warn { border-color: #C2A453; background: #F4E9C7; color: #594516; }
     .dz-neutral { border-color: #D2CBB9; background: #EDE9DE; color: #413D34; }
-    .dz-field label { color: #5D584D; }
+    .dz-field label { color: #D0C9B9; }
     .dz-field select, .dz-field input[type=text], .dz-field input[type=email] { border-color: #B9B09C; background: #FFFFFF; color: #29261F; }
     .dz-field select:focus, .dz-field input:focus { border-color: #8E6F22; outline: 2px solid rgba(142,111,34,.17); }
-    .dz-submit-note { color: #4C483E; }
+    .dz-submit-note { color: #D0C9B9; }
     .rfq-done { border-color: #CFC5AC; background: #EEE9DD; color: #2D2A23; }
     .rfq-done b { color: #705615; }
   </style>
