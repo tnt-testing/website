@@ -17,6 +17,55 @@
   <link rel="stylesheet" href="assets/css/layout.css" />
   <link rel="stylesheet" href="assets/css/components.css" />
   <link rel="stylesheet" href="assets/css/enterprise.css?v=24" />
+  <style>
+    .hero-title.hero-positioning {
+      max-width: none !important;
+      width: 100%;
+      font-size: clamp(1.55rem, 4.1vw, 3.8rem) !important;
+      line-height: 1.06;
+      letter-spacing: .045em;
+      margin: 14px auto 12px !important;
+      text-wrap: balance;
+    }
+    .hero-title.hero-positioning em {
+      color: var(--gold, #c9a34d);
+      font-style: normal;
+    }
+    .hero-quote.hero-capabilities {
+      max-width: 100%;
+      font-size: clamp(.92rem, 1.35vw, 1.2rem) !important;
+      line-height: 1.45;
+      letter-spacing: .14em;
+      margin: 0 auto 10px !important;
+      text-wrap: balance;
+    }
+    .hero-sub.hero-slogan {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.55rem, 2.6vw, 2.35rem) !important;
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: .015em;
+      margin: 0 auto 20px !important;
+    }
+    .hero-slogan em {
+      color: var(--gold, #c9a34d);
+      font-style: italic;
+    }
+    @media (max-width: 720px) {
+      .hero-title.hero-positioning {
+        font-size: clamp(1.45rem, 6.1vw, 2.35rem) !important;
+        letter-spacing: .025em;
+      }
+      .hero-quote.hero-capabilities {
+        max-width: 34rem;
+        font-size: clamp(.84rem, 3.5vw, 1rem) !important;
+        letter-spacing: .09em;
+      }
+      .hero-sub.hero-slogan {
+        font-size: clamp(1.5rem, 6vw, 1.9rem) !important;
+      }
+    }
+  </style>
 
   <meta property="og:title" content="TNT — ISO/IEC 17025-Accredited Contract Laboratory" />
   <meta property="og:description" content="A built, functioning ISO/IEC 17025-accredited contract laboratory — analytical testing, toll extraction, contract R&D and formulation on one chain-of-custody." />
@@ -102,9 +151,9 @@
 
       <div class="hero-content">
         <p class="eyebrow eyebrow-brand reveal"><span class="tick"></span><span class="eb-text">TEXAS&nbsp;NUCLEAR&nbsp;TECHNOLOGIES</span><span class="tick"></span></p>
-        <h1 class="hero-title reveal d1">ANALYTICAL TESTING, TOLL EXTRACTION &amp; R&amp;D</h1>
-        <p class="hero-quote reveal d2">BUILT · OPERATING · ISO/IEC 17025-ACCREDITED</p>
-        <p class="hero-sub reveal d2">Raw material to certified ingredient — plus formulation into capsule or liquid product.</p>
+        <h1 class="hero-title hero-positioning reveal d1">EXTRACT <em>· ANALYZE ·</em> INNOVATE</h1>
+        <p class="hero-quote hero-capabilities reveal d2">ISO/IEC 17025 ACCREDITED · PATENT &amp; PRODUCT DEVELOPMENT</p>
+        <p class="hero-sub hero-slogan reveal d2">I’m<em>Possible</em> Science</p>
         <div class="hero-ctas reveal d3">
           <a class="btn btn-gold" href="mailto:contact@tnt-labs.com?subject=Quote%20request" onclick="return window.tntContact?(window.tntContact(),false):true">GET A QUOTE</a>
           <a class="btn btn-ghost" href="services.html">EXPLORE SERVICES</a>
