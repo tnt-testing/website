@@ -239,12 +239,13 @@
     .rfq-done { border-color: #CFC5AC; background: #EEE9DD; color: #2D2A23; }
     .rfq-done b { color: #705615; }
 
-    /* Keep every compound row in the page flow so the catalog grows with the build. */
-    .dz-list { max-height: none; min-height: 0; overflow: visible; overscroll-behavior: auto; contain: none; }
+    /* Grow the compound table window alongside the formulation quote. */
+    .dz-catalog { display: grid; grid-template-rows: auto auto minmax(320px,1fr); }
+    .dz-list { max-height: none; min-height: 0; overflow-y: auto; overscroll-behavior: contain; contain: paint; }
     .footer { margin-top: 32px !important; }
     @media (min-width: 981px) {
-      .dz-wrap { align-items: start; }
-      .dz-panel { position: sticky; top: calc(var(--nav-h) + 14px); max-height: calc(100vh - var(--nav-h) - 28px); overflow-y: auto; }
+      .dz-wrap { align-items: stretch; }
+      .dz-panel { position: static; top: auto; max-height: none; overflow: visible; }
     }
   </style>
   <link rel="canonical" href="https://www.tnt-labs.com/dossier.html" />
