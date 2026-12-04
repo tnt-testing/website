@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Formulation Requirements Brief | TNT Contract Lab</title>
-  <meta name="description" content="Create a B2B formulation requirements brief with candidate compounds, target amounts, delivery-format constraints, and testing needs for scientist and regulatory review." />
+  <title>Compound Formulation Builder | TNT Contract Lab</title>
+  <meta name="description" content="Build a custom nootropic formulation brief with compound sourcing, capsule or liquid format, and target serving amounts." />
   <link rel="icon" type="image/jpeg" href="assets/img/logo-mark.jpg" />
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/layout.css" />
   <link rel="stylesheet" href="assets/css/components.css" />
-  <link rel="stylesheet" href="assets/css/enterprise.css?v=24" />
+  <link rel="stylesheet" href="assets/css/enterprise.css?v=28" />
   <style>
     .dz-wrap { display: grid; grid-template-columns: 1fr; gap: clamp(24px,3vw,44px); align-items: start; }
     .dz-controls { margin-bottom: 20px; }
@@ -79,20 +79,8 @@
     .dz-field label { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .24em; color: var(--silver-dim); margin-bottom: 6px; }
     .dz-field select, .dz-field input[type=text], .dz-field input[type=email] { width: 100%; padding: 11px; background: rgba(255,255,255,.05); border: 1px solid var(--line-soft); color: var(--silver); font-family: var(--font-mono); font-size: 13px; }
     .dz-field select:focus, .dz-field input:focus { border-color: var(--gold-2); outline: none; }
-    .dz-tn { font-size: 11.5px; color: var(--silver-dim); line-height: 1.6; margin-top: 14px; }
-    .dz-review-note { border-left: 3px solid var(--gold-2); background: rgba(201,162,39,.09); padding: 12px 14px; margin: 0 0 16px; color: #E8E1CE; font-size: 12px; line-height: 1.65; }
-    .dz-review-note strong { display: block; color: var(--gold-2); font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; margin-bottom: 4px; }
     .dz-guide-note { margin: 14px 14px 0; }
     .dz-sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
-    .dz-info-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-top: 24px; }
-    .dz-info-card, .dz-example { border: 1px solid rgba(201,162,39,.35); background: #10131A; padding: 20px; }
-    .dz-info-card h3, .dz-example h3 { font-family: var(--font-mono); font-size: 12px; letter-spacing: .2em; color: var(--gold-2); margin: 0 0 10px; }
-    .dz-info-card p, .dz-example li { color: var(--silver); font-size: 13px; line-height: 1.75; }
-    .dz-info-card p { margin: 0; }
-    .dz-example { margin-top: 16px; }
-    .dz-example ol { margin: 10px 0 0 20px; padding: 0; }
-    .dz-example li { margin: 8px 0; padding-left: 4px; }
-    @media (max-width: 760px) { .dz-info-grid { grid-template-columns: 1fr; } }
 
     /* --- guided brief wizard --- */
     .dz-guide { margin-bottom: 22px; border: 1px solid rgba(201,162,39,.45); background: #10131A; }
@@ -118,13 +106,65 @@
     .gf-rname { font-family: var(--font-mono); font-size: 13px; color: var(--silver); font-weight: 600; }
     .gf-ramount { font-family: var(--font-mono); font-size: 11px; color: var(--gold-2); margin-top: 2px; }
     .gf-why { font-size: 11.5px; color: var(--silver-dim); margin-top: 4px; line-height: 1.5; }
-    .gf-disc { font-size: 10.5px; color: var(--silver-dim); letter-spacing: .1em; margin-top: 12px; line-height: 1.6; }
     .gf-note { font-size: 11.5px; color: #C9A95F; margin: 10px 0; line-height: 1.5; }
+
+    /* Compact formulation studio */
+    .dz-workspace.section { width: 100%; max-width: none !important; margin: 0 !important; padding: 112px clamp(20px,4vw,64px) 42px !important; color: #F1EBDC; background: radial-gradient(ellipse at 82% 0%,rgba(215,182,91,.09),transparent 34%), #111214 !important; }
+    .dz-shell { width: min(100%, 1560px); margin: 0 auto; }
+    .dz-hero { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 28px; align-items: end; padding-bottom: 20px; border-bottom: 1px solid rgba(215,182,91,.28); }
+    .dz-kicker, .dz-step-label { color: #D7B65B; font-size: .88rem; font-weight: 700; letter-spacing: .17em; }
+    .dz-hero h1 { margin: 4px 0 7px; color: #F5F0E2; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2.5rem,4.4vw,4rem); font-weight: 600; line-height: .98; letter-spacing: .01em; }
+    .dz-hero-copy { max-width: 890px; color: #D6D1C4; font-size: clamp(1.02rem,1.2vw,1.16rem); line-height: 1.5; }
+    .dz-hero-mark { min-width: 210px; padding: 14px 18px; border-left: 1px solid rgba(215,182,91,.4); color: #D7B65B; }
+    .dz-hero-mark > span, .dz-hero-mark small { display: block; font-size: .82rem; font-weight: 700; letter-spacing: .16em; }
+    .dz-hero-mark div { display: flex; align-items: center; gap: 9px; margin: 7px 0 4px; color: #F2ECDC; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.45rem; }
+    .dz-hero-mark i { color: #D7B65B; font-style: normal; }
+    .dz-hero-mark small { color: #BEB8AA; font-weight: 500; letter-spacing: .09em; }
+    .dz-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 16px 0; color: #D4CDBB; font-size: .91rem; font-weight: 700; letter-spacing: .08em; }
+    .dz-steps span { color: #D7B65B; }
+    .dz-step-arrow { color: #776537 !important; }
+    .dz-guide { margin: 0 0 14px; border-color: rgba(215,182,91,.26); background: rgba(255,255,255,.025); }
+    .dz-guide-open { padding: 11px 15px; color: #D8C38C; font-size: .88rem; letter-spacing: .1em; }
+    .dz-guide-open b { color: #D7B65B; }
+    .dz-wrap { grid-template-columns: minmax(0,1.55fr) minmax(340px,.9fr); gap: 18px; align-items: start; }
+    .dz-catalog, .dz-panel { border: 1px solid rgba(215,182,91,.24); background: rgba(23,24,26,.96); }
+    .dz-catalog { min-width: 0; padding: 17px; }
+    .dz-library-head { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin-bottom: 12px; }
+    .dz-library-head h2, .dz-panel h2 { margin-top: 3px; color: #F3EDDD; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.8rem; font-weight: 600; line-height: 1; }
+    .dz-meta { margin: 0; color: #C6B783; font-size: .9rem; letter-spacing: .09em; white-space: nowrap; }
+    .dz-controls { margin: 0; }
+    .dz-filterbar { grid-template-columns: minmax(0,1fr) minmax(210px, .5fr); gap: 8px; margin-bottom: 9px; }
+    .dz-search, .dz-groupsel { min-height: 46px; padding: 10px 12px; border-color: rgba(215,182,91,.35); font-family: "Inter", sans-serif; font-size: .96rem; letter-spacing: .02em; }
+    .dz-presets { margin: 8px 0 9px; padding: 9px 10px; gap: 7px; border-color: rgba(215,182,91,.2); }
+    .dz-pr-lab { font-family: "Inter", sans-serif; font-size: .78rem; letter-spacing: .08em; }
+    .dz-preset { padding: 7px 10px; font-family: "Inter", sans-serif; font-size: .78rem; letter-spacing: .04em; }
+    .dz-list { max-height: min(59vh, 640px); min-height: 300px; padding-right: 4px; }
+    .dz-row { gap: 8px; padding: 8px 9px; background: rgba(255,255,255,.025); }
+    .dz-row-label { gap: 8px; flex-basis: 270px; }
+    .dz-row-main { min-width: 160px; }
+    .dz-name { font-family: "Inter", sans-serif; font-size: .98rem; letter-spacing: 0; color: #EEE9DD; }
+    .dz-cat, .dz-note { font-size: .82rem; letter-spacing: .025em; }
+    .dz-badge { font-family: "Inter", sans-serif; font-size: .7rem; letter-spacing: .08em; }
+    .dz-amount input { font-family: "Inter", sans-serif; font-size: .92rem; color: #EEE9DD; }
+    .dz-amount em { font-size: .74rem; color: #BEB7A8; }
+    .dz-panel { position: sticky; top: calc(var(--nav-h) + 14px); max-width: none; max-height: calc(100vh - var(--nav-h) - 28px); overflow-y: auto; padding: 19px; box-shadow: 0 18px 50px rgba(0,0,0,.28); }
+    .dz-panel > h3 { font-family: "Inter", sans-serif; font-size: .82rem; letter-spacing: .15em; }
+    .dz-panel-sub { margin-bottom: 13px; font-family: "Inter", sans-serif; font-size: .87rem; letter-spacing: .025em; }
+    .dz-empty { color: #D8D1C2; font-size: 1rem; line-height: 1.5; }
+    .dz-spec { font-family: "Inter", sans-serif; font-size: .9rem; }
+    .dz-spec-h { font-size: .78rem; letter-spacing: .1em; }
+    .dz-spec td { padding: 6px 0; }
+    .dz-field { margin-top: 9px; }
+    .dz-field label { font-family: "Inter", sans-serif; font-size: .8rem; letter-spacing: .08em; }
+    .dz-field select, .dz-field input[type=text], .dz-field input[type=email] { min-height: 42px; padding: 9px 10px; font-family: "Inter", sans-serif; font-size: .92rem; }
+    .dz-submit-note { margin: 12px 0 0; color: #D0C9B9; font-size: .88rem; line-height: 1.45; }
+    @media (max-width: 980px) { .dz-wrap { grid-template-columns: minmax(0,1fr); } .dz-panel { position: static; max-height: none; } .dz-list { max-height: 54vh; } }
+    @media (max-width: 700px) { .dz-workspace.section { padding: 120px 15px 32px !important; } .dz-hero { grid-template-columns: 1fr; gap: 12px; } .dz-hero-mark { min-width: 0; padding: 10px 0 0; border-left: 0; border-top: 1px solid rgba(215,182,91,.28); } .dz-hero-mark div { margin: 4px 0; } .dz-steps { gap: 8px 11px; font-size: .8rem; } .dz-catalog { padding: 12px; } .dz-filterbar { grid-template-columns: 1fr; } .dz-library-head h2, .dz-panel h2 { font-size: 1.6rem; } .dz-list { max-height: 52vh; } .dz-row-label { flex-basis: 100%; } .dz-amount { margin-left: 24px; } }
   </style>
   <link rel="canonical" href="https://www.tnt-labs.com/dossier.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Formulation Requirements Brief | TNT Contract Lab" />
-  <meta property="og:description" content="Create a B2B formulation requirements brief with candidate compounds, target amounts, delivery-format constraints, and testing needs for scientist and regulatory review." />
+  <meta property="og:title" content="Compound Formulation Builder | TNT Contract Lab" />
+  <meta property="og:description" content="Source selected nootropics and build tailored liquid or encapsulated compound formulations with TNT Contract Lab." />
   <meta property="og:url" content="https://www.tnt-labs.com/dossier.html" />
   <meta property="og:image" content="https://www.tnt-labs.com/assets/img/lab-instrument-room.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -170,126 +210,83 @@
   </div>
 
   <main>
-    <section class="section page-top">
-      <div class="sec-head reveal"><span class="sec-idx">01</span><h1>FORMULATION BRIEF</h1><span class="sec-rule"></span><span class="sec-tag">CANDIDATES&nbsp;→&nbsp;REQUIREMENTS&nbsp;→&nbsp;REVIEW</span></div>
-      <p class="sec-lead reveal d1">For brands, product teams, and other business customers: select candidate compounds, enter target amounts per serving, and identify capsule or liquid requirements. The result is a formulation requirements brief for scientist review — not dosing guidance, a health recommendation, or evidence of safety, efficacy, or regulatory compliance.</p>
-
-      <div class="dz-guide reveal">
-        <aside class="dz-review-note dz-guide-note" id="gfReviewNotice"><strong>B2B GUIDED WORKFLOW — SCIENTIST REVIEW REQUIRED.</strong>The guided questions create a candidate ingredient shortlist from catalog categories and your constraints. They do not recommend doses, establish efficacy or safety, or determine regulatory eligibility.</aside>
-        <button class="dz-guide-open" id="dzGuideBtn" type="button" aria-expanded="false" aria-controls="dzGuide">GUIDED REQUIREMENTS BRIEF — 3 QUESTIONS <b aria-hidden="true">+</b></button>
-        <div class="dz-guide-body" id="dzGuide" hidden>
-          <div class="gf-step on" data-s="1">
-            <p class="gf-q" id="gfGoalsQ">01 — WHICH CATALOG CATEGORIES SHOULD THE BRIEF EXPLORE? <span style="color:var(--silver-dim)">(pick up to 3)</span></p>
-            <div class="gf-tiles" id="gfGoals" role="group" aria-labelledby="gfGoalsQ"></div>
-            <div class="gf-nav"><button class="gf-next" id="gfNext1" type="button" disabled>CONTINUE →</button></div>
+      <section class="section page-top dz-workspace">
+      <div class="dz-shell">
+        <header class="dz-hero reveal">
+          <div>
+            <p class="dz-kicker">TNT&nbsp;·&nbsp;FORMULATION STUDIO</p>
+            <h1>COMPOUND FORMULATION</h1>
+            <p class="dz-hero-copy">We source selected nootropics beyond our in-house inventory through supplier partners and combine compatible actives into stable liquid or capsule formulations. One unified formula streamlines procurement and can lower sourcing costs.</p>
           </div>
-          <div class="gf-step" data-s="2" hidden>
-            <p class="gf-q" id="gfFormatQ">02 — FORMAT &amp; SOURCING CONSTRAINTS</p>
-            <div class="gf-tiles" id="gfFormat" role="group" aria-label="Delivery format preference"></div>
-            <div class="gf-chips" id="gfFlags" role="group" aria-label="Sourcing constraints"></div>
-            <div class="gf-nav"><button class="gf-next" id="gfNext2" type="button">VIEW CANDIDATE INGREDIENTS →</button><button class="gf-back" data-back="1" type="button">← BACK</button></div>
+          <div class="dz-hero-mark" aria-label="Available delivery formats">
+            <span>FORMULATE AS</span><div><b>CAPSULE</b><i>OR</i><b>LIQUID</b></div><small>COMPOUND SOURCING AVAILABLE</small>
           </div>
-          <div class="gf-step" data-s="3" hidden>
-            <p class="gf-q">03 — CANDIDATE INGREDIENT SHORTLIST</p>
-            <div id="gfResults"></div>
-            <div class="gf-nav"><button class="gf-next" id="gfLoad" type="button" disabled>LOAD INTO REQUIREMENTS BRIEF →</button><button class="gf-back" data-back="2" type="button">← BACK</button><button class="gf-back" id="gfRetake" type="button">START OVER</button></div>
-            <p class="gf-disc">Catalog matches are unranked candidates for discussion. Target amounts remain editable in the brief and require formulation, analytical, and client regulatory review.</p>
-          </div>
-        </div>
-        <p class="dz-sr-only" id="gfStatus" role="status" aria-live="polite" aria-atomic="true"></p>
-      </div>
-      <div class="dz-wrap reveal">
-        <div>
-          <aside class="dz-review-note"><strong>B2B MANUAL WORKFLOW — SCIENTIST REVIEW REQUIRED.</strong>Select compounds and record target amounts as business requirements. Catalog tags and format flags are screening aids only; they are not dosing, efficacy, safety, or regulatory recommendations.</aside>
-          <div class="dz-controls">
-            <div class="dz-filterbar">
-              <div>
-                <label class="dz-sr-only" for="dzSearch">Filter compounds by name or catalog tag</label>
-                <input class="dz-search" id="dzSearch" type="search" placeholder="FILTER COMPOUNDS — e.g., adaptogen, sleep, joint, focus…">
-              </div>
-              <div>
-                <label class="dz-sr-only" for="dzGroupSel">Filter compounds by catalog category</label>
-                <select class="dz-groupsel" id="dzGroupSel"></select>
-              </div>
+        </header>
+        <nav class="dz-steps" aria-label="Formulation brief steps">
+          <div><span>01</span>&nbsp; CHOOSE COMPOUNDS</div><span class="dz-step-arrow">→</span>
+          <div><span>02</span>&nbsp; SET DELIVERY FORMAT</div><span class="dz-step-arrow">→</span>
+          <div><span>03</span>&nbsp; SEND BRIEF</div>
+        </nav>
+        <div class="dz-guide reveal">
+          <button class="dz-guide-open" id="dzGuideBtn" type="button" aria-expanded="false" aria-controls="dzGuide">GUIDED PICKER <span>· 3 QUICK STEPS</span><b aria-hidden="true">+</b></button>
+          <div class="dz-guide-body" id="dzGuide" hidden>
+            <div class="gf-step on" data-s="1">
+              <p class="gf-q" id="gfGoalsQ">01 — CHOOSE UP TO THREE CATALOG CATEGORIES</p>
+              <div class="gf-tiles" id="gfGoals" role="group" aria-labelledby="gfGoalsQ"></div>
+              <div class="gf-nav"><button class="gf-next" id="gfNext1" type="button" disabled>CONTINUE →</button></div>
             </div>
-            <div class="dz-presets" id="dzPresets"></div>
-            <p class="dz-meta" id="dzCount"></p>
+            <div class="gf-step" data-s="2" hidden>
+              <p class="gf-q" id="gfFormatQ">02 — DELIVERY FORMAT &amp; SOURCING</p>
+              <div class="gf-tiles" id="gfFormat" role="group" aria-label="Delivery format preference"></div>
+              <div class="gf-chips" id="gfFlags" role="group" aria-label="Sourcing constraints"></div>
+              <div class="gf-nav"><button class="gf-next" id="gfNext2" type="button">VIEW INGREDIENTS →</button><button class="gf-back" data-back="1" type="button">← BACK</button></div>
+            </div>
+            <div class="gf-step" data-s="3" hidden>
+              <p class="gf-q">03 — SHORTLIST</p>
+              <div id="gfResults"></div>
+              <div class="gf-nav"><button class="gf-next" id="gfLoad" type="button" disabled>ADD TO YOUR FORMULA →</button><button class="gf-back" data-back="2" type="button">← BACK</button><button class="gf-back" id="gfRetake" type="button">START OVER</button></div>
+            </div>
           </div>
-          <div class="dz-list" id="dzList"></div>
+          <p class="dz-sr-only" id="gfStatus" role="status" aria-live="polite" aria-atomic="true"></p>
         </div>
-        <div class="dz-panel" aria-describedby="dzOutputNotice">
-          <h3>YOUR REQUIREMENTS BRIEF</h3>
-          <p class="dz-panel-sub">CANDIDATE FORMULA &amp; TARGETS — PROJECT SCIENTIST REVIEW</p>
-          <aside class="dz-review-note" id="dzOutputNotice"><strong>B2B OUTPUT — NOT A FINAL SPECIFICATION.</strong>This output records candidate ingredients and target amounts only. TNT scientists must assess formulation feasibility and testing needs; the client’s qualified regulatory and legal reviewers must assess ingredients, claims, labeling, and market compliance. No approval or safety determination is created.</aside>
-          <div id="dzSpec"><p class="dz-empty">Your requirements brief is empty.<br><br>Select candidate compounds above or load an example brief. Target amounts and format choices are requirements for review, not dosing or efficacy recommendations.</p></div>
-          <p class="dz-sr-only" id="dzStatus" role="status" aria-live="polite" aria-atomic="true"></p>
-          <form class="rfq-form" data-subject="TNT Formulation Requirements Brief" novalidate id="dzForm" hidden>
-            <input type="hidden" name="dossier_spec" id="dzSpecJson">
-            <div class="dz-field"><label for="dzName">NAME *</label><input type="text" name="name" id="dzName" required autocomplete="name"></div>
-            <div class="dz-field"><label for="dzCompany">COMPANY</label><input type="text" name="company" id="dzCompany" autocomplete="organization"></div>
-            <div class="dz-field"><label for="dzEmail">EMAIL *</label><input type="email" name="email" id="dzEmail" required autocomplete="email"></div>
-            <div class="dz-field"><label for="dzFormSel">DELIVERY FORM *</label>
-              <select name="form" id="dzFormSel" required>
-                <option value="">SELECT…</option>
-                <option value="CAPSULES">CAPSULES</option>
-                <option value="LIQUID">LIQUID (TINCTURE / OIL)</option>
-                <option value="BEST FIT">LAB TO ASSESS FORMAT</option>
-              </select></div>
-            <div class="dz-field"><label for="dzBatch">TARGET BATCH SIZE</label>
-              <select name="batch" id="dzBatch">
-                <option>PILOT — TARGET QUANTITY TO CONFIRM</option>
-                <option>5,000 UNITS</option>
-                <option>10,000 UNITS</option>
-                <option>25,000+ UNITS</option>
-              </select></div>
-            <button type="submit" class="mm-submit" style="margin-top:16px;">SUBMIT BRIEF FOR SCIENTIST REVIEW</button>
-            <label class="dz-sr-only" for="dzHoney">Leave this field blank</label><input type="text" name="_honey" id="dzHoney" style="display:none" tabindex="-1" autocomplete="off">
-          </form>
-          <div class="rfq-done" role="status" aria-live="polite" hidden>BRIEF RECEIVED<b>PROJECT SCOPING FOLLOWS SCIENTIST REVIEW · (817) 384-7003</b></div>
-          <p class="dz-tn">If TNT accepts the scope, the written project plan defines bench work, analytical methods, acceptance criteria, custody records, and any release steps. Submitting this brief does not authorize production or establish compliance.</p>
+        <div class="dz-wrap reveal">
+          <section class="dz-catalog" id="dzCatalog" aria-labelledby="dzCatalogTitle">
+            <div class="dz-library-head">
+              <div><p class="dz-step-label">01&nbsp;·&nbsp;COMPOUND CATALOG</p><h2 id="dzCatalogTitle">Choose ingredients</h2></div>
+              <p class="dz-meta" id="dzCount"></p>
+            </div>
+            <div class="dz-controls">
+              <div class="dz-filterbar">
+                <div><label class="dz-sr-only" for="dzSearch">Search compounds by name or catalog tag</label><input class="dz-search" id="dzSearch" type="search" placeholder="Search compounds, benefits or tags…"></div>
+                <div><label class="dz-sr-only" for="dzGroupSel">Filter compounds by category</label><select class="dz-groupsel" id="dzGroupSel"></select></div>
+              </div>
+              <div class="dz-presets" id="dzPresets"></div>
+            </div>
+            <div class="dz-list" id="dzList"></div>
+          </section>
+          <aside class="dz-panel" id="dzPanel" aria-labelledby="dzPanelTitle">
+            <p class="dz-step-label">02&nbsp;·&nbsp;YOUR BUILD</p>
+            <h2 id="dzPanelTitle">Your formulation</h2>
+            <p class="dz-panel-sub">Selected compounds · target amounts · delivery format</p>
+            <div id="dzSpec"><p class="dz-empty">Your formula is empty. Select ingredients from the catalog or start with a profile above.</p></div>
+            <p class="dz-sr-only" id="dzStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+            <form class="rfq-form" data-subject="TNT Formulation Requirements Brief" novalidate id="dzForm" hidden>
+              <input type="hidden" name="dossier_spec" id="dzSpecJson">
+              <div class="dz-fields">
+                <div class="dz-field"><label for="dzName">NAME *</label><input type="text" name="name" id="dzName" required autocomplete="name"></div>
+                <div class="dz-field"><label for="dzCompany">COMPANY</label><input type="text" name="company" id="dzCompany" autocomplete="organization"></div>
+                <div class="dz-field"><label for="dzEmail">EMAIL *</label><input type="email" name="email" id="dzEmail" required autocomplete="email"></div>
+                <div class="dz-field"><label for="dzFormSel">DELIVERY FORM *</label><select name="form" id="dzFormSel" required><option value="">SELECT…</option><option value="CAPSULES">CAPSULES</option><option value="LIQUID">LIQUID (TINCTURE / OIL)</option><option value="BEST FIT">LAB TO ASSESS FORMAT</option></select></div>
+                <div class="dz-field"><label for="dzBatch">TARGET BATCH SIZE</label><select name="batch" id="dzBatch"><option>PILOT — TARGET QUANTITY TO CONFIRM</option><option>5,000 UNITS</option><option>10,000 UNITS</option><option>25,000+ UNITS</option></select></div>
+              </div>
+              <p class="dz-submit-note">Send your ingredient brief to the TNT formulation team.</p>
+              <button type="submit" class="mm-submit" style="margin-top:12px;">SEND FORMULATION BRIEF</button>
+              <label class="dz-sr-only" for="dzHoney">Leave this field blank</label><input type="text" name="_honey" id="dzHoney" style="display:none" tabindex="-1" autocomplete="off">
+            </form>
+            <div class="rfq-done" role="status" aria-live="polite" hidden>BRIEF RECEIVED<b>OUR TEAM WILL FOLLOW UP ON PROJECT SCOPE · (817) 384-7003</b></div>
+          </aside>
         </div>
       </div>
-    </section>
-
-    <section class="section dz-info" aria-labelledby="dossierInfoTitle">
-      <div class="sec-head reveal"><span class="sec-idx">02</span><h2 id="dossierInfoTitle">FROM BRIEF TO PROJECT SCOPE</h2><span class="sec-rule"></span><span class="sec-tag">DELIVERABLES&nbsp;·&nbsp;REVIEW&nbsp;·&nbsp;TESTING</span></div>
-      <p class="sec-lead reveal d1">The brief is a structured starting point for B2B scoping. It does not itself issue a final specification, certificate of analysis, regulatory approval, or production authorization.</p>
-      <div class="dz-info-grid">
-        <article class="dz-info-card reveal">
-          <h3>DELIVERABLES</h3>
-          <p>After scientist review, an accepted project scope may define the candidate formula, raw-material and supplier document requirements, delivery format, analytical testing plan, packaging needs, batch-record requirements, and a quotation or pilot plan. The written scope identifies which items TNT will deliver and which remain client responsibilities.</p>
-        </article>
-        <article class="dz-info-card reveal d1">
-          <h3>REGULATORY REVIEW</h3>
-          <p>Scientist review is not regulatory approval. The client and its qualified regulatory and legal advisers remain responsible for ingredient eligibility, intended use, labeling, claims, notifications, and market-specific compliance. No statement or selection on this page establishes safety, efficacy, or legal status.</p>
-        </article>
-        <article class="dz-info-card reveal">
-          <h3>TESTING &amp; SPECIFICATIONS</h3>
-          <p>Where included in the accepted scope, testing may address identity, assay or potency, contaminants, microbiological attributes, uniformity, stability, or other matrix-specific characteristics. Methods, sampling, acceptance criteria, and release decisions belong in the project quality documentation. TNT’s laboratory is built and operating; any accredited work is limited to the specific accredited scope identified for the project.</p>
-        </article>
-        <article class="dz-info-card reveal d1">
-          <h3>PILOT LEAD TIMES</h3>
-          <p>No universal pilot timeline is promised. Timing is quoted after scientist review and depends on ingredient qualification and availability, format development, method readiness, testing and stability requirements, packaging, pilot scale, and client approvals. TNT confirms a project-specific schedule in the written scope.</p>
-        </article>
-      </div>
-      <article class="dz-example reveal">
-        <h3>EXAMPLE DOSSIER STRUCTURE</h3>
-        <ol>
-          <li><b>Project definition:</b> business contact, product concept, intended market, delivery format, serving presentation, and target batch or pilot quantity.</li>
-          <li><b>Candidate formula:</b> ingredient names, target amounts per serving, overages only if scientifically justified, excipients, and format or sourcing constraints.</li>
-          <li><b>Raw-material package:</b> supplier qualification, material specifications, certificates of analysis, allergen and origin information, and other required source documents.</li>
-          <li><b>Formulation and packaging:</b> fill-weight or solvent-system targets, processing considerations, container closure, storage conditions, and label requirements for review.</li>
-          <li><b>Analytical plan:</b> proposed methods, sampling plan, matrix-appropriate acceptance criteria, and identity, potency, purity, microbiological, uniformity, or stability work as scoped.</li>
-          <li><b>Client regulatory record:</b> ingredient eligibility, claims, label, notification, and market-review decisions documented by the client’s qualified reviewers.</li>
-          <li><b>Pilot and change control:</b> approved project scope, batch and custody records, deviations, test results, release responsibilities, stability plan, and subsequent changes.</li>
-        </ol>
-      </article>
-    </section>
-
-    <section class="inst-cta">
-      <h2 class="reveal">EXTRACT&nbsp;→&nbsp;FORMULATE&nbsp;→&nbsp;TEST</h2>
-      <p class="reveal d1">PROJECT-SCOPED&nbsp;CUSTODY&nbsp;·&nbsp;PILOT&nbsp;PLANNING&nbsp;TO&nbsp;PRODUCTION</p>
-      <a class="btn btn-gold" href="request.html">FULL REQUEST FORM</a>
     </section>
   </main>
 
@@ -334,9 +331,9 @@ var DB = [
       ["Eleuthero (Siberian ginseng)","adaptogen energy endurance",300,1,1,""],
       ["Schisandra chinensis","adaptogen liver antioxidant",500,1,1,"classic ethanol tincture — liquid format to assess"],
       ["Cistanche tubulosa","adaptogen vitality hormone support",200,1,1,""],
-      ["Cordyceps militaris","energy endurance oxygen",1000,1,1,"high target amount — capsule count requires review"],
-      ["Maca root","vitality energy hormone-free",1500,1,1,"high target amount — capsule count requires review"],
-      ["Peruvian black maca","vitality energy high-potency",1000,1,1,"high target amount — capsule count requires review"],
+      ["Cordyceps militaris","energy endurance oxygen",1000,1,1,"high fill weight · multi-capsule serving"],
+      ["Maca root","vitality energy hormone-free",1500,1,1,"high fill weight · multi-capsule serving"],
+      ["Peruvian black maca","vitality energy high-potency",1000,1,1,"high fill weight · multi-capsule serving"],
       ["Tongkat ali 2% eurycomanone","vitality testosterone stress",200,1,0,"very bitter — capsule only"],
       ["Fenugreek extract","vitality metabolic",500,1,1,""],
       ["Tribulus terrestris","vitality",500,1,0,"bitter — capsule only"],
@@ -347,7 +344,7 @@ var DB = [
       ["Polygala tenuifolia 20:1 (Yuan Zhi)","nootropic calm cognition",100,1,1,""],
       ["Celastrus paniculatus","nootropic neuro seed oil",500,1,0,"seed-oil extract — capsule only"],
       // ---- NOOTROPICS & COGNITION ----
-      ["Lion's mane (30% polysac.)","nootropic nerve mushroom",1000,1,1,"high target amount — capsule count requires review"],
+      ["Lion's mane (30% polysac.)","nootropic nerve mushroom",1000,1,1,"high fill weight · multi-capsule serving"],
       ["Lion's mane 8:1 extract","nootropic nerve mushroom concentrated",500,1,1,""],
       ["7,8-Dihydroxyflavone (7,8-DHF)","nootropic BDNF",30,1,0,"oxidation-sensitive — capsule only"],
       ["Alpha-GPC","nootropic choline acetylcholine",600,1,0,"hygroscopic — capsule only"],
@@ -370,7 +367,7 @@ var DB = [
       ["Baikal skullcap (baicalin)","calm neuro antioxidant",500,1,1,"ethanol-soluble — liquid format to assess"],
       ["Ginkgo biloba 24/6","cognition circulation memory",120,1,1,""],
       ["Tetrahydromagnolol","calm neuro",100,1,0,"capsule only"],
-      ["Natural caffeine","energy focus",100,1,1,"water-soluble — liquid drops require review"],
+      ["Natural caffeine","energy focus",100,1,1,"water-soluble · dropper format"],
       ["Theacrine","energy focus no-crash",100,1,0,"capsule only"],
       ["Methylliberine","energy focus",50,1,0,"capsule only"],
       // ---- CALM, MOOD & SLEEP ----
@@ -379,7 +376,7 @@ var DB = [
       ["L-tryptophan","sleep mood serotonin",500,1,1,""],
       ["5-HTP (griffonia)","mood sleep serotonin",150,1,1,""],
       ["Apigenin (chamomile)","sleep calm senolytic",50,1,0,"low target amount — capsule only"],
-      ["Melatonin","sleep",5,1,1,"low target amount — liquid drops require review"],
+      ["Melatonin","sleep",5,1,1,"low serving mass · dropper dosing"],
       ["Valerian root extract","sleep calm",400,1,1,"traditional tincture — liquid format to assess"],
       ["Magnolia bark extract","calm sleep stress",300,1,1,"ethanol-soluble — liquid format to assess"],
       ["Lemon balm extract","calm sleep digestive",300,1,1,""],
@@ -429,7 +426,7 @@ var DB = [
       ["CoQ10 (ubiquinone)","energy heart antioxidant",200,1,1,"oil-soluble — softgel or oil tincture"],
       ["Ubiquinol (reduced CoQ10)","energy heart antioxidant enhanced",100,1,1,"oil-soluble — softgel or oil tincture"],
       // ---- AMINOS & PERFORMANCE ----
-      ["Creatine monohydrate","muscle cognition performance",5000,1,1,"high target amount — powder or multi-capsule format requires review"],
+      ["Creatine monohydrate","muscle cognition performance",5000,1,1,"high fill weight · powder or multi-capsule format"],
       ["Acetyl-L-carnitine (ALCAR)","energy brain mitochondria",500,1,1,""],
       ["L-carnosine","longevity muscle",500,1,1,""],
       ["AAKG 2:1 (arginine)","circulation pump",1500,1,1,"high target amount"],
@@ -446,10 +443,10 @@ var DB = [
       ["Reishi spore oil (CO2)","immune lipid",500,1,1,"oil — softgel or liquid"],
       ["Palmitoylethanolamide (PEA)","pain inflammation lipid",400,1,0,"lipid powder — capsule only"],
       ["Hyaluronic acid","joint skin hydration",100,1,1,""],
-      ["Vitamin D3 + K2 (MK-7)","bone immune heart",0.15,1,1,"low target amount — D3 5000IU + K2 100mcg, oil drops require review"],
+      ["Vitamin D3 + K2 (MK-7)","bone immune heart",0.15,1,1,"D3 5000 IU + K2 100 mcg · oil-based dropper"],
       ["Vitamin E (mixed tocopherols)","antioxidant skin",100,1,1,"oil — softgel or liquid"],
       ["Vitamin C (ascorbic)","immune antioxidant collagen",500,1,1,"water-soluble — liquid format to assess"],
-      ["Vitamin B12 (methylcobalamin)","energy nerve",1,1,1,"low target amount — sublingual drops require review"],
+      ["Vitamin B12 (methylcobalamin)","energy nerve",1,1,1,"low serving mass · sublingual drops"],
       ["P5P (vitamin B6 active)","mood energy",25,1,1,""],
       ["Zinc carnosine complex","immune gut",25,1,1,""],
       ["Boron glycinate","mineral bone hormone",5,1,1,"low target amount"],
@@ -523,12 +520,12 @@ var DB = [
       return "other";
     }
     var PRESETS = [
-      ["SLEEP CATEGORY EXAMPLE", {"L-theanine":200,"Magnesium L-threonate":1500,"Apigenin (chamomile)":50,"Valerian root extract":300,"GABA":300}],
-      ["FOCUS CATEGORY EXAMPLE", {"Natural caffeine":100,"L-theanine":200,"Citicoline (CDP-choline)":250,"Bacopa monnieri (bacosides)":300}],
-      ["LONGEVITY CATEGORY EXAMPLE", {"NMN / NR (NAD+ precursor)":300,"Resveratrol 98% (trans)":250,"Fisetin":100,"Spermidine (wheat germ)":2,"CoQ10 (ubiquinone)":100}],
-      ["IMMUNE CATEGORY EXAMPLE", {"Elderberry extract":300,"Vitamin C (ascorbic)":500,"Zinc carnosine complex":25,"Turkey tail extract":500,"Vitamin D3 + K2 (MK-7)":0.15}],
-      ["JOINT CATEGORY EXAMPLE", {"Curcumin 95% (turmeric)":500,"Omega-3 fish oil 70% DHA":1000,"Hyaluronic acid":100,"Beta-caryophyllene":100,"Tart cherry extract":500}],
-      ["MUSHROOM CATEGORY EXAMPLE", {"Lion's mane (30% polysac.)":1000,"Cordyceps militaris":1000,"Reishi extract":500,"Chaga extract":500,"Turkey tail extract":500}]
+      ["SLEEP", {"L-theanine":200,"Magnesium L-threonate":1500,"Apigenin (chamomile)":50,"Valerian root extract":300,"GABA":300}],
+      ["FOCUS", {"Natural caffeine":100,"L-theanine":200,"Citicoline (CDP-choline)":250,"Bacopa monnieri (bacosides)":300}],
+      ["LONGEVITY", {"NMN / NR (NAD+ precursor)":300,"Resveratrol 98% (trans)":250,"Fisetin":100,"Spermidine (wheat germ)":2,"CoQ10 (ubiquinone)":100}],
+      ["IMMUNE", {"Elderberry extract":300,"Vitamin C (ascorbic)":500,"Zinc carnosine complex":25,"Turkey tail extract":500,"Vitamin D3 + K2 (MK-7)":0.15}],
+      ["JOINT", {"Curcumin 95% (turmeric)":500,"Omega-3 fish oil 70% DHA":1000,"Hyaluronic acid":100,"Beta-caryophyllene":100,"Tart cherry extract":500}],
+      ["MUSHROOMS", {"Lion's mane (30% polysac.)":1000,"Cordyceps militaris":1000,"Reishi extract":500,"Chaga extract":500,"Turkey tail extract":500}]
     ];
     var sel = {}, activeGrp = "all";
     var CAP_FILL = 750, AMOUNT_MIN = 0.05, AMOUNT_MAX = 5000;
@@ -548,10 +545,6 @@ var DB = [
       n = Math.min(AMOUNT_MAX, Math.max(AMOUNT_MIN, n));
       return Math.round(n * 100) / 100;
     }
-    function groupLabel(id) {
-      var group = GROUPS.filter(function (g) { return g[0] === id; })[0];
-      return group ? group[1] : 'OTHER INGREDIENTS';
-    }
     function formBadge(row) {
       if (row[3] && row[4]) return '<span class="dz-badge both">CAP + LIQ</span>';
       if (row[4]) return '<span class="dz-badge liq">LIQ</span>';
@@ -567,7 +560,7 @@ var DB = [
       groupSel.innerHTML = opts;
     }
     function renderPresets() {
-      presetRow.innerHTML = '<span class="dz-pr-lab">EXAMPLE BRIEFS —</span>' + PRESETS.map(function (p, i) {
+      presetRow.innerHTML = '<span class="dz-pr-lab">START WITH A PROFILE</span>' + PRESETS.map(function (p, i) {
         return '<button class="dz-preset" data-p="' + i + '" type="button" aria-label="Load ' + esc(p[0]) + ' into the requirements brief">' + esc(p[0]) + '</button>';
       }).join('');
     }
@@ -579,10 +572,9 @@ var DB = [
         '<label class="dz-row-label" for="dzCompound' + id + '">' +
         '<span class="dz-check" aria-hidden="true">' + (on ? '✓' : '') + '</span>' +
         '<span class="dz-row-main"><span class="dz-name">' + esc(name) + ' &nbsp;' + formBadge(row) + '</span>' +
-        '<span class="dz-cat">CATALOG CATEGORY: ' + esc(groupLabel(grpOf(row))) + '</span>' +
         (row[5] ? '<span class="dz-note">' + esc(row[5]) + '</span>' : '') + '</span></label>' +
         '<div class="dz-amount"><button class="dz-step" data-d="-1" type="button" aria-label="Decrease target amount for ' + esc(name) + '" aria-controls="dzAmount' + id + '">−</button>' +
-        '<label class="dz-sr-only" for="dzAmount' + id + '">Target amount for ' + esc(name) + ' in milligrams per serving, for scientist review</label>' +
+        '<label class="dz-sr-only" for="dzAmount' + id + '">Target amount for ' + esc(name) + ' in milligrams per serving</label>' +
         '<input class="dz-amount-input" id="dzAmount' + id + '" type="number" min="' + AMOUNT_MIN + '" max="' + AMOUNT_MAX + '" step="any" value="' + amount + '" aria-describedby="dzAmountUnit' + id + '">' +
         '<button class="dz-step" data-d="1" type="button" aria-label="Increase target amount for ' + esc(name) + '" aria-controls="dzAmount' + id + '">+</button><em id="dzAmountUnit' + id + '">MG/SERVING</em></div></div>';
     }
@@ -610,13 +602,13 @@ var DB = [
     function update() {
       var names = Object.keys(sel);
       if (!names.length) {
-        spec.innerHTML = '<p class="dz-empty">Your requirements brief is empty.<br><br>Select candidate compounds above or load an example brief. Target amounts and format choices are requirements for review, not dosing or efficacy recommendations.</p>';
+        spec.innerHTML = '<p class="dz-empty">Your formula is empty. Select compounds from the catalog or start with a profile above.</p>';
         form.hidden = true;
         specJson.value = '';
         statusEl.textContent = 'Requirements brief empty.';
         return;
       }
-      var total = 0, liqBlocked = [], html = '<div class="dz-spec"><div class="dz-spec-h">CANDIDATE FORMULA — ' + names.length + ' COMPOUNDS</div><table><caption class="dz-sr-only">Selected compounds and target amounts for scientist review</caption><tbody>';
+      var total = 0, liqBlocked = [], html = '<div class="dz-spec"><div class="dz-spec-h">YOUR FORMULA — ' + names.length + ' COMPOUNDS</div><table><caption class="dz-sr-only">Selected compounds and target amounts</caption><tbody>';
       names.forEach(function (n, i) {
         var row = DB.filter(function (r) { return r[0] === n; })[0];
         var amount = clampAmount(sel[n], row ? row[2] : AMOUNT_MIN);
@@ -628,17 +620,16 @@ var DB = [
       total = Math.round(total * 100) / 100;
       var caps = Math.max(1, Math.ceil(total / CAP_FILL));
       html += '</tbody></table><table class="dz-totals"><caption class="dz-sr-only">Target formula screening totals</caption><tbody><tr><td>TARGET ACTIVES / SERVING</td><td><b>' + total + ' mg</b></td></tr>' +
-        '<tr><td>ESTIMATED SIZE-0 CAPSULES / SERVING</td><td>' + caps + ' × size-0</td></tr></tbody></table>' +
-        '<p class="gf-disc">Capsule count is a screening estimate based on target actives only; final fill weight, excipients, and serving presentation require review.</p>';
-      if (liqBlocked.length) html += '<div class="dz-warn"><b>LIQUID FORMAT REVIEW FLAGS:</b><br>' + liqBlocked.slice(0, 4).map(esc).join('<br>') + (liqBlocked.length > 4 ? '<br>+ ' + (liqBlocked.length - 4) + ' more' : '') + '</div>';
-      else html += '<div class="dz-neutral"><b>NO AUTOMATIC LIQUID FORMAT FLAGS</b> — catalog data does not exclude a liquid format. Scientist review must assess solvent system, stability, uniformity, and specifications.</div>';
-      if (total > CAP_FILL * 2) html += '<div class="dz-warn">Target actives exceed the two-capsule screening threshold. Scientist review should assess serving format, fill weight, and whether the brief needs revision.</div>';
+        '<tr><td>EST. SIZE-0 CAPSULES / SERVING</td><td>' + caps + ' × size-0</td></tr></tbody></table>';
+      if (liqBlocked.length) html += '<div class="dz-warn"><b>LIQUID FORMAT FLAGS:</b><br>' + liqBlocked.slice(0, 4).map(esc).join('<br>') + (liqBlocked.length > 4 ? '<br>+ ' + (liqBlocked.length - 4) + ' more' : '') + '</div>';
+      else html += '<div class="dz-neutral"><b>LIQUID FORMAT</b> — no catalog exclusions for this selection.</div>';
+      if (total > CAP_FILL * 2) html += '<div class="dz-warn">FORMAT CHECK — target exceeds a typical two-capsule fill.</div>';
       html += '</div>';
       spec.innerHTML = html;
       form.hidden = false;
       var formatChanged = liqBlocked.length && formSel.value === 'LIQUID';
       if (formatChanged) formSel.value = 'BEST FIT';
-      specJson.value = names.map(function (n) { return n + ' @ target ' + sel[n] + ' mg/serving (for review)'; }).join(' | ') + ' || TARGET TOTAL ' + total + ' mg/serving';
+      specJson.value = names.map(function (n) { return n + ' @ target ' + sel[n] + ' mg/serving'; }).join(' | ') + ' || TARGET TOTAL ' + total + ' mg/serving';
       statusEl.textContent = names.length + ' candidate compounds in the brief. Target total ' + total + ' milligrams per serving.' + (formatChanged ? ' Liquid format flagged; delivery form set to lab assessment.' : '');
     }
     function syncRow(cardEl, name) {
@@ -658,7 +649,7 @@ var DB = [
         if (row) sel[n] = clampAmount(p[n], row[2]);
       });
       render(); update();
-      statusEl.textContent = preset[0] + ' loaded into the requirements brief for review.';
+      statusEl.textContent = preset[0] + ' loaded into the formulation brief.';
     });
     searchEl.addEventListener('input', render);
     list.addEventListener('click', function (e) {
@@ -800,8 +791,8 @@ var DB = [
         p.amount = amount;
         return '<div class="gf-res"><div>' +
           '<div class="gf-rname">' + esc(p.n) + '</div>' +
-          '<div class="gf-ramount">CATALOG TARGET FOR REVIEW: ' + amount + ' MG/SERVING · ' + (p.row[3] && p.row[4] ? 'capsule or liquid' : (p.row[4] ? 'liquid' : 'capsule')) + '</div>' +
-          '<div class="gf-why">Catalog category match only. Inclusion, amount, format, and claims require scientist and client regulatory review.</div></div>' +
+          '<div class="gf-ramount">CATALOG TARGET: ' + amount + ' MG/SERVING · ' + (p.row[3] && p.row[4] ? 'capsule or liquid' : (p.row[4] ? 'liquid' : 'capsule')) + '</div>' +
+          '<div class="gf-why">Selected from your requested categories and format.</div></div>' +
           formBadge(p.row) + '</div>';
       }).join('') + (r.notes.length ? '<p class="gf-note">APPLIED CONSTRAINTS — ' + r.notes.slice(0, 8).map(esc).join(' · ') + '</p>' : '');
       document.getElementById('gfStatus').textContent = gfPicks.length + ' current candidate compounds available to load into the requirements brief.';
