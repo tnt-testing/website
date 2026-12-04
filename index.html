@@ -18,24 +18,49 @@
   <link rel="stylesheet" href="assets/css/components.css" />
   <link rel="stylesheet" href="assets/css/enterprise.css?v=24" />
   <style>
-    .hero-title.hero-positioning {
+    .hero-title.hero-brand-title {
+      display: grid;
+      grid-template-columns: .92fr 1.25fr 2.25fr;
+      align-items: baseline;
       max-width: none !important;
       width: 100%;
-      font-size: clamp(1.55rem, 4.1vw, 3.8rem) !important;
-      line-height: 1.06;
-      letter-spacing: .045em;
-      margin: 14px auto 12px !important;
-      text-wrap: balance;
+      margin: 0 auto 13px !important;
+      color: #F5F0E5;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(3rem, 6.2vw, 5.65rem) !important;
+      font-weight: 600;
+      line-height: .9;
+      letter-spacing: .055em;
+      text-align: left;
+      text-wrap: nowrap;
     }
-    .hero-title.hero-positioning em {
-      color: var(--gold, #c9a34d);
-      font-style: normal;
+    .hero-brand-title span { white-space: nowrap; }
+    .hero-subtitle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .35em;
+      width: 100%;
+      max-width: none;
+      margin: 0 auto 16px !important;
+      color: #F5F0E5;
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(1.35rem, 2.6vw, 2.05rem) !important;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .hero-subtitle .hero-separator {
+      flex: 0 0 auto;
+      color: #F2D36E;
+      text-shadow: 0 0 16px rgba(242, 211, 110, .35);
     }
     .hero-quote.hero-capabilities {
       max-width: 100%;
-      font-size: clamp(.92rem, 1.35vw, 1.2rem) !important;
+      font-size: clamp(.98rem, 1.35vw, 1.2rem) !important;
       line-height: 1.45;
-      letter-spacing: .14em;
+      letter-spacing: .1em;
       margin: 0 auto 10px !important;
       text-wrap: balance;
     }
@@ -48,18 +73,43 @@
       margin: 0 auto 20px !important;
     }
     .hero-slogan em {
-      color: var(--gold, #c9a34d);
+      color: #F5D66C !important;
       font-style: italic;
+      text-shadow: 0 0 24px rgba(245, 214, 108, .48), 0 0 2px rgba(255, 245, 196, .7);
+    }
+    @media (max-width: 920px) {
+      .hero-title.hero-brand-title {
+        grid-template-columns: 1fr 1.4fr;
+        justify-items: center;
+        font-size: clamp(3.15rem, 7vw, 4.6rem) !important;
+        letter-spacing: .045em;
+        text-align: center;
+      }
+      .hero-brand-title span:last-child { grid-column: 1 / -1; }
+      .hero-subtitle {
+        justify-content: center;
+        flex-wrap: wrap;
+        column-gap: .34em;
+        row-gap: 0;
+      }
     }
     @media (max-width: 720px) {
-      .hero-title.hero-positioning {
-        font-size: clamp(1.45rem, 6.1vw, 2.35rem) !important;
-        letter-spacing: .025em;
+      .hero-title.hero-brand-title {
+        grid-template-columns: 1fr 1.45fr;
+        font-size: clamp(2rem, 8.3vw, 2.65rem) !important;
+        letter-spacing: .035em;
+        line-height: .95;
+        margin-bottom: 16px !important;
       }
       .hero-quote.hero-capabilities {
-        max-width: 34rem;
-        font-size: clamp(.84rem, 3.5vw, 1rem) !important;
+        max-width: 36rem;
+        font-size: clamp(.93rem, 3.8vw, 1.04rem) !important;
         letter-spacing: .09em;
+      }
+      .hero-subtitle {
+        font-size: clamp(1.06rem, 4.3vw, 1.34rem) !important;
+        letter-spacing: .09em;
+        margin-bottom: 14px !important;
       }
       .hero-sub.hero-slogan {
         font-size: clamp(1.5rem, 6vw, 1.9rem) !important;
@@ -150,8 +200,8 @@
       </div>
 
       <div class="hero-content">
-        <p class="eyebrow eyebrow-brand reveal"><span class="tick"></span><span class="eb-text">TEXAS&nbsp;NUCLEAR&nbsp;TECHNOLOGIES</span><span class="tick"></span></p>
-        <h1 class="hero-title hero-positioning reveal d1">EXTRACT <em>· ANALYZE ·</em> INNOVATE</h1>
+        <h1 class="hero-title hero-brand-title reveal" aria-label="Texas Nuclear Technologies"><span>Texas</span><span>Nuclear</span><span>Technologies</span></h1>
+        <p class="hero-subtitle reveal d1"><span>Extract</span><span class="hero-separator" aria-hidden="true">·</span><span>Analyze</span><span class="hero-separator" aria-hidden="true">·</span><span>Innovate</span></p>
         <p class="hero-quote hero-capabilities reveal d2">ISO/IEC 17025 ACCREDITED · PATENT &amp; PRODUCT DEVELOPMENT</p>
         <p class="hero-sub hero-slogan reveal d2">I’m<em>Possible</em> Science</p>
         <div class="hero-ctas reveal d3">
