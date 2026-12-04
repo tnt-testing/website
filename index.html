@@ -20,21 +20,37 @@
   <style>
     .hero-title.hero-brand-title {
       display: grid;
-      grid-template-columns: .92fr 1.25fr 2.25fr;
+      grid-template-columns: repeat(3, auto);
+      justify-content: space-between;
+      column-gap: .5em;
       align-items: baseline;
       max-width: none !important;
       width: 100%;
-      margin: 0 auto 13px !important;
-      color: #F5F0E5;
+      margin: 0 auto 15px !important;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(3rem, 6.2vw, 5.65rem) !important;
+      font-size: clamp(2.8rem, 4.85vw, 4.55rem) !important;
       font-weight: 600;
       line-height: .9;
       letter-spacing: .055em;
       text-align: left;
       text-wrap: nowrap;
+      background: linear-gradient(102deg, #FFF6C4 0%, #D9AD31 18%, #FFF3B4 36%, #E9CA59 52%, #FFF1A0 68%, #C9992B 84%, #F4D253 100%);
+      background-size: 240% 240%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(6, 5, 4, .55)) drop-shadow(0 0 26px rgba(233, 202, 89, .18));
+      animation: hero-gold-hologram 9s ease-in-out infinite;
     }
     .hero-brand-title span { white-space: nowrap; }
+    @keyframes hero-gold-hologram {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-title.hero-brand-title { animation: none !important; }
+    }
     .hero-subtitle {
       display: flex;
       align-items: center;
@@ -42,7 +58,7 @@
       gap: .35em;
       width: 100%;
       max-width: none;
-      margin: 0 auto 16px !important;
+      margin: 0 auto 13px !important;
       color: #F5F0E5;
       font-family: "Manrope", sans-serif;
       font-size: clamp(1.35rem, 2.6vw, 2.05rem) !important;
@@ -61,12 +77,12 @@
       font-size: clamp(.98rem, 1.35vw, 1.2rem) !important;
       line-height: 1.45;
       letter-spacing: .1em;
-      margin: 0 auto 10px !important;
+      margin: 0 auto 11px !important;
       text-wrap: balance;
     }
     .hero-sub.hero-slogan {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(1.55rem, 2.6vw, 2.35rem) !important;
+      font-size: clamp(1.15rem, 1.7vw, 1.45rem) !important;
       font-weight: 600;
       line-height: 1.05;
       letter-spacing: .015em;
@@ -112,7 +128,7 @@
         margin-bottom: 14px !important;
       }
       .hero-sub.hero-slogan {
-        font-size: clamp(1.5rem, 6vw, 1.9rem) !important;
+        font-size: clamp(1.1rem, 4.6vw, 1.3rem) !important;
       }
     }
   </style>
