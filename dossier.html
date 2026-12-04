@@ -109,7 +109,7 @@
     .gf-note { font-size: 11.5px; color: #C9A95F; margin: 10px 0; line-height: 1.5; }
 
     /* Compact formulation studio */
-    .dz-workspace.section { width: 100%; max-width: none !important; margin: 0 !important; padding: 112px clamp(20px,4vw,64px) 42px !important; color: #F1EBDC; background: radial-gradient(ellipse at 82% 0%,rgba(215,182,91,.09),transparent 34%), #111214 !important; }
+    .dz-workspace.section { width: 100%; max-width: none !important; margin: 0 !important; padding: 112px clamp(20px,4vw,64px) 42px !important; color: #F1EBDC; background: radial-gradient(ellipse at 82% 0%,rgba(215,182,91,.15),transparent 38%), linear-gradient(135deg,#202124 0%,#1B1C1F 58%,#202124 100%) !important; }
     .dz-shell { width: min(100%, 1560px); margin: 0 auto; }
     .dz-hero { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 28px; align-items: end; padding-bottom: 20px; border-bottom: 1px solid rgba(215,182,91,.28); }
     .dz-kicker, .dz-step-label { color: #D7B65B; font-size: .88rem; font-weight: 700; letter-spacing: .17em; }
@@ -123,23 +123,25 @@
     .dz-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 16px 0; color: #D4CDBB; font-size: .91rem; font-weight: 700; letter-spacing: .08em; }
     .dz-steps span { color: #D7B65B; }
     .dz-step-arrow { color: #776537 !important; }
-    .dz-guide { margin: 0 0 14px; border-color: rgba(215,182,91,.26); background: rgba(255,255,255,.025); }
+    .dz-guide { margin: 0 0 14px; border-color: rgba(215,182,91,.35); background: #292A2D; }
     .dz-guide-open { padding: 11px 15px; color: #D8C38C; font-size: .88rem; letter-spacing: .1em; }
     .dz-guide-open b { color: #D7B65B; }
     .dz-wrap { grid-template-columns: minmax(0,1.55fr) minmax(340px,.9fr); gap: 18px; align-items: start; }
-    .dz-catalog, .dz-panel { border: 1px solid rgba(215,182,91,.24); background: rgba(23,24,26,.96); }
+    .dz-catalog, .dz-panel { border: 1px solid rgba(226,202,135,.34); background: #26272B; }
     .dz-catalog { min-width: 0; padding: 17px; }
     .dz-library-head { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin-bottom: 12px; }
     .dz-library-head h2, .dz-panel h2 { margin-top: 3px; color: #F3EDDD; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.8rem; font-weight: 600; line-height: 1; }
     .dz-meta { margin: 0; color: #C6B783; font-size: .9rem; letter-spacing: .09em; white-space: nowrap; }
     .dz-controls { margin: 0; }
     .dz-filterbar { grid-template-columns: minmax(0,1fr) minmax(210px, .5fr); gap: 8px; margin-bottom: 9px; }
-    .dz-search, .dz-groupsel { min-height: 46px; padding: 10px 12px; border-color: rgba(215,182,91,.35); font-family: "Inter", sans-serif; font-size: .96rem; letter-spacing: .02em; }
-    .dz-presets { margin: 8px 0 9px; padding: 9px 10px; gap: 7px; border-color: rgba(215,182,91,.2); }
+    .dz-search, .dz-groupsel { min-height: 46px; padding: 10px 12px; border-color: rgba(226,202,135,.46); background: #303135; color: #F3EFE6; font-family: "Inter", sans-serif; font-size: .96rem; letter-spacing: .02em; }
+    .dz-presets { margin: 8px 0 9px; padding: 9px 10px; gap: 7px; border-color: rgba(226,202,135,.32); background: #2B2C30; }
     .dz-pr-lab { font-family: "Inter", sans-serif; font-size: .78rem; letter-spacing: .08em; }
-    .dz-preset { padding: 7px 10px; font-family: "Inter", sans-serif; font-size: .78rem; letter-spacing: .04em; }
+    .dz-preset { padding: 7px 10px; background: #38393D; border-color: rgba(226,202,135,.52); color: #F0E5C5; font-family: "Inter", sans-serif; font-size: .78rem; letter-spacing: .04em; }
     .dz-list { max-height: min(59vh, 640px); min-height: 300px; padding-right: 4px; }
-    .dz-row { gap: 8px; padding: 8px 9px; background: rgba(255,255,255,.025); }
+    .dz-row { gap: 8px; padding: 8px 9px; border-bottom-color: rgba(240,234,219,.13); background: rgba(255,255,255,.055); }
+    .dz-row:hover { background: rgba(215,182,91,.11); }
+    .dz-row.on { background: rgba(215,182,91,.18); box-shadow: inset 3px 0 #D7B65B; }
     .dz-row-label { gap: 8px; flex-basis: 270px; }
     .dz-row-main { min-width: 160px; }
     .dz-name { font-family: "Inter", sans-serif; font-size: .98rem; letter-spacing: 0; color: #EEE9DD; }
@@ -147,7 +149,7 @@
     .dz-badge { font-family: "Inter", sans-serif; font-size: .7rem; letter-spacing: .08em; }
     .dz-amount input { font-family: "Inter", sans-serif; font-size: .92rem; color: #EEE9DD; }
     .dz-amount em { font-size: .74rem; color: #BEB7A8; }
-    .dz-panel { position: sticky; top: calc(var(--nav-h) + 14px); max-width: none; max-height: calc(100vh - var(--nav-h) - 28px); overflow-y: auto; padding: 19px; box-shadow: 0 18px 50px rgba(0,0,0,.28); }
+    .dz-panel { position: sticky; top: calc(var(--nav-h) + 14px); max-width: none; max-height: calc(100vh - var(--nav-h) - 28px); overflow-y: auto; padding: 19px; border-color: rgba(226,202,135,.42); background: linear-gradient(145deg,rgba(215,182,91,.12),rgba(255,255,255,.035) 52%), #2A2B2F; box-shadow: 0 18px 50px rgba(0,0,0,.22); }
     .dz-panel > h3 { font-family: "Inter", sans-serif; font-size: .82rem; letter-spacing: .15em; }
     .dz-panel-sub { margin-bottom: 13px; font-family: "Inter", sans-serif; font-size: .87rem; letter-spacing: .025em; }
     .dz-empty { color: #D8D1C2; font-size: 1rem; line-height: 1.5; }
