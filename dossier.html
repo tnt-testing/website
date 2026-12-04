@@ -162,6 +162,81 @@
     .dz-submit-note { margin: 12px 0 0; color: #D0C9B9; font-size: .88rem; line-height: 1.45; }
     @media (max-width: 980px) { .dz-wrap { grid-template-columns: minmax(0,1fr); } .dz-panel { position: static; max-height: none; } .dz-list { max-height: 54vh; } }
     @media (max-width: 700px) { .dz-workspace.section { padding: 120px 15px 32px !important; } .dz-hero { grid-template-columns: 1fr; gap: 12px; } .dz-hero-mark { min-width: 0; padding: 10px 0 0; border-left: 0; border-top: 1px solid rgba(215,182,91,.28); } .dz-hero-mark div { margin: 4px 0; } .dz-steps { gap: 8px 11px; font-size: .8rem; } .dz-catalog { padding: 12px; } .dz-filterbar { grid-template-columns: 1fr; } .dz-library-head h2, .dz-panel h2 { font-size: 1.6rem; } .dz-list { max-height: 52vh; } .dz-row-label { flex-basis: 100%; } .dz-amount { margin-left: 24px; } }
+
+    /* High-contrast ivory formulation workspace */
+    .dz-workspace.section { color: #28251F; background: radial-gradient(ellipse at 82% 0%,rgba(196,157,53,.14),transparent 36%), linear-gradient(135deg,#FBF9F3 0%,#F3EFE5 58%,#FAF7EF 100%) !important; }
+    .dz-hero { border-bottom-color: #D9D1BE; }
+    .dz-kicker, .dz-step-label { color: #765B17; }
+    .dz-hero h1 { color: #211F1A; }
+    .dz-hero-copy { color: #444139; }
+    .dz-hero-mark { border-left-color: rgba(120,92,24,.35); color: #765B17; }
+    .dz-hero-mark div { color: #28241B; }
+    .dz-hero-mark i { color: #8B6A17; }
+    .dz-hero-mark small { color: #625C50; }
+    .dz-steps { color: #413D34; }
+    .dz-steps span { color: #826315; }
+    .dz-step-arrow { color: #9C8B5D !important; }
+    .dz-guide { border-color: #CFC5AC; background: #EEE9DD; }
+    .dz-guide-open { color: #574414; }
+    .dz-guide-open:hover { background: rgba(152,119,34,.08); }
+    .dz-guide-open b { color: #795C12; }
+    .dz-guide-body { border-top-color: #D8CFBC; background: #FBF9F4; }
+    .gf-q { color: #765A15; }
+    .gf-tile, .gf-chip { border-color: #BDB398; background: #FFFEFA; color: #302D25; }
+    .gf-tile:hover, .gf-chip:hover { border-color: #96741F; background: #F2EBD9; color: #292317; }
+    .gf-tile.on, .gf-chip.on { border-color: #92701E; background: #E4D3A2; color: #2B2517; }
+    .gf-next { border: 1px solid #846316; background: #A98225; color: #FFFDF7; }
+    .gf-next:hover:not([disabled]) { background: #8E6C1D; }
+    .gf-back { color: #595447; }
+    .gf-back:hover { color: #70520E; }
+    .gf-res { border-color: #D7CFBE; background: #F3EFE5; }
+    .gf-rname { color: #2E2B24; }
+    .gf-ramount { color: #745711; }
+    .gf-why { color: #5D584D; }
+    .gf-note { color: #644C13; }
+    .dz-catalog { border-color: #D3CBB8; background: #FFFEFA; box-shadow: 0 14px 36px rgba(54,45,24,.08); }
+    .dz-panel { border-color: #C8B98E; background: linear-gradient(145deg,rgba(196,157,53,.10),rgba(255,255,255,.7) 55%),#F2EDE1; box-shadow: 0 14px 36px rgba(54,45,24,.1); }
+    .dz-library-head h2, .dz-panel h2 { color: #28241D; }
+    .dz-meta { color: #625A49; }
+    .dz-search, .dz-groupsel { border-color: #B8AE95; background: #FFFFFF; color: #29261F; }
+    .dz-search::placeholder { color: #746D5E; }
+    .dz-search:focus, .dz-groupsel:focus { border-color: #8E6F22; outline: 2px solid rgba(142,111,34,.17); }
+    .dz-presets { border-color: #D4C8A9; background: #F2EDE1; }
+    .dz-pr-lab { color: #705615; }
+    .dz-preset { border-color: #B6A777; background: #FFFEFA; color: #342D1E; }
+    .dz-preset:hover { border-color: #88691D; background: #E9D9AB; color: #2D2514; }
+    .dz-grp { border-bottom-color: #D8D1C0; }
+    .dz-grp span { color: #765A14; }
+    .dz-grp i { color: #625C50; }
+    .dz-rows { border-top-color: #DED8CA; }
+    .dz-row { border-bottom-color: rgba(51,45,33,.14); background: #F9F7F0; }
+    .dz-row:hover { background: #F2EBD9; }
+    .dz-row.on { background: #EFE3BD; box-shadow: inset 3px 0 #A98225; }
+    .dz-check { border-color: #9E967D; color: #765A14; }
+    .dz-row.on .dz-check { border-color: #8F6D1E; background: #A98225; color: #FFFFFF; }
+    .dz-native-check:focus-visible + .dz-row-label .dz-check { outline-color: #826419; }
+    .dz-name, .dz-row.on .dz-name { color: #29261F; }
+    .dz-note { color: #70550E; }
+    .dz-amount input { border-color: #B9B09C; background: #FFFFFF; color: #29261F; }
+    .dz-amount input:focus { border-color: #8E6F22; }
+    .dz-amount em { color: #5D584D; }
+    .dz-step { border-color: #BDB398; background: #F1ECDF; color: #715612; }
+    .dz-step:hover { border-color: #8E6F22; background: #E9DDBB; }
+    .dz-panel-sub { color: #625C50; }
+    .dz-empty { color: #484338; }
+    .dz-spec { color: #302D25; }
+    .dz-spec-h { color: #765A14; }
+    .dz-spec td { border-bottom-color: #D8D1C0; }
+    .dz-x { color: #755A17; }
+    .dz-x:hover { color: #3A2D10; }
+    .dz-warn { border-color: #C2A453; background: #F4E9C7; color: #594516; }
+    .dz-neutral { border-color: #D2CBB9; background: #EDE9DE; color: #413D34; }
+    .dz-field label { color: #5D584D; }
+    .dz-field select, .dz-field input[type=text], .dz-field input[type=email] { border-color: #B9B09C; background: #FFFFFF; color: #29261F; }
+    .dz-field select:focus, .dz-field input:focus { border-color: #8E6F22; outline: 2px solid rgba(142,111,34,.17); }
+    .dz-submit-note { color: #4C483E; }
+    .rfq-done { border-color: #CFC5AC; background: #EEE9DD; color: #2D2A23; }
+    .rfq-done b { color: #705615; }
   </style>
   <link rel="canonical" href="https://www.tnt-labs.com/dossier.html" />
   <meta property="og:type" content="website" />
