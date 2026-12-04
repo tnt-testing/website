@@ -240,12 +240,12 @@
     .rfq-done b { color: #705615; }
 
     /* Grow the compound table window alongside the formulation quote. */
-    .dz-catalog { display: grid; grid-template-rows: auto auto minmax(320px,1fr); }
-    .dz-list { max-height: none; min-height: 0; overflow-y: auto; overscroll-behavior: contain; contain: paint; }
+    .dz-list { height: min(59vh,640px); max-height: none; min-height: 320px; overflow-y: auto; overscroll-behavior: contain; contain: paint; }
+    @media (max-width: 700px) { .dz-list { height: min(52vh,520px); } }
     .footer { margin-top: 32px !important; }
     @media (min-width: 981px) {
       .dz-wrap { align-items: stretch; }
-      .dz-panel { position: static; top: auto; max-height: none; overflow: visible; }
+      .dz-panel { position: static; top: auto; max-height: none; overflow: visible; align-self: start; }
     }
   </style>
   <link rel="canonical" href="https://www.tnt-labs.com/dossier.html" />
@@ -616,7 +616,7 @@ var DB = [
     ];
     var sel = {}, activeGrp = "all";
     var CAP_FILL = 750, AMOUNT_MIN = 0.05, AMOUNT_MAX = 5000;
-    var list = document.getElementById('dzList'), spec = document.getElementById('dzSpec'),
+    var list = document.getElementById('dzList'), catalog = document.getElementById('dzCatalog'), panel = document.getElementById('dzPanel'), spec = document.getElementById('dzSpec'),
         form = document.getElementById('dzForm'), specJson = document.getElementById('dzSpecJson'),
         formSel = document.getElementById('dzFormSel'), groupSel = document.getElementById('dzGroupSel'),
         presetRow = document.getElementById('dzPresets'), searchEl = document.getElementById('dzSearch'),
@@ -686,6 +686,38 @@ var DB = [
       countEl.textContent = shown + ' COMPOUNDS';
       statusEl.textContent = shown ? shown + ' compounds match the current filters.' : 'No compounds match the current filters.';
     }
+    function syncCatalogListHeight() {
+      if (!catalog || !panel || !list) return;
+      var head = catalog.querySelector('.dz-library-head');
+      var controls = catalog.querySelector('.dz-controls');
+      if (!head || !controls) return;
+      var catStyle = window.getComputedStyle(catalog);
+      var headStyle = window.getComputedStyle(head);
+      var controlsStyle = window.getComputedStyle(controls);
+      var panelStyle = window.getComputedStyle(panel);
+      function px(value) { var n = parseFloat(value); return isFinite(n) ? n : 0; }
+      var chrome = px(catStyle.paddingTop) + px(catStyle.paddingBottom) + px(catStyle.borderTopWidth) + px(catStyle.borderBottomWidth) +
+        head.getBoundingClientRect().height + px(headStyle.marginTop) + px(headStyle.marginBottom) +
+        controls.getBoundingClientRect().height + px(controlsStyle.marginTop) + px(controlsStyle.marginBottom);
+      if (window.matchMedia('(min-width: 981px)').matches) {
+        var panelBoxExtra = px(panelStyle.paddingTop) + px(panelStyle.paddingBottom) + px(panelStyle.borderTopWidth) + px(panelStyle.borderBottomWidth);
+        var minPanelHeight = chrome + 320 - (panelStyle.boxSizing === 'border-box' ? 0 : panelBoxExtra);
+        panel.style.minHeight = Math.ceil(Math.max(0, minPanelHeight)) + 'px';
+      } else panel.style.minHeight = '';
+      var quoteHeight = panel.getBoundingClientRect().height;
+      var targetHeight = Math.max(320, quoteHeight - chrome);
+      if (list.scrollHeight) targetHeight = Math.min(targetHeight, list.scrollHeight);
+      list.style.height = Math.ceil(Math.max(320, targetHeight)) + 'px';
+    }
+    function scheduleCatalogListSync() {
+      if (window.requestAnimationFrame) window.requestAnimationFrame(syncCatalogListHeight);
+      else window.setTimeout(syncCatalogListHeight, 0);
+    }
+    if (window.ResizeObserver && panel) {
+      var quoteResizeObserver = new window.ResizeObserver(syncCatalogListHeight);
+      quoteResizeObserver.observe(panel);
+    } else window.addEventListener('resize', syncCatalogListHeight);
+
     function update() {
       var names = Object.keys(sel);
       if (!names.length) {
@@ -693,6 +725,7 @@ var DB = [
         form.hidden = true;
         specJson.value = '';
         statusEl.textContent = 'Requirements brief empty.';
+        scheduleCatalogListSync();
         return;
       }
       var total = 0, liqBlocked = [], html = '<div class="dz-spec"><div class="dz-spec-h">YOUR FORMULA — ' + names.length + ' COMPOUNDS</div><table><caption class="dz-sr-only">Selected compounds and target amounts</caption><tbody>';
@@ -718,6 +751,7 @@ var DB = [
       if (formatChanged) formSel.value = 'BEST FIT';
       specJson.value = names.map(function (n) { return n + ' @ target ' + sel[n] + ' mg/serving'; }).join(' | ') + ' || TARGET TOTAL ' + total + ' mg/serving';
       statusEl.textContent = names.length + ' candidate compounds in the brief. Target total ' + total + ' milligrams per serving.' + (formatChanged ? ' Liquid format flagged; delivery form set to lab assessment.' : '');
+      scheduleCatalogListSync();
     }
     function syncRow(cardEl, name) {
       var on = sel[name] !== undefined;
